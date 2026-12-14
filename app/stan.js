@@ -99,7 +99,9 @@ export function podobneWSmaku(id, produkty) {
   // Ta sama pierwsza grupa najwyżej; wśród nich najpierw te o identycznym smaku (cytryna → ocet przed jogurtem).
   const takieSame = (inne) => inne.length === moje.length && inne.every((g) => moje.includes(g));
   const ocena = (inne) => (inne[0] === moje[0] ? 0 : inne.includes(moje[0]) ? 1 : moje[1] && inne.includes(moje[1]) ? 2 : 9) + (takieSame(inne) ? 0 : 0.5);
-  return Object.entries(s).filter(([pid, g]) => pid !== id && produkty[pid] && ocena(g) < 9.5)
+  // Przyprawy zamieniamy tylko na przyprawy, a produkty tylko na produkty (papryka ≠ papryka mielona).
+  const przyprawa = (pid) => Boolean(produkty[pid]?.przyprawa);
+  return Object.entries(s).filter(([pid, g]) => pid !== id && produkty[pid] && przyprawa(pid) === przyprawa(id) && ocena(g) < 9.5)
     .sort((a, b) => ocena(a[1]) - ocena(b[1]) || produkty[a[0]].nazwa.localeCompare(produkty[b[0]].nazwa, "pl"))
     .map(([pid]) => pid);
 }

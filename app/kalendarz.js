@@ -129,9 +129,15 @@ export function wydarzeniaTygodnia(plan, ctx, profil, { zakupy = null, adres = "
     if (inne) wynik.push(inne);
   }
 
-  for (let d = 1; d < 8; d++) {
+  // d = 0: niedziela wieczorem przed poniedziałkowym gotowaniem (np. przełożyć rybę z zamrażarki).
+  for (let d = 0; d < 8; d++) {
     const zadania = [];
-    for (const [posilek, gr] of Object.entries(posilkiDnia(grupy, d)).sort((a, b) => POSILKI_DNIA.indexOf(a[0]) - POSILKI_DNIA.indexOf(b[0]))) {
+    // Przed gotowaniem na zapas: to, co trzeba zrobić dzień wcześniej (rozmrozić rybę, owoce).
+    for (const gr of grupy) {
+      const p = gr.rodzaj === "partia" && gr.przepis && slotyJedzone(gr).length ? ctx.przepisy[gr.przepis] : null;
+      if (p?.przygotuj_wieczorem && dzienGotowania(gr) === d) zadania.push(`• Na jutrzejsze gotowanie (${p.nazwa.split(/[:,]| z /)[0]}): ${p.przygotuj_wieczorem}`);
+    }
+    if (d > 0) for (const [posilek, gr] of Object.entries(posilkiDnia(grupy, d)).sort((a, b) => POSILKI_DNIA.indexOf(a[0]) - POSILKI_DNIA.indexOf(b[0]))) {
       const p = ctx.przepisy[gr.przepis];
       if (zZamrazarki(gr, d, ctx)) zadania.push(`• Przełóż z zamrażarki do lodówki: ${p.nazwa} (${NAZWY[posilek].toLowerCase()}).`);
       else if (p.przygotuj_wieczorem && !["partia", "zamrazarka"].includes(gr.rodzaj)) zadania.push(`• ${NAZWY[posilek]}: ${p.przygotuj_wieczorem}`);

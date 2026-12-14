@@ -502,6 +502,111 @@
     "ocet_balsamiczny": [
       "kwasne",
       "slodkie"
+    ],
+    "pieprz": [
+      "ostre"
+    ],
+    "papryka_slodka": [
+      "slodkie",
+      "ziolowe"
+    ],
+    "papryka_wedzona": [
+      "umami",
+      "ziolowe"
+    ],
+    "chili": [
+      "ostre"
+    ],
+    "kumin": [
+      "ziolowe",
+      "umami"
+    ],
+    "kminek": [
+      "ziolowe"
+    ],
+    "oregano": [
+      "ziolowe"
+    ],
+    "majeranek": [
+      "ziolowe"
+    ],
+    "tymianek": [
+      "ziolowe"
+    ],
+    "rozmaryn_suszony": [
+      "ziolowe"
+    ],
+    "cynamon": [
+      "slodkie",
+      "ziolowe"
+    ],
+    "kurkuma": [
+      "ziolowe"
+    ],
+    "curry": [
+      "ostre",
+      "ziolowe"
+    ],
+    "galka": [
+      "ziolowe"
+    ],
+    "ziele_angielskie": [
+      "ziolowe"
+    ],
+    "lisc_laurowy": [
+      "ziolowe"
+    ],
+    "czosnek_granulowany": [
+      "ostre",
+      "umami"
+    ],
+    "ziola_prowansalskie": [
+      "ziolowe"
+    ],
+    "koperek_suszony": [
+      "ziolowe"
+    ],
+    "mieta_suszona": [
+      "ziolowe"
+    ],
+    "kolendra_mielona": [
+      "ziolowe"
+    ],
+    "sumak": [
+      "kwasne"
+    ],
+    "gozdziki": [
+      "ziolowe",
+      "slodkie"
+    ],
+    "wanilia": [
+      "slodkie"
+    ],
+    "proszek_do_pieczenia": [
+      "lagodne"
+    ],
+    "limonka": [
+      "kwasne"
+    ],
+    "kuskus": [
+      "skrobiowe"
+    ],
+    "fasola_biala": [
+      "bialkowe",
+      "skrobiowe"
+    ],
+    "koperek": [
+      "ziolowe"
+    ],
+    "szczypiorek": [
+      "ziolowe"
+    ],
+    "rozmaryn_doniczka": [
+      "ziolowe"
+    ],
+    "mieta_doniczka": [
+      "ziolowe",
+      "slodkie"
     ]
   }
 }

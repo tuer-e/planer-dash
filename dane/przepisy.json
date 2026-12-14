@@ -8,7 +8,8 @@
     "na_zimno: da się zjeść bez odgrzewania. Bez dosalania — smak dają zioła, czosnek, cytryna, ocet i przyprawy.",
     "czas_aktywny_min: ile realnie stoisz przy garnkach (reszta to pieczenie/gotowanie bez Ciebie).",
     "przygotuj_wieczorem: co zrobić dzień wcześniej (trafia do przypomnień w Kalendarzu).",
-    "pora_roku: „zima” albo „lato” — poza swoją porą przepis wchodzi do planu tylko w ostateczności; brak pola = cały rok. wycofany: true — przepis nie trafia do nowych planów (stare tygodnie dalej go pokazują)."
+    "pora_roku: „zima” albo „lato” — poza swoją porą przepis wchodzi do planu tylko w ostateczności; brak pola = cały rok. wycofany: true — przepis nie trafia do nowych planów (stare tygodnie dalej go pokazują).",
+    "kroki_info (równolegle do kroki): e = krótka nazwa kroku; min = ile trwa; tlo = robi się samo (praca = ile minut rąk na początku); podanie = wskazówka do jedzenia, nie część gotowania; po = po których krokach (brak = po poprzednim, [] = od razu); koniec_z = ma się skończyć razem z tym krokiem; skl = składniki użyte w kroku ([id, część], gdy tylko część)."
   ],
   "przepisy": [
     {
@@ -51,15 +52,41 @@
           "1 łyżeczka"
         ],
         [
-          "przyprawy",
-          1,
-          "szczypta cynamonu"
+          "cynamon",
+          1.0,
+          "szczypta"
         ]
       ],
       "kroki": [
         "Zagotuj mleko z płatkami, gotuj 3–4 minuty, mieszając.",
         "Zetrzyj jabłko na grubych oczkach i wmieszaj z cynamonem.",
         "Posyp posiekanymi orzechami i siemieniem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Ugotuj płatki na mleku",
+          "min": 5,
+          "skl": [
+            "platki_owsiane",
+            "mleko"
+          ]
+        },
+        {
+          "e": "Zetrzyj jabłko",
+          "min": 3,
+          "skl": [
+            "jablko",
+            "cynamon"
+          ]
+        },
+        {
+          "e": "Posyp orzechami",
+          "min": 2,
+          "skl": [
+            "orzechy_wloskie",
+            "siemie_lniane"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -109,6 +136,31 @@
         "Na wierzch wyłóż zamrożone owoce — rozmrożą się do rana.",
         "Rano dodaj posiekane migdały i miód."
       ],
+      "kroki_info": [
+        {
+          "e": "Zalej płatki jogurtem",
+          "min": 3,
+          "skl": [
+            "platki_owsiane",
+            "jogurt_kubeczek"
+          ]
+        },
+        {
+          "e": "Wyłóż owoce",
+          "min": 1,
+          "skl": [
+            "owoce_mrozone"
+          ]
+        },
+        {
+          "e": "Dodaj migdały i miód",
+          "min": 2,
+          "skl": [
+            "migdaly",
+            "miod"
+          ]
+        }
+      ],
       "przygotuj_wieczorem": "Zalej płatki jogurtem w słoiku, wyłóż zamrożone owoce — rano gotowe.",
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -148,7 +200,7 @@
           "5 sztuk"
         ],
         [
-          "zielenina",
+          "szczypiorek",
           5,
           "garść szczypiorku"
         ],
@@ -161,12 +213,45 @@
           "pomidor",
           100,
           "1 mały"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Rozgnieć twaróg widelcem z jogurtem i posiekanym szczypiorkiem, dopraw pieprzem.",
         "Posmaruj chleb rozgniecionym awokado, na to twarożek.",
         "Ułóż plasterki rzodkiewki i pomidora."
+      ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć twaróg",
+          "min": 4,
+          "skl": [
+            "twarog_chudy",
+            "jogurt",
+            "szczypiorek",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Posmaruj chleb",
+          "min": 3,
+          "skl": [
+            "chleb",
+            "awokado"
+          ]
+        },
+        {
+          "e": "Ułóż rzodkiewkę i pomidor",
+          "min": 3,
+          "skl": [
+            "rzodkiewka",
+            "pomidor"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -206,7 +291,7 @@
           "8 sztuk"
         ],
         [
-          "zielenina",
+          "szczypiorek",
           5,
           "szczypiorek"
         ],
@@ -230,6 +315,34 @@
         "Rozgrzej olej, wrzuć przekrojone pomidorki na 1 minutę.",
         "Wlej roztrzepane jajko z dwoma białkami, mieszaj na małym ogniu.",
         "Pod koniec dodaj porwaną mozzarellę i szczypiorek. Podawaj z chlebem i sałatą."
+      ],
+      "kroki_info": [
+        {
+          "e": "Podsmaż pomidorki",
+          "min": 2,
+          "skl": [
+            "olej_rzepakowy",
+            "pomidorki"
+          ]
+        },
+        {
+          "e": "Usmaż jajka",
+          "min": 4,
+          "skl": [
+            "jajo",
+            "bialko_jaja"
+          ]
+        },
+        {
+          "e": "Dodaj mozzarellę",
+          "min": 2,
+          "skl": [
+            "mozzarella_light",
+            "szczypiorek",
+            "chleb",
+            "mix_salat"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -270,7 +383,7 @@
           "1 łyżeczka"
         ],
         [
-          "zielenina",
+          "szczypiorek",
           5,
           "szczypiorek"
         ],
@@ -288,12 +401,49 @@
           "pomidor",
           100,
           "1 mały"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Ugotuj 3 jajka na twardo (10 minut). Użyj 1 całego jajka i 2 białek; żółtka zostaw na inny dzień albo wyrzuć.",
         "Posiekaj, wymieszaj z jogurtem, musztardą i szczypiorkiem, dopraw pieprzem.",
         "Podawaj na chlebie z ogórkiem i pomidorem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Ugotuj jajka na twardo",
+          "min": 12,
+          "tlo": true,
+          "praca": 1,
+          "skl": [
+            "jajo",
+            "bialko_jaja"
+          ]
+        },
+        {
+          "e": "Zrób pastę",
+          "min": 4,
+          "skl": [
+            "jogurt",
+            "musztarda",
+            "szczypiorek",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Podaj na chlebie",
+          "min": 2,
+          "podanie": true,
+          "skl": [
+            "chleb",
+            "ogorek",
+            "pomidor"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -358,6 +508,34 @@
         "Posmaruj chleb hummusem.",
         "Ułóż paski papryki i rukolę. Resztę hummusu przechowuj w lodówce do 3 dni."
       ],
+      "kroki_info": [
+        {
+          "e": "Zmiksuj hummus",
+          "min": 4,
+          "skl": [
+            "ciecierzyca",
+            "sezam",
+            "oliwa",
+            "cytryna",
+            "czosnek"
+          ]
+        },
+        {
+          "e": "Posmaruj chleb",
+          "min": 1,
+          "skl": [
+            "chleb"
+          ]
+        },
+        {
+          "e": "Ułóż paprykę i rukolę",
+          "min": 2,
+          "skl": [
+            "papryka",
+            "rukola"
+          ]
+        }
+      ],
       "mrozi_sie": false,
       "bez_garnkow": true
     },
@@ -400,6 +578,24 @@
         "Przełóż skyr do miseczki lub pudełka.",
         "Dodaj musli, pokrojonego banana i siemię."
       ],
+      "kroki_info": [
+        {
+          "e": "Przełóż skyr",
+          "min": 1,
+          "skl": [
+            "skyr"
+          ]
+        },
+        {
+          "e": "Dodaj musli i banana",
+          "min": 2,
+          "skl": [
+            "musli",
+            "banan",
+            "siemie_lniane"
+          ]
+        }
+      ],
       "mrozi_sie": false,
       "bez_garnkow": true
     },
@@ -438,20 +634,52 @@
           "¼ kostki"
         ],
         [
-          "cytryna",
+          "limonka",
           10,
           "sok z ¼ limonki"
         ],
         [
-          "przyprawy",
-          1,
-          "szczypta chili"
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Rozgnieć awokado z sokiem z limonki, pieprzem i chili.",
         "Posmaruj chleb, połóż plastry pomidora.",
         "Posyp pokruszonym twarogiem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć awokado",
+          "min": 3,
+          "skl": [
+            "awokado",
+            "limonka",
+            "pieprz",
+            "chili"
+          ]
+        },
+        {
+          "e": "Posmaruj chleb",
+          "min": 2,
+          "skl": [
+            "chleb",
+            "pomidor"
+          ]
+        },
+        {
+          "e": "Posyp twarogiem",
+          "min": 1,
+          "skl": [
+            "twarog_chudy"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -494,11 +722,36 @@
           "mix_salat",
           15,
           "liście"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Wymieszaj odsączonego tuńczyka z jogurtem i pieprzem.",
         "Posmaruj chleb, dołóż sałatę i ogórek, złóż kanapkę."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zrób pastę z tuńczyka",
+          "min": 2,
+          "skl": [
+            "tunczyk",
+            "jogurt",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Złóż kanapkę",
+          "min": 3,
+          "skl": [
+            "chleb",
+            "mix_salat",
+            "ogorek"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -536,6 +789,17 @@
       "kroki": [
         "Pokrój owoc, wymieszaj z jogurtem, posyp orzechami. Zamiast gruszki może być jabłko lub banan."
       ],
+      "kroki_info": [
+        {
+          "e": "Wymieszaj jogurt z gruszką",
+          "min": 3,
+          "skl": [
+            "jogurt_kubeczek",
+            "gruszka",
+            "orzechy_wloskie"
+          ]
+        }
+      ],
       "mrozi_sie": false,
       "bez_garnkow": true
     },
@@ -566,6 +830,16 @@
       ],
       "kroki": [
         "Spakuj jabłko i migdały do woreczka."
+      ],
+      "kroki_info": [
+        {
+          "e": "Spakuj jabłko i migdały",
+          "min": 1,
+          "skl": [
+            "jablko",
+            "migdaly"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -608,11 +882,36 @@
           "papryka",
           60,
           "kilka pasków"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Rozgnieć ciecierzycę widelcem z oliwą, sokiem z cytryny i pieprzem (lub użyj hummusu z poniedziałku).",
         "Posmaruj chleb, dołóż paprykę."
+      ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć ciecierzycę",
+          "min": 3,
+          "skl": [
+            "ciecierzyca",
+            "oliwa",
+            "cytryna",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Posmaruj chleb",
+          "min": 2,
+          "skl": [
+            "chleb",
+            "papryka"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -650,6 +949,17 @@
       "kroki": [
         "Zmiksuj wszystko blenderem. Przelej do butelki."
       ],
+      "kroki_info": [
+        {
+          "e": "Zmiksuj koktajl",
+          "min": 3,
+          "skl": [
+            "maslanka",
+            "owoce_mrozone",
+            "platki_owsiane"
+          ]
+        }
+      ],
       "mrozi_sie": false,
       "bez_garnkow": false
     },
@@ -683,7 +993,7 @@
           "1 kubeczek"
         ],
         [
-          "zielenina",
+          "koperek",
           5,
           "koperek"
         ],
@@ -696,11 +1006,37 @@
           "chleb",
           30,
           "1 kromka"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Pokrój marchew i paprykę w słupki.",
-        "Wymieszaj skyr z posiekanym koperkiem, czosnkiem i pieprzem."
+        "Wymieszaj jogurt z posiekanym koperkiem, czosnkiem i pieprzem. Do tego kromka chleba."
+      ],
+      "kroki_info": [
+        {
+          "e": "Pokrój warzywa",
+          "min": 4,
+          "skl": [
+            "marchew",
+            "papryka"
+          ]
+        },
+        {
+          "e": "Zrób dip",
+          "min": 3,
+          "skl": [
+            "jogurt_kubeczek",
+            "koperek",
+            "czosnek",
+            "pieprz",
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -835,9 +1171,14 @@
           "2 łyżeczki"
         ],
         [
-          "przyprawy",
-          6,
-          "curry, kurkuma"
+          "curry",
+          5.0,
+          "2 łyżeczki"
+        ],
+        [
+          "kurkuma",
+          1.0,
+          "½ łyżeczki"
         ],
         [
           "ryz_brazowy",
@@ -847,9 +1188,57 @@
       ],
       "kroki": [
         "Nastaw ryż (gotuje się ok. 30 minut).",
-        "Podsmaż na oleju cebulę, czosnek, imbir i curry. Dodaj kurczaka w kostce, smaż 5 minut.",
+        "Podsmaż na oleju cebulę, czosnek, imbir, curry i kurkumę. Dodaj kurczaka w kostce, smaż 5 minut.",
         "Dodaj różyczki kalafiora, paprykę i pomidory, duś pod przykryciem 15 minut.",
         "Zdejmij z ognia i wmieszaj jogurt (nie gotuj już, bo się zważy)."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Podsmaż kurczaka",
+          "min": 12,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "imbir",
+            "curry",
+            "kurkuma",
+            "piers_kurczaka"
+          ]
+        },
+        {
+          "e": "Duś z warzywami",
+          "min": 15,
+          "tlo": true,
+          "praca": 5,
+          "skl": [
+            "kalafior",
+            "papryka",
+            "pomidory_puszka"
+          ]
+        },
+        {
+          "e": "Wmieszaj jogurt",
+          "min": 1,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "jogurt"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false
@@ -904,9 +1293,24 @@
           "2 łyżeczki"
         ],
         [
-          "przyprawy",
-          6,
-          "kmin, papryka wędzona, chili, oregano"
+          "kumin",
+          2.5,
+          "1 łyżeczka"
+        ],
+        [
+          "papryka_wedzona",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "oregano",
+          1.0,
+          "½ łyżeczki"
         ],
         [
           "ryz_brazowy",
@@ -914,16 +1318,65 @@
           "½ szklanki"
         ],
         [
-          "cytryna",
+          "limonka",
           20,
-          "sok z limonki"
+          "sok z ½ limonki"
         ]
       ],
       "kroki": [
         "Nastaw ryż.",
-        "Zeszklij cebulę i czosnek, dodaj mięso i przyprawy, smaż aż mięso zbieleje.",
+        "Zeszklij cebulę i czosnek, dodaj mięso i przyprawy, smaż, aż mięso zbieleje.",
         "Dodaj paprykę, pomidory i wypłukaną fasolę, gotuj 20 minut.",
         "Skrop limonką. Podziel na 2 pudełka."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Podsmaż mięso z przyprawami",
+          "min": 10,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "mielone_indyk",
+            "kumin",
+            "papryka_wedzona",
+            "chili",
+            "oregano"
+          ]
+        },
+        {
+          "e": "Gotuj chili",
+          "min": 20,
+          "tlo": true,
+          "praca": 4,
+          "skl": [
+            "papryka",
+            "pomidory_puszka",
+            "fasola"
+          ]
+        },
+        {
+          "e": "Skrop limonką",
+          "min": 2,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "limonka"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false
@@ -2119,6 +2572,29 @@
         "Rozgnieć ciecierzycę z sezamem, oliwą i cytryną (albo użyj gotowego domowego hummusu).",
         "Posmaruj tortillę, dołóż paprykę, startą marchew, rukolę i jogurt, zwiń."
       ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć ciecierzycę",
+          "min": 3,
+          "skl": [
+            "ciecierzyca",
+            "sezam",
+            "oliwa",
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Zwiń wrapa",
+          "min": 5,
+          "skl": [
+            "tortilla",
+            "papryka",
+            "marchew",
+            "rukola",
+            "jogurt"
+          ]
+        }
+      ],
       "mrozi_sie": false,
       "bez_garnkow": true
     },
@@ -2617,9 +3093,19 @@
           "1 łyżka"
         ],
         [
-          "przyprawy",
-          3,
-          "kurkuma, gałka, pieprz"
+          "kurkuma",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "galka",
+          1.0,
+          "szczypta"
+        ],
+        [
+          "pieprz",
+          1.0,
+          "do smaku"
         ],
         [
           "pestki_slonecznika",
@@ -2642,6 +3128,47 @@
         "Dodaj dynię w kostce (Hokkaido nie trzeba obierać), marchew i 3 szklanki wody, gotuj 20 minut.",
         "Zmiksuj, dopraw przyprawami.",
         "Podawaj z jogurtem, pestkami uprażonymi na suchej patelni i opieczonym chlebem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zeszklij cebulę",
+          "min": 6,
+          "skl": [
+            "oliwa",
+            "cebula",
+            "czosnek",
+            "imbir"
+          ]
+        },
+        {
+          "e": "Gotuj dynię",
+          "min": 20,
+          "tlo": true,
+          "praca": 6,
+          "skl": [
+            "dynia",
+            "marchew"
+          ]
+        },
+        {
+          "e": "Zmiksuj zupę",
+          "min": 3,
+          "skl": [
+            "kurkuma",
+            "galka",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Podaj z pestkami",
+          "min": 5,
+          "podanie": true,
+          "skl": [
+            "jogurt",
+            "pestki_slonecznika",
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false
@@ -2677,7 +3204,7 @@
           "1 łyżka"
         ],
         [
-          "zielenina",
+          "szczypiorek",
           5,
           "szczypiorek"
         ],
@@ -2700,12 +3227,47 @@
           "pomidor",
           100,
           "1 mały"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Rozgnieć makrelę z sosem, twarogiem i jogurtem.",
         "Wmieszaj posiekaną cebulę i szczypiorek, dopraw pieprzem.",
         "Podawaj na chlebie z ogórkiem i pomidorem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć makrelę z twarogiem",
+          "min": 3,
+          "skl": [
+            "makrela_puszka",
+            "twarog_chudy",
+            "jogurt"
+          ]
+        },
+        {
+          "e": "Wmieszaj cebulę",
+          "min": 3,
+          "skl": [
+            "cebula",
+            "szczypiorek",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Podaj na chlebie",
+          "min": 2,
+          "podanie": true,
+          "skl": [
+            "chleb",
+            "ogorek",
+            "pomidor"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -2790,7 +3352,7 @@
           "1 puszka (odsączona)"
         ],
         [
-          "fasola",
+          "fasola_biala",
           80,
           "⅓ puszki"
         ],
@@ -2823,12 +3385,46 @@
           "chleb",
           40,
           "1 kromka"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
-        "Wypłucz fasolę, pokrój pomidor i cebulę.",
+        "Wypłucz białą fasolę, pokrój pomidor i cebulę.",
         "Wymieszaj z sałatą, octem, oliwą i pieprzem.",
         "Połóż na wierzchu sardynki, podawaj z chlebem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Pokrój pomidor i cebulę",
+          "min": 4,
+          "skl": [
+            "fasola_biala",
+            "pomidor",
+            "cebula"
+          ]
+        },
+        {
+          "e": "Wymieszaj sałatkę",
+          "min": 2,
+          "skl": [
+            "mix_salat",
+            "ocet",
+            "oliwa",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Dodaj sardynki",
+          "min": 1,
+          "skl": [
+            "sardynki",
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -3091,9 +3687,19 @@
           "1½ łyżeczki"
         ],
         [
-          "przyprawy",
-          4,
-          "curry, kurkuma, kmin"
+          "curry",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "kurkuma",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "kumin",
+          1.0,
+          "½ łyżeczki"
         ],
         [
           "ryz_brazowy",
@@ -3111,6 +3717,55 @@
         "Zeszklij cebulę, czosnek i imbir z przyprawami.",
         "Dodaj pomidory, ciecierzycę i szpinak, gotuj 10 minut.",
         "Podawaj z ryżem i łyżką jogurtu."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Zeszklij cebulę z przyprawami",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "imbir",
+            "curry",
+            "kurkuma",
+            "kumin"
+          ]
+        },
+        {
+          "e": "Gotuj curry",
+          "min": 10,
+          "tlo": true,
+          "praca": 2,
+          "skl": [
+            "pomidory_puszka",
+            "ciecierzyca",
+            "szpinak_mrozony"
+          ]
+        },
+        {
+          "e": "Podaj z ryżem",
+          "min": 1,
+          "podanie": true,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "jogurt"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false
@@ -3152,7 +3807,7 @@
         [
           "zielenina",
           20,
-          "pół pęczka natki i mięty"
+          "pół pęczka natki (i kilka listków mięty, jeśli masz)"
         ],
         [
           "cytryna",
@@ -3163,12 +3818,52 @@
           "oliwa",
           8,
           "2 łyżeczki"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Zalej bulgur wrzątkiem, przykryj na 15 minut, ostudź.",
         "Drobno pokrój warzywa i natkę.",
         "Wymieszaj z ciecierzycą, sokiem z cytryny, oliwą i pieprzem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zalej bulgur wrzątkiem",
+          "min": 15,
+          "tlo": true,
+          "praca": 1,
+          "skl": [
+            "bulgur"
+          ]
+        },
+        {
+          "e": "Pokrój warzywa i natkę",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "pomidor",
+            "ogorek",
+            "zielenina"
+          ]
+        },
+        {
+          "e": "Wymieszaj sałatkę",
+          "min": 2,
+          "po": [
+            0,
+            1
+          ],
+          "skl": [
+            "ciecierzyca",
+            "cytryna",
+            "oliwa",
+            "pieprz"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -3561,20 +4256,83 @@
           "4 łyżki"
         ],
         [
+          "koperek",
+          8,
+          "½ pęczka koperku"
+        ],
+        [
           "zielenina",
-          15,
-          "koperek, natka"
+          7,
+          "kilka gałązek natki"
         ],
         [
           "czosnek",
           3,
           "1 ząbek"
+        ],
+        [
+          "pieprz",
+          0,
+          "do smaku"
         ]
       ],
       "kroki": [
-        "Łososia skrop cytryną, posyp ziołami i pieprzem, piecz 15 minut w 200°C.",
-        "Bulgur zalej wrzątkiem na 15 minut; fasolkę ugotuj na parze, skrop oliwą.",
+        "Łososia skrop cytryną, posyp posiekanymi ziołami i pieprzem, piecz 15 minut w 200°C.",
+        "Bulgur zalej wrzątkiem i przykryj na 15 minut.",
+        "W tym czasie ugotuj fasolkę na parze (ok. 10 minut) i skrop ją oliwą.",
         "Sos: jogurt z czosnkiem, skórką i sokiem z cytryny. Podawaj na ciepłych talerzach z plastrem cytryny."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upiecz łososia",
+          "min": 15,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            "losos",
+            [
+              "cytryna",
+              0.5
+            ],
+            "koperek",
+            "zielenina",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Zalej bulgur wrzątkiem",
+          "min": 15,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "bulgur"
+          ]
+        },
+        {
+          "e": "Ugotuj fasolkę na parze",
+          "min": 10,
+          "tlo": true,
+          "praca": 2,
+          "po": [],
+          "skl": [
+            "fasolka_szparagowa",
+            "oliwa"
+          ]
+        },
+        {
+          "e": "Zrób sos cytrynowy",
+          "min": 3,
+          "po": [],
+          "skl": [
+            "jogurt",
+            "czosnek",
+            [
+              "cytryna",
+              0.5
+            ]
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -3637,16 +4395,56 @@
           "1 łyżka"
         ],
         [
-          "przyprawy",
-          2,
-          "tymianek, pieprz"
+          "tymianek",
+          1.5,
+          "½ łyżeczki"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Zeszklij cebulę i czosnek na oliwie, dodaj pęczak, mieszaj 2 minuty.",
         "Wlewaj gorącą wodę po pół szklanki, mieszając, przez 30 minut.",
-        "Pieczarki usmaż osobno na złoto, dodaj do kaszy razem ze szpinakiem.",
+        "Pieczarki usmaż osobno na złoto z tymiankiem, dodaj do kaszy razem ze szpinakiem; dopraw pieprzem.",
         "Zdejmij z ognia, wmieszaj jogurt, posyp uprażonymi pestkami."
+      ],
+      "kroki_info": [
+        {
+          "e": "Podsmaż pęczak z cebulą",
+          "min": 6,
+          "skl": [
+            "oliwa",
+            "cebula",
+            "czosnek",
+            "peczak"
+          ]
+        },
+        {
+          "e": "Gotuj pęczak, dolewając wodę",
+          "min": 30,
+          "skl": []
+        },
+        {
+          "e": "Usmaż pieczarki",
+          "min": 14,
+          "skl": [
+            "pieczarki",
+            "szpinak_mrozony",
+            "tymianek",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Wmieszaj jogurt i pestki",
+          "min": 3,
+          "skl": [
+            "jogurt",
+            "pestki_slonecznika"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -3694,9 +4492,9 @@
           "2 ząbki"
         ],
         [
-          "ziola_doniczka",
+          "rozmaryn_doniczka",
           10,
-          "rozmaryn, tymianek"
+          "gałązka rozmarynu"
         ],
         [
           "mix_salat",
@@ -3719,6 +4517,57 @@
         "Kurczaka rozbij na dwa kotlety, smaż 5 minut z każdej strony.",
         "Na patelnię dodaj czosnek, sok z cytryny i 4 łyżki wody, zredukuj do sosu.",
         "Podawaj z sałatą i pomidorkami skropionymi octem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upiecz ziemniaki",
+          "min": 35,
+          "tlo": true,
+          "praca": 5,
+          "skl": [
+            "ziemniaki",
+            [
+              "oliwa",
+              0.5
+            ],
+            "rozmaryn_doniczka"
+          ]
+        },
+        {
+          "e": "Usmaż kurczaka",
+          "min": 12,
+          "po": [],
+          "skl": [
+            "piers_kurczaka",
+            [
+              "oliwa",
+              0.5
+            ]
+          ],
+          "koniec_z": 0
+        },
+        {
+          "e": "Zrób sos cytrynowy",
+          "min": 4,
+          "skl": [
+            "czosnek",
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Podaj z sałatą",
+          "min": 3,
+          "podanie": true,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "mix_salat",
+            "pomidorki",
+            "ocet"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -3789,8 +4638,56 @@
       "kroki": [
         "Nastaw kaszę.",
         "Zeszklij cebulę i czosnek, dodaj pomidory i posiekane oliwki, gotuj 8 minut.",
-        "Włóż rybę, duś 10 minut pod przykryciem.",
+        "Włóż rozmrożoną rybę, duś 10 minut pod przykryciem.",
         "Posyp natką, podawaj z kaszą i rukolą."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw kaszę",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "peczak"
+          ]
+        },
+        {
+          "e": "Zrób sos pomidorowy",
+          "min": 14,
+          "tlo": true,
+          "praca": 7,
+          "po": [],
+          "skl": [
+            "oliwa",
+            "cebula",
+            "czosnek",
+            "pomidory_puszka",
+            "oliwki"
+          ]
+        },
+        {
+          "e": "Duś rybę w sosie",
+          "min": 10,
+          "tlo": true,
+          "praca": 1,
+          "skl": [
+            "mintaj"
+          ]
+        },
+        {
+          "e": "Posyp natką",
+          "min": 2,
+          "podanie": true,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "zielenina",
+            "rukola"
+          ]
+        }
       ],
       "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki.",
       "mrozi_sie": false,
@@ -3834,9 +4731,9 @@
           "1 małe"
         ],
         [
-          "cytryna",
+          "limonka",
           40,
-          "limonka"
+          "1 limonka"
         ],
         [
           "pomidor",
@@ -3859,9 +4756,19 @@
           "4 łyżki"
         ],
         [
-          "przyprawy",
-          4,
-          "kmin, papryka wędzona, chili"
+          "kumin",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "papryka_wedzona",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
         ],
         [
           "olej_rzepakowy",
@@ -3874,6 +4781,53 @@
         "Guacamole: awokado rozgnieć z limonką, posiekaną cebulą i pomidorem.",
         "Tortille podgrzej na suchej patelni, przekrój na pół.",
         "Nakładaj mięso, kapustę, guacamole i łyżkę jogurtu."
+      ],
+      "kroki_info": [
+        {
+          "e": "Usmaż indyka z fasolą",
+          "min": 10,
+          "skl": [
+            "olej_rzepakowy",
+            "filet_indyka",
+            "kumin",
+            "papryka_wedzona",
+            "chili",
+            "fasola"
+          ]
+        },
+        {
+          "e": "Zrób guacamole",
+          "min": 5,
+          "po": [],
+          "skl": [
+            "awokado",
+            "limonka",
+            "cebula",
+            "pomidor"
+          ]
+        },
+        {
+          "e": "Podgrzej tortille",
+          "min": 3,
+          "po": [],
+          "skl": [
+            "tortilla"
+          ],
+          "koniec_z": 0
+        },
+        {
+          "e": "Złóż tacos",
+          "min": 4,
+          "po": [
+            0,
+            1,
+            2
+          ],
+          "skl": [
+            "kapusta_czerwona",
+            "jogurt"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -3936,15 +4890,53 @@
           "garść"
         ],
         [
-          "przyprawy",
-          2,
-          "pieprz, rozmaryn"
+          "pieprz",
+          0.5,
+          "do smaku"
+        ],
+        [
+          "rozmaryn_suszony",
+          1.5,
+          "½ łyżeczki"
         ]
       ],
       "kroki": [
-        "Warzywa i ziemniaki pokrój, wymieszaj z oliwą, piecz 30 minut w 220°C.",
+        "Warzywa i ziemniaki pokrój, wymieszaj z oliwą i rozmarynem, piecz 30 minut w 220°C.",
         "Steki osusz, posyp pieprzem, smaż na bardzo gorącej patelni 2–3 minuty z każdej strony; odstaw na 5 minut.",
         "Sos: jogurt z czosnkiem. Podawaj z warzywami i rukolą."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upiecz warzywa",
+          "min": 30,
+          "tlo": true,
+          "praca": 6,
+          "skl": [
+            "ziemniaki",
+            "papryka",
+            "cukinia",
+            "oliwa",
+            "rozmaryn_suszony"
+          ]
+        },
+        {
+          "e": "Usmaż steki",
+          "min": 11,
+          "skl": [
+            "wolowina",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Zrób sos czosnkowy",
+          "min": 2,
+          "po": [],
+          "skl": [
+            "jogurt",
+            "czosnek",
+            "rukola"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4002,9 +4994,19 @@
           "½ szklanki"
         ],
         [
-          "przyprawy",
-          6,
-          "majeranek, papryka, czosnek"
+          "majeranek",
+          2.5,
+          "1 łyżeczka"
+        ],
+        [
+          "papryka_slodka",
+          2.5,
+          "1 łyżeczka"
+        ],
+        [
+          "czosnek_granulowany",
+          1.0,
+          "½ łyżeczki"
         ],
         [
           "cytryna",
@@ -4013,8 +5015,36 @@
         ]
       ],
       "kroki": [
-        "Udka bez skóry natrzyj przyprawami i połową oleju, ułóż z ziemniakami i marchewką na blasze, piecz 50 minut w 200°C.",
-        "Surówka: kapusta poszatkowana z tartym jabłkiem, jogurtem i sokiem z cytryny."
+        "Udka bez skóry natrzyj majerankiem, papryką, czosnkiem granulowanym i połową oleju, ułóż z ziemniakami i marchewką na blasze, piecz 50 minut w 200°C.",
+        "W tym czasie surówka: kapusta poszatkowana z tartym jabłkiem, jogurtem i sokiem z cytryny."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upiecz udka z ziemniakami",
+          "min": 50,
+          "tlo": true,
+          "praca": 15,
+          "skl": [
+            "udo_kurczaka",
+            "olej_rzepakowy",
+            "ziemniaki",
+            "marchew",
+            "majeranek",
+            "papryka_slodka",
+            "czosnek_granulowany"
+          ]
+        },
+        {
+          "e": "Zrób surówkę",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "kapusta_czerwona",
+            "jablko",
+            "jogurt",
+            "cytryna"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4067,9 +5097,19 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "papryka słodka, majeranek, ziele"
+          "papryka_slodka",
+          4.0,
+          "1 łyżka"
+        ],
+        [
+          "majeranek",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "ziele_angielskie",
+          0.5,
+          "3 ziarna"
         ],
         [
           "kasza_gryczana",
@@ -4085,7 +5125,58 @@
       "kroki": [
         "Indyka w kostce obsmaż na oleju, dodaj cebulę i przyprawy.",
         "Dodaj paprykę, pieczarki, koncentrat i 1,5 szklanki wody, duś 30 minut.",
-        "Ugotuj kaszę. Podawaj z ogórkiem w plasterkach."
+        "W tym czasie ugotuj kaszę gryczaną (ok. 15 minut).",
+        "Podawaj z ogórkiem w plasterkach."
+      ],
+      "kroki_info": [
+        {
+          "e": "Obsmaż indyka z cebulą",
+          "min": 12,
+          "skl": [
+            "olej_rzepakowy",
+            "filet_indyka",
+            "cebula",
+            "papryka_slodka",
+            "majeranek",
+            "ziele_angielskie"
+          ]
+        },
+        {
+          "e": "Duś gulasz",
+          "min": 30,
+          "tlo": true,
+          "praca": 8,
+          "skl": [
+            "papryka",
+            "pieczarki",
+            "koncentrat"
+          ]
+        },
+        {
+          "e": "Ugotuj kaszę",
+          "min": 15,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            0
+          ],
+          "skl": [
+            "kasza_gryczana"
+          ],
+          "koniec_z": 1
+        },
+        {
+          "e": "Podaj z ogórkiem",
+          "min": 3,
+          "podanie": true,
+          "po": [
+            1,
+            2
+          ],
+          "skl": [
+            "ogorek"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4148,16 +5239,81 @@
           "2 łyżeczki"
         ],
         [
-          "przyprawy",
-          4,
-          "oregano, gałka, pieprz"
+          "oregano",
+          3.0,
+          "1 łyżeczka"
+        ],
+        [
+          "galka",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ]
       ],
       "kroki": [
-        "Ugotuj makaron al dente; brokuł blanszuj 3 minuty.",
+        "Ugotuj makaron al dente (ok. 10 minut).",
+        "W tym czasie podziel brokuł na różyczki i blanszuj 3 minuty.",
         "Podsmaż cebulę, czosnek i mięso z przyprawami.",
         "Wymieszaj wszystko z jogurtem, przełóż do naczynia, posyp porwaną mozzarellą.",
         "Zapiekaj 20 minut w 190°C."
+      ],
+      "kroki_info": [
+        {
+          "e": "Ugotuj makaron",
+          "min": 10,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "makaron_pelnoziarnisty"
+          ]
+        },
+        {
+          "e": "Blanszuj brokuł",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "brokul"
+          ]
+        },
+        {
+          "e": "Podsmaż mięso",
+          "min": 10,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "mielone_indyk",
+            "oregano",
+            "galka",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Wymieszaj z jogurtem",
+          "min": 4,
+          "po": [
+            0,
+            1,
+            2
+          ],
+          "skl": [
+            "jogurt",
+            "mozzarella_light"
+          ]
+        },
+        {
+          "e": "Zapiekaj",
+          "min": 20,
+          "tlo": true,
+          "praca": 1,
+          "skl": []
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4215,9 +5371,24 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "kmin, papryka wędzona, chili, oregano"
+          "kumin",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "papryka_wedzona",
+          3.0,
+          "2 łyżeczki"
+        ],
+        [
+          "chili",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "oregano",
+          2.0,
+          "1 łyżeczka"
         ],
         [
           "ryz_brazowy",
@@ -4230,9 +5401,9 @@
           "8 łyżek"
         ],
         [
-          "cytryna",
+          "limonka",
           30,
-          "limonka"
+          "½ limonki"
         ]
       ],
       "kroki": [
@@ -4240,6 +5411,57 @@
         "Zeszklij cebulę i czosnek z przyprawami, dodaj paprykę.",
         "Dodaj pomidory, soczewicę i 2 szklanki wody, gotuj 20 minut; dodaj wypłukaną fasolę na 5 minut.",
         "Podawaj z ryżem, łyżką jogurtu i limonką."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Zeszklij cebulę z przyprawami",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "kumin",
+            "papryka_wedzona",
+            "chili",
+            "oregano",
+            "papryka"
+          ]
+        },
+        {
+          "e": "Gotuj chili",
+          "min": 25,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            "pomidory_puszka",
+            "soczewica",
+            "fasola"
+          ]
+        },
+        {
+          "e": "Podaj z ryżem",
+          "min": 1,
+          "podanie": true,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "jogurt",
+            "limonka"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4297,7 +5519,7 @@
           "200 g (½ opakowania 400 g)"
         ],
         [
-          "zielenina",
+          "koperek",
           20,
           "pęczek koperku"
         ],
@@ -4305,13 +5527,78 @@
           "olej_rzepakowy",
           10,
           "2 łyżeczki"
+        ],
+        [
+          "ziele_angielskie",
+          0,
+          "4 ziarna"
+        ],
+        [
+          "lisc_laurowy",
+          0,
+          "2 liście"
         ]
       ],
       "kroki": [
-        "Zmiel lub drobno posiekaj rybę z cebulą, wymieszaj z białkami i płatkami, uformuj 16 pulpetów.",
+        "Zmiel lub drobno posiekaj rozmrożoną rybę z cebulą, wymieszaj z białkami i płatkami, uformuj 16 pulpetów.",
         "Gotuj je 12 minut w wodzie z zielem angielskim i liściem laurowym (bez soli).",
-        "Ugotuj ziemniaki i marchewkę. Sos: jogurt z posiekanym koperkiem i 4 łyżkami wywaru.",
+        "W tym czasie ugotuj ziemniaki i marchewkę (ok. 25 minut), skrop je olejem.",
+        "Sos: jogurt z posiekanym koperkiem i 4 łyżkami wywaru.",
         "Polej pulpety sosem, posyp koperkiem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Uformuj pulpety",
+          "min": 20,
+          "skl": [
+            "mintaj",
+            "cebula",
+            "bialko_jaja",
+            "platki_owsiane"
+          ]
+        },
+        {
+          "e": "Ugotuj pulpety",
+          "min": 14,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            "ziele_angielskie",
+            "lisc_laurowy"
+          ]
+        },
+        {
+          "e": "Ugotuj ziemniaki i marchew",
+          "min": 25,
+          "tlo": true,
+          "praca": 12,
+          "po": [],
+          "skl": [
+            "ziemniaki",
+            "marchew",
+            "olej_rzepakowy"
+          ]
+        },
+        {
+          "e": "Zrób sos koperkowy",
+          "min": 3,
+          "po": [
+            1
+          ],
+          "skl": [
+            "jogurt",
+            "koperek"
+          ]
+        },
+        {
+          "e": "Polej pulpety sosem",
+          "min": 1,
+          "po": [
+            2,
+            3
+          ],
+          "skl": []
+        }
       ],
       "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki.",
       "mrozi_sie": false,
@@ -4370,9 +5657,14 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "papryka słodka i wędzona"
+          "papryka_slodka",
+          4.5,
+          "1 łyżka"
+        ],
+        [
+          "papryka_wedzona",
+          1.5,
+          "1 łyżeczka"
         ],
         [
           "ryz_brazowy",
@@ -4384,6 +5676,42 @@
         "Nastaw ryż.",
         "Kurczaka w kostce obsmaż, dodaj cebulę i czosnek.",
         "Dodaj paprykę, cukinię, pomidory i przyprawy, duś 20 minut."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Obsmaż kurczaka",
+          "min": 12,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "piers_kurczaka",
+            "cebula",
+            "czosnek"
+          ]
+        },
+        {
+          "e": "Duś leczo",
+          "min": 20,
+          "tlo": true,
+          "praca": 8,
+          "skl": [
+            "papryka",
+            "cukinia",
+            "pomidory_puszka",
+            "papryka_slodka",
+            "papryka_wedzona"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4427,14 +5755,42 @@
           "200 g (½ opakowania 400 g)"
         ],
         [
-          "przyprawy",
-          2,
-          "cynamon"
+          "cynamon",
+          2.0,
+          "1 łyżeczka"
         ]
       ],
       "kroki": [
         "Wydrąż gniazda nasienne, nadziej orzechami z miodem i cynamonem.",
-        "Piecz 25 minut w 190°C. Podawaj z łyżką jogurtu."
+        "Piecz 25 minut w 190°C.",
+        "Podawaj z łyżką jogurtu."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nadziej jabłka",
+          "min": 8,
+          "skl": [
+            "jablko",
+            "orzechy_wloskie",
+            "miod",
+            "cynamon"
+          ]
+        },
+        {
+          "e": "Upiecz jabłka",
+          "min": 25,
+          "tlo": true,
+          "praca": 1,
+          "skl": []
+        },
+        {
+          "e": "Podaj z jogurtem",
+          "min": 1,
+          "podanie": true,
+          "skl": [
+            "jogurt"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4478,9 +5834,9 @@
           "200 g (½ opakowania 400 g)"
         ],
         [
-          "ziola_doniczka",
+          "mieta_doniczka",
           5,
-          "mięta"
+          "kilka listków mięty"
         ],
         [
           "migdaly",
@@ -4491,6 +5847,27 @@
       "kroki": [
         "Pokrój owoce, wymieszaj z sokiem z pomarańczy.",
         "Podawaj z jogurtem, miętą i posiekanymi migdałami."
+      ],
+      "kroki_info": [
+        {
+          "e": "Pokrój owoce",
+          "min": 8,
+          "skl": [
+            "cytrusy",
+            "banan",
+            "gruszka"
+          ]
+        },
+        {
+          "e": "Podaj z jogurtem",
+          "min": 2,
+          "podanie": true,
+          "skl": [
+            "jogurt",
+            "mieta_doniczka",
+            "migdaly"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4538,8 +5915,27 @@
         "Płatki upraż na suchej patelni.",
         "W szklankach układaj warstwy: owoce, skyr z miodem, płatki."
       ],
+      "kroki_info": [
+        {
+          "e": "Upraż płatki",
+          "min": 4,
+          "skl": [
+            "platki_owsiane"
+          ]
+        },
+        {
+          "e": "Ułóż warstwy",
+          "min": 5,
+          "skl": [
+            "owoce_mrozone",
+            "skyr",
+            "miod"
+          ]
+        }
+      ],
       "mrozi_sie": false,
-      "bez_garnkow": false
+      "bez_garnkow": false,
+      "przygotuj_wieczorem": "Przełóż owoce leśne z zamrażarki do lodówki."
     },
     {
       "id": "deser_gruszki_herbata",
@@ -4580,9 +5976,14 @@
           "200 g (½ opakowania 400 g)"
         ],
         [
-          "przyprawy",
-          2,
-          "wanilia, goździk"
+          "gozdziki",
+          0.5,
+          "3 goździki"
+        ],
+        [
+          "wanilia",
+          1.5,
+          "½ łyżeczki"
         ],
         [
           "cytryna",
@@ -4591,8 +5992,32 @@
         ]
       ],
       "kroki": [
-        "Obrane gruszki gotuj 20 minut w naparze z herbaty z miodem, goździkiem i skórką cytryny.",
+        "Obrane gruszki gotuj 20 minut w naparze z herbaty z miodem, goździkami i skórką cytryny.",
         "Podawaj z jogurtem z odrobiną wanilii."
+      ],
+      "kroki_info": [
+        {
+          "e": "Ugotuj gruszki w herbacie",
+          "min": 25,
+          "tlo": true,
+          "praca": 5,
+          "skl": [
+            "gruszka",
+            "herbata",
+            "miod",
+            "gozdziki",
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Podaj z jogurtem",
+          "min": 1,
+          "podanie": true,
+          "skl": [
+            "jogurt",
+            "wanilia"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": false
@@ -4916,9 +6341,24 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "kmin, papryka wędzona, chili, oregano"
+          "kumin",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "papryka_wedzona",
+          3.0,
+          "2 łyżeczki"
+        ],
+        [
+          "chili",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "oregano",
+          2.0,
+          "1 łyżeczka"
         ],
         [
           "ryz_brazowy",
@@ -4931,9 +6371,9 @@
           "8 łyżek"
         ],
         [
-          "cytryna",
+          "limonka",
           30,
-          "limonka"
+          "½ limonki"
         ]
       ],
       "kroki": [
@@ -4941,6 +6381,57 @@
         "Zeszklij cebulę i czosnek z przyprawami, dodaj paprykę.",
         "Dodaj pomidory, soczewicę i 2 szklanki wody, gotuj 20 minut; dodaj wypłukaną fasolę na 5 minut.",
         "Podawaj z ryżem, łyżką jogurtu i limonką."
+      ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Zeszklij cebulę z przyprawami",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "kumin",
+            "papryka_wedzona",
+            "chili",
+            "oregano",
+            "papryka"
+          ]
+        },
+        {
+          "e": "Gotuj chili",
+          "min": 25,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            "pomidory_puszka",
+            "soczewica",
+            "fasola"
+          ]
+        },
+        {
+          "e": "Podaj z ryżem",
+          "min": 1,
+          "podanie": true,
+          "po": [
+            0,
+            2
+          ],
+          "skl": [
+            "jogurt",
+            "limonka"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false
@@ -5098,7 +6589,7 @@
       "trwalosc_dni": 2,
       "skladniki": [
         [
-          "fasola",
+          "fasola_biala",
           120,
           "½ puszki"
         ],
@@ -5133,14 +6624,42 @@
           "½ ogórka"
         ],
         [
-          "przyprawy",
-          1,
-          "papryka wędzona, pieprz"
+          "papryka_wedzona",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Rozgnieć widelcem wypłukaną fasolę z oliwą, sokiem z cytryny, czosnkiem i przyprawami.",
         "Posmaruj chleb, połóż paprykę i ogórek."
+      ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć fasolę",
+          "min": 4,
+          "skl": [
+            "fasola_biala",
+            "oliwa",
+            "cytryna",
+            "czosnek",
+            "papryka_wedzona",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Posmaruj chleb",
+          "min": 3,
+          "skl": [
+            "chleb",
+            "papryka",
+            "ogorek"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -5195,14 +6714,42 @@
           "1 kromka"
         ],
         [
-          "przyprawy",
-          1,
-          "kmin, pieprz"
+          "kumin",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Wypłucz ciecierzycę, pokrój warzywa.",
         "Wymieszaj z oliwą, cytryną i przyprawami. Podawaj z chlebem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Pokrój warzywa",
+          "min": 5,
+          "skl": [
+            "ciecierzyca",
+            "papryka",
+            "ogorek",
+            "cebula"
+          ]
+        },
+        {
+          "e": "Wymieszaj sałatkę",
+          "min": 2,
+          "skl": [
+            "oliwa",
+            "cytryna",
+            "kumin",
+            "pieprz",
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -5257,14 +6804,42 @@
           "garść płatków"
         ],
         [
-          "przyprawy",
-          1,
-          "pieprz, koperek suszony"
+          "pieprz",
+          0.5,
+          "do smaku"
+        ],
+        [
+          "koperek_suszony",
+          0.5,
+          "½ łyżeczki"
         ]
       ],
       "kroki": [
         "Wymieszaj odsączonego tuńczyka z jogurtem i przyprawami.",
         "Rozłóż na tortilli z posiekaną kapustą, papryką i startą marchewką, posyp migdałami, zwiń."
+      ],
+      "kroki_info": [
+        {
+          "e": "Wymieszaj tuńczyka z jogurtem",
+          "min": 2,
+          "skl": [
+            "tunczyk",
+            "jogurt",
+            "pieprz",
+            "koperek_suszony"
+          ]
+        },
+        {
+          "e": "Zwiń wrapa",
+          "min": 5,
+          "skl": [
+            "tortilla",
+            "kapusta_pekinska",
+            "papryka",
+            "marchew",
+            "migdaly"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -5313,8 +6888,28 @@
         "Wyłóż skyr do miski.",
         "Dodaj owoce, płatki i posiekane orzechy, polej miodem."
       ],
+      "kroki_info": [
+        {
+          "e": "Wyłóż skyr",
+          "min": 1,
+          "skl": [
+            "skyr"
+          ]
+        },
+        {
+          "e": "Dodaj owoce i płatki",
+          "min": 2,
+          "skl": [
+            "owoce_mrozone",
+            "platki_owsiane",
+            "orzechy_wloskie",
+            "miod"
+          ]
+        }
+      ],
       "mrozi_sie": false,
-      "bez_garnkow": true
+      "bez_garnkow": true,
+      "przygotuj_wieczorem": "Przełóż garść owoców leśnych z zamrażarki do lodówki."
     },
     {
       "id": "kanapki_twarozek_papryka",
@@ -5356,14 +6951,40 @@
           "kawałek"
         ],
         [
-          "przyprawy",
-          1,
-          "zioła prowansalskie, pieprz"
+          "ziola_prowansalskie",
+          0.5,
+          "½ łyżeczki"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ]
       ],
       "kroki": [
         "Rozgnieć twaróg z jogurtem i ziołami.",
         "Posmaruj chleb, połóż paprykę i ogórek."
+      ],
+      "kroki_info": [
+        {
+          "e": "Rozgnieć twaróg z ziołami",
+          "min": 3,
+          "skl": [
+            "twarog_chudy",
+            "jogurt",
+            "ziola_prowansalskie",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Posmaruj chleb",
+          "min": 3,
+          "skl": [
+            "chleb",
+            "papryka",
+            "ogorek"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -5403,14 +7024,33 @@
           "10 sztuk"
         ],
         [
-          "przyprawy",
-          1,
-          "cynamon"
+          "cynamon",
+          1.0,
+          "szczypta"
         ]
       ],
       "kroki": [
         "Zetrzyj jabłko, wymieszaj z płatkami i cynamonem.",
         "Zalej kefirem, posyp migdałami."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zetrzyj jabłko",
+          "min": 3,
+          "skl": [
+            "jablko",
+            "platki_owsiane",
+            "cynamon"
+          ]
+        },
+        {
+          "e": "Zalej kefirem",
+          "min": 1,
+          "skl": [
+            "kefir",
+            "migdaly"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true
@@ -5470,9 +7110,39 @@
           "2 łyżki"
         ],
         [
-          "przyprawy",
-          12,
-          "2 łyżki papryki słodkiej, 1 łyżeczka wędzonej, ½ łyżeczki kminku, majeranek, płatki chili, liść laurowy"
+          "papryka_slodka",
+          7.0,
+          "2 łyżki"
+        ],
+        [
+          "papryka_wedzona",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "kminek",
+          0.5,
+          "½ łyżeczki"
+        ],
+        [
+          "majeranek",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta płatków"
+        ],
+        [
+          "lisc_laurowy",
+          0.5,
+          "1 liść"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ],
         [
           "ocet_balsamiczny",
@@ -5492,10 +7162,88 @@
       ],
       "kroki": [
         "Pokrój wołowinę w kostkę 2 cm i obsmaż partiami na połowie oleju, aż mocno się zrumieni — to ona daje głęboki smak.",
-        "Na reszcie oleju zeszklij pokrojoną w piórka cebulę (10 minut, ma być złota). Dodaj czosnek, koncentrat i przyprawy; smaż 1 minutę, aż zapachnie.",
+        "Na reszcie oleju zeszklij pokrojoną w piórka cebulę (10 minut, ma być złota). Dodaj czosnek, koncentrat i przyprawy (bez pieprzu); smaż 1 minutę, aż zapachnie.",
         "Wrzuć mięso, pomidory i 2 szklanki wody. Duś pod przykryciem 1 godzinę na małym ogniu.",
-        "Dodaj paprykę i marchew, duś jeszcze 30 minut. W tym czasie ugotuj pęczak.",
+        "Dodaj paprykę i marchew, duś jeszcze 30 minut.",
+        "W tym czasie ugotuj pęczak (ok. 30 minut).",
         "Na koniec wlej ocet balsamiczny i dopraw pieprzem — kwas zastępuje sól. Natkę dodaj przy podaniu."
+      ],
+      "kroki_info": [
+        {
+          "e": "Obsmaż wołowinę",
+          "min": 15,
+          "skl": [
+            "wolowina",
+            [
+              "olej_rzepakowy",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Zeszklij cebulę z przyprawami",
+          "min": 13,
+          "skl": [
+            [
+              "olej_rzepakowy",
+              0.5
+            ],
+            "cebula",
+            "czosnek",
+            "koncentrat",
+            "papryka_slodka",
+            "papryka_wedzona",
+            "kminek",
+            "majeranek",
+            "chili",
+            "lisc_laurowy"
+          ]
+        },
+        {
+          "e": "Duś gulasz",
+          "min": 60,
+          "tlo": true,
+          "praca": 2,
+          "skl": [
+            "pomidory_puszka"
+          ]
+        },
+        {
+          "e": "Dodaj paprykę i marchew",
+          "min": 30,
+          "tlo": true,
+          "praca": 6,
+          "skl": [
+            "papryka",
+            "marchew"
+          ]
+        },
+        {
+          "e": "Ugotuj pęczak",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            2
+          ],
+          "skl": [
+            "peczak"
+          ],
+          "koniec_z": 3
+        },
+        {
+          "e": "Dopraw octem i pieprzem",
+          "min": 2,
+          "po": [
+            3,
+            4
+          ],
+          "skl": [
+            "ocet_balsamiczny",
+            "pieprz",
+            "zielenina"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -5556,14 +7304,29 @@
           "2 łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "2 łyżeczki kuminu, 1 łyżeczka cynamonu, 1 łyżeczka kurkumy, ½ łyżeczki chili"
+          "kumin",
+          3.0,
+          "2 łyżeczki"
         ],
         [
-          "bulgur",
+          "cynamon",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "kurkuma",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "kuskus",
           240,
-          "1⅓ szklanki kuskusu"
+          "1⅓ szklanki"
         ],
         [
           "cytryna",
@@ -5573,15 +7336,82 @@
         [
           "ziola_doniczka",
           15,
-          "garść kolendry lub mięty"
+          "garść kolendry"
         ]
       ],
       "kroki": [
         "Na suchej patelni praż kumin i cynamon 30 sekund, aż zapachną.",
-        "Na oleju zeszklij cebulę, dodaj czosnek, starty imbir i uprażone przyprawy.",
+        "Na oleju zeszklij cebulę, dodaj czosnek, starty imbir, kurkumę, chili i uprażone przyprawy.",
         "Dodaj dynię w kostce, pomidory, pokrojone morele i 1 szklankę wody. Duś 20 minut.",
-        "Dodaj odsączoną ciecierzycę, duś 10 minut. Kuskus zalej wrzątkiem w proporcji 1:1,5 i przykryj na 5 minut.",
-        "Na koniec sok i skórka z cytryny oraz świeże zioła."
+        "Dodaj odsączoną ciecierzycę, duś 10 minut.",
+        "W tym czasie kuskus zalej wrzątkiem w proporcji 1:1,5 i przykryj na 5 minut.",
+        "Na koniec sok i skórka z cytryny oraz kolendra."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upraż kumin i cynamon",
+          "min": 1,
+          "skl": [
+            "kumin",
+            "cynamon"
+          ]
+        },
+        {
+          "e": "Zeszklij cebulę z przyprawami",
+          "min": 8,
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "imbir",
+            "kurkuma",
+            "chili"
+          ]
+        },
+        {
+          "e": "Duś dynię",
+          "min": 20,
+          "tlo": true,
+          "praca": 8,
+          "skl": [
+            "dynia",
+            "pomidory_puszka",
+            "morele_suszone"
+          ]
+        },
+        {
+          "e": "Dodaj ciecierzycę",
+          "min": 10,
+          "tlo": true,
+          "praca": 1,
+          "skl": [
+            "ciecierzyca"
+          ]
+        },
+        {
+          "e": "Zalej kuskus wrzątkiem",
+          "min": 5,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            2
+          ],
+          "skl": [
+            "kuskus"
+          ]
+        },
+        {
+          "e": "Dodaj cytrynę i kolendrę",
+          "min": 2,
+          "po": [
+            3,
+            4
+          ],
+          "skl": [
+            "cytryna",
+            "ziola_doniczka"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -5632,9 +7462,34 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "majeranek, 4 ziela angielskie, liść laurowy, szczypta cynamonu, pieprz, płatki chili"
+          "majeranek",
+          3.5,
+          "1 łyżeczka"
+        ],
+        [
+          "ziele_angielskie",
+          0.5,
+          "4 ziarna"
+        ],
+        [
+          "lisc_laurowy",
+          0.5,
+          "1 liść"
+        ],
+        [
+          "cynamon",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta płatków"
         ],
         [
           "ocet_balsamiczny",
@@ -5655,9 +7510,78 @@
       "kroki": [
         "Zdejmij skórę z udek, natrzyj je majerankiem, pieprzem i czosnkiem. Obsmaż na oleju z obu stron.",
         "Dodaj cebulę w piórkach i marchew w plastrach, smaż 5 minut.",
-        "Dodaj śliwki, ziele, liść laurowy, cynamon i 1 szklankę wody. Duś pod przykryciem 40 minut.",
-        "Wlej ocet balsamiczny i odparuj sos 5 minut — ma być gęsty, słodko-kwaśny. Ugotuj kaszę.",
-        "Mięso można zdjąć z kości przed pakowaniem do pudełek — łatwiej podgrzać."
+        "Dodaj śliwki, ziele, liść laurowy, cynamon, płatki chili i 1 szklankę wody. Duś pod przykryciem 40 minut.",
+        "W tym czasie ugotuj kaszę gryczaną (ok. 15 minut).",
+        "Wlej ocet balsamiczny i odparuj sos 5 minut — ma być gęsty, słodko-kwaśny.",
+        "Posyp natką. Mięso można zdjąć z kości przed pakowaniem do pudełek — łatwiej podgrzać."
+      ],
+      "kroki_info": [
+        {
+          "e": "Obsmaż udka",
+          "min": 12,
+          "skl": [
+            "udo_kurczaka",
+            "majeranek",
+            "pieprz",
+            "czosnek",
+            "olej_rzepakowy"
+          ]
+        },
+        {
+          "e": "Podsmaż cebulę i marchew",
+          "min": 12,
+          "skl": [
+            "cebula",
+            "marchew"
+          ]
+        },
+        {
+          "e": "Duś ze śliwkami",
+          "min": 40,
+          "tlo": true,
+          "praca": 2,
+          "skl": [
+            "sliwki_suszone",
+            "ziele_angielskie",
+            "lisc_laurowy",
+            "cynamon",
+            "chili"
+          ]
+        },
+        {
+          "e": "Ugotuj kaszę",
+          "min": 15,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            1
+          ],
+          "skl": [
+            "kasza_gryczana"
+          ],
+          "koniec_z": 2
+        },
+        {
+          "e": "Odparuj sos z octem",
+          "min": 5,
+          "po": [
+            2
+          ],
+          "skl": [
+            "ocet_balsamiczny"
+          ]
+        },
+        {
+          "e": "Posyp natką",
+          "min": 5,
+          "po": [
+            3,
+            4
+          ],
+          "skl": [
+            "zielenina"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -5703,9 +7627,24 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "2 łyżeczki papryki wędzonej, chipotle lub płatki chili, 1 łyżeczka kuminu, oregano"
+          "papryka_wedzona",
+          3.5,
+          "2 łyżeczki"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta płatków (albo chipotle)"
+        ],
+        [
+          "kumin",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "oregano",
+          2.0,
+          "1 łyżeczka"
         ],
         [
           "maka_pelnoziarnista",
@@ -5723,7 +7662,7 @@
           "¼ główki"
         ],
         [
-          "cytryna",
+          "limonka",
           120,
           "2 limonki"
         ],
@@ -5739,12 +7678,132 @@
         ]
       ],
       "kroki": [
-        "Udka bez skóry ugotuj w małej ilości wody z połową cebuli i czosnkiem (25 minut). Ostudź i poszarp widelcem.",
-        "Na łyżce oleju podsmaż resztę cebuli, dodaj przyprawy i koncentrat, potem pomidory i ½ szklanki wywaru. Gotuj 10 minut i zmiksuj.",
+        "Tortille: wymieszaj mąkę z olejem i taką ilością ciepłej wody, żeby powstało miękkie, niekleiste ciasto (ok. 35 ml na 60 g mąki). Zagnieć 3 minuty i przykryj na 15 minut.",
+        "W tym czasie udka bez skóry ugotuj w małej ilości wody z połową cebuli i czosnkiem (25 minut).",
+        "Na łyżce oleju podsmaż resztę cebuli, dodaj przyprawy i koncentrat, potem pomidory i ½ szklanki wywaru z udek. Gotuj 10 minut i zmiksuj.",
+        "W tym czasie ostudź udka i poszarp mięso widelcem.",
         "Wrzuć mięso do sosu i duś 10 minut, aż sos oblepi kurczaka. Dopraw sokiem z ½ limonki.",
-        "Tortille: wymieszaj mąkę z olejem i taką ilością ciepłej wody, żeby powstało miękkie, niekleiste ciasto (ok. 35 ml na 60 g mąki). Zagnieć 3 minuty, przykryj na 15 minut. Podziel na kulki po ok. 30 g, rozwałkuj bardzo cienko i piecz na suchej, mocno rozgrzanej patelni po 30–40 sekund z każdej strony, aż pojawią się brązowe plamki. Trzymaj zawinięte w ściereczkę, potem w pudełku w lodówce; na dalsze dni zamroź, przekładając papierem do pieczenia. Przed jedzeniem podgrzej kilka sekund na suchej patelni.",
+        "W tym czasie podziel ciasto na kulki po ok. 30 g, rozwałkuj bardzo cienko i piecz na suchej, mocno rozgrzanej patelni po 30–40 sekund z każdej strony, aż pojawią się brązowe plamki. Trzymaj zawinięte w ściereczkę, potem w pudełku w lodówce; na dalsze dni zamroź, przekładając papierem do pieczenia.",
         "Surówka: cienko poszatkowana kapusta z sokiem z limonki i kolendrą — wytrzymuje 3 dni, z każdym dniem lepsza.",
-        "Podanie: ciepła tinga w tortilli, surówka, łyżka jogurtu z limonką."
+        "Podanie: ciepła tinga w tortilli (podgrzej ją kilka sekund na suchej patelni), surówka, łyżka jogurtu z limonką."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zrób ciasto na tortille",
+          "min": 15,
+          "tlo": true,
+          "praca": 6,
+          "po": [],
+          "skl": [
+            "maka_pelnoziarnista",
+            [
+              "olej_rzepakowy",
+              0.6
+            ]
+          ]
+        },
+        {
+          "e": "Ugotuj udka",
+          "min": 25,
+          "tlo": true,
+          "praca": 4,
+          "po": [],
+          "skl": [
+            "udo_kurczaka",
+            [
+              "cebula",
+              0.5
+            ],
+            "czosnek"
+          ]
+        },
+        {
+          "e": "Zrób sos",
+          "min": 16,
+          "tlo": true,
+          "praca": 5,
+          "po": [
+            1
+          ],
+          "skl": [
+            [
+              "olej_rzepakowy",
+              0.4
+            ],
+            [
+              "cebula",
+              0.5
+            ],
+            "papryka_wedzona",
+            "chili",
+            "kumin",
+            "oregano",
+            "koncentrat",
+            "pomidory_puszka"
+          ]
+        },
+        {
+          "e": "Poszarp mięso",
+          "min": 6,
+          "po": [
+            1
+          ],
+          "skl": []
+        },
+        {
+          "e": "Duś mięso w sosie",
+          "min": 10,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            2,
+            3
+          ],
+          "skl": [
+            [
+              "limonka",
+              0.25
+            ]
+          ]
+        },
+        {
+          "e": "Upiecz tortille",
+          "min": 25,
+          "po": [
+            0
+          ],
+          "skl": []
+        },
+        {
+          "e": "Zrób surówkę",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "kapusta_czerwona",
+            [
+              "limonka",
+              0.5
+            ],
+            "ziola_doniczka"
+          ]
+        },
+        {
+          "e": "Podaj z jogurtem",
+          "min": 2,
+          "podanie": true,
+          "po": [
+            4,
+            5,
+            6
+          ],
+          "skl": [
+            "jogurt",
+            [
+              "limonka",
+              0.25
+            ]
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -5800,9 +7859,24 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "2 łyżki suszonej mięty, 2 łyżeczki papryki słodkiej, płatki chili, kumin"
+          "mieta_suszona",
+          4.0,
+          "2 łyżki"
+        ],
+        [
+          "papryka_slodka",
+          1.5,
+          "2 łyżeczki"
+        ],
+        [
+          "chili",
+          0.0,
+          "szczypta płatków"
+        ],
+        [
+          "kumin",
+          0.5,
+          "1 łyżeczka"
         ],
         [
           "cytryna",
@@ -5820,6 +7894,48 @@
         "Dodaj soczewicę, bulgur i 1,5 l wody. Gotuj 25 minut, aż soczewica się rozpadnie.",
         "Na końcu wsyp miętę i płatki chili. Każdą porcję polej obficie sokiem z cytryny dopiero na talerzu.",
         "Podawaj z kromką chleba."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zeszklij cebulę i marchew",
+          "min": 8,
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "marchew",
+            "czosnek",
+            "koncentrat",
+            "papryka_slodka",
+            "kumin"
+          ]
+        },
+        {
+          "e": "Gotuj zupę",
+          "min": 25,
+          "tlo": true,
+          "praca": 2,
+          "skl": [
+            "soczewica",
+            "bulgur"
+          ]
+        },
+        {
+          "e": "Dodaj miętę i chili",
+          "min": 1,
+          "skl": [
+            "mieta_suszona",
+            "chili",
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Podaj z chlebem",
+          "min": 1,
+          "podanie": true,
+          "skl": [
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -5853,7 +7969,7 @@
         [
           "fasola",
           240,
-          "1 puszka (czarna lub czerwona)"
+          "1 puszka (czerwona albo czarna)"
         ],
         [
           "papryka",
@@ -5871,12 +7987,32 @@
           "2 łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "2 łyżeczki kuminu, 2 łyżeczki wędzonej papryki, chili, oregano, czosnek granulowany"
+          "kumin",
+          2.0,
+          "2 łyżeczki"
         ],
         [
-          "cytryna",
+          "papryka_wedzona",
+          2.5,
+          "2 łyżeczki"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "oregano",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "czosnek_granulowany",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "limonka",
           120,
           "2 limonki"
         ],
@@ -5897,15 +8033,102 @@
         ]
       ],
       "kroki": [
-        "Rozmroź rybę. Wymieszaj przyprawy z olejem i sokiem z 1 limonki, natrzyj filety.",
-        "Na blachę wyłóż paprykę i cebulę w paskach, piecz 15 minut w 220°C. Dołóż rybę i fasolę, piecz jeszcze 12–15 minut.",
-        "W tym czasie ugotuj ryż.",
+        "Nastaw ryż.",
+        "Rozmrożoną rybę osusz. Wymieszaj przyprawy z olejem i sokiem z 1 limonki, natrzyj filety.",
+        "Na blachę wyłóż paprykę i cebulę w paskach, piecz 15 minut w 220°C.",
+        "Dołóż rybę i wypłukaną fasolę, piecz jeszcze 12–15 minut.",
         "Salsa: posiekane pomidorki, kolendra, sok z limonki, szczypta chili. Sos: jogurt ze skórką z limonki.",
         "Porcje na dalsze dni (bez salsy) zamroź; salsę rób świeżą albo na 2 dni."
       ],
+      "kroki_info": [
+        {
+          "e": "Nastaw ryż",
+          "min": 30,
+          "tlo": true,
+          "praca": 1,
+          "po": [],
+          "skl": [
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Natrzyj rybę przyprawami",
+          "min": 5,
+          "po": [],
+          "skl": [
+            "mintaj",
+            "olej_rzepakowy",
+            "kumin",
+            "papryka_wedzona",
+            [
+              "chili",
+              0.7
+            ],
+            "oregano",
+            "czosnek_granulowany",
+            [
+              "limonka",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Upiecz paprykę i cebulę",
+          "min": 15,
+          "tlo": true,
+          "praca": 6,
+          "po": [],
+          "skl": [
+            "papryka",
+            "cebula"
+          ]
+        },
+        {
+          "e": "Dołóż rybę i fasolę",
+          "min": 15,
+          "tlo": true,
+          "praca": 2,
+          "po": [
+            1,
+            2
+          ],
+          "skl": [
+            "fasola"
+          ]
+        },
+        {
+          "e": "Zrób salsę i sos",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "pomidorki",
+            "ziola_doniczka",
+            [
+              "limonka",
+              0.5
+            ],
+            "jogurt",
+            [
+              "chili",
+              0.3
+            ]
+          ]
+        },
+        {
+          "e": "Zamroź porcje",
+          "min": 3,
+          "podanie": true,
+          "po": [
+            0,
+            3
+          ],
+          "skl": []
+        }
+      ],
       "mrozi_sie": true,
       "bez_garnkow": false,
-      "pora_roku": "zima"
+      "pora_roku": "zima",
+      "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki."
     },
     {
       "id": "mujaddara",
@@ -5942,9 +8165,24 @@
           "3 łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "2 łyżeczki kuminu, ½ łyżeczki cynamonu, ziele angielskie, pieprz"
+          "kumin",
+          4.0,
+          "2 łyżeczki"
+        ],
+        [
+          "cynamon",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "ziele_angielskie",
+          0.5,
+          "szczypta mielonego"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ],
         [
           "jogurt",
@@ -5969,14 +8207,62 @@
         [
           "zielenina",
           20,
-          "natka lub mięta"
+          "garść natki (albo mięty)"
         ]
       ],
       "kroki": [
         "Soczewicę gotuj 15 minut w dużej ilości wody, dodaj ryż i gotuj razem, aż oba będą miękkie (ok. 25 minut). Odcedź.",
         "W tym czasie cebulę pokrój w cienkie piórka i smaż na oleju 25–30 minut, aż będzie ciemnozłota, słodka i częściowo chrupiąca — to serce dania.",
-        "Uprażone na sucho przyprawy wymieszaj z soczewicą, ryżem i połową cebuli. Resztę cebuli zostaw na wierzch.",
-        "Sos: jogurt z tartym ogórkiem, czosnkiem, sokiem z cytryny i ziołami (trzymaj osobno, 4 dni)."
+        "Przyprawy upraż 30 sekund na suchej patelni i wymieszaj z soczewicą, ryżem i połową cebuli. Resztę cebuli zostaw na wierzch.",
+        "Sos: jogurt z tartym ogórkiem, czosnkiem, sokiem z cytryny i natką (trzymaj osobno, 4 dni)."
+      ],
+      "kroki_info": [
+        {
+          "e": "Ugotuj soczewicę z ryżem",
+          "min": 40,
+          "tlo": true,
+          "praca": 3,
+          "po": [],
+          "skl": [
+            "soczewica_brazowa",
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Usmaż cebulę na złoto",
+          "min": 38,
+          "po": [],
+          "skl": [
+            "cebula",
+            "olej_rzepakowy"
+          ]
+        },
+        {
+          "e": "Wymieszaj z przyprawami",
+          "min": 4,
+          "po": [
+            0,
+            1
+          ],
+          "skl": [
+            "kumin",
+            "cynamon",
+            "ziele_angielskie",
+            "pieprz"
+          ]
+        },
+        {
+          "e": "Zrób sos jogurtowy",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "jogurt",
+            "ogorek",
+            "czosnek",
+            "cytryna",
+            "zielenina"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6027,9 +8313,39 @@
           "2½ łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "baharat: pieprz, ziele angielskie, cynamon, kumin, kolendra mielona, gałka, papryka słodka"
+          "pieprz",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "ziele_angielskie",
+          1.0,
+          "½ łyżeczki mielonego"
+        ],
+        [
+          "cynamon",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "kumin",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "kolendra_mielona",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "galka",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "papryka_slodka",
+          2.0,
+          "1 łyżeczka"
         ],
         [
           "jogurt",
@@ -6053,11 +8369,90 @@
         ]
       ],
       "kroki": [
-        "Marynata: olej, sok i skórka z cytryny, połowa czosnku, przyprawy. Obtocz w niej udka bez skóry i ziemniaki w ćwiartkach.",
+        "Marynata: olej, sok i skórka z cytryny, połowa czosnku i przyprawy (baharat). Obtocz w niej udka bez skóry i ziemniaki w ćwiartkach.",
         "Rozłóż na blasze z cebulą w ósemkach. Piecz 45 minut w 200°C, w połowie przewróć.",
         "Jogurt czosnkowy: jogurt z resztą czosnku i odrobiną skórki z cytryny.",
         "Surówka: szatkowana kapusta z octem, natką i pieprzem (wytrzyma 4 dni).",
         "Porcje na dalsze dni zamroź; ziemniaki po rozmrożeniu podgrzej na suchej patelni — wrócą chrupkie."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zamarynuj udka i ziemniaki",
+          "min": 10,
+          "skl": [
+            "olej_rzepakowy",
+            [
+              "cytryna",
+              0.9
+            ],
+            [
+              "czosnek",
+              0.5
+            ],
+            [
+              "pieprz",
+              0.7
+            ],
+            "ziele_angielskie",
+            "cynamon",
+            "kumin",
+            "kolendra_mielona",
+            "galka",
+            "papryka_slodka",
+            "udo_kurczaka",
+            "ziemniaki"
+          ]
+        },
+        {
+          "e": "Upiecz na blasze",
+          "min": 45,
+          "tlo": true,
+          "praca": 4,
+          "skl": [
+            "cebula"
+          ]
+        },
+        {
+          "e": "Zrób jogurt czosnkowy",
+          "min": 3,
+          "po": [],
+          "skl": [
+            "jogurt",
+            [
+              "czosnek",
+              0.5
+            ],
+            [
+              "cytryna",
+              0.1
+            ]
+          ]
+        },
+        {
+          "e": "Zrób surówkę",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "kapusta_czerwona",
+            "ocet",
+            "zielenina",
+            [
+              "pieprz",
+              0.3
+            ]
+          ]
+        },
+        {
+          "e": "Zamroź porcje",
+          "min": 3,
+          "podanie": true,
+          "po": [
+            1,
+            2,
+            3
+          ],
+          "skl": []
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6108,9 +8503,24 @@
           "4 łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "1 łyżeczka cynamonu, ziele angielskie, płatki chili, 1 łyżka suszonej mięty"
+          "cynamon",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "ziele_angielskie",
+          0.5,
+          "½ łyżeczki mielonego"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta płatków"
+        ],
+        [
+          "mieta_suszona",
+          3.5,
+          "1 łyżka"
         ],
         [
           "bulgur",
@@ -6132,7 +8542,84 @@
         "Bakłażany pokrój w kostkę, wymieszaj z połową oleju i piecz 25 minut w 220°C, aż się zrumienią (zamiast smażenia — mniej tłuszczu).",
         "Na reszcie oleju zeszklij cebulę, dodaj czosnek i przyprawy, potem pomidory. Gotuj 10 minut.",
         "Dodaj bakłażan i odsączoną ciecierzycę, duś 15 minut. Smakuje lepiej na drugi dzień.",
+        "W tym czasie bulgur zalej wrzątkiem w proporcji 1:1,5 i przykryj na 15 minut.",
         "Podawaj z bulgurem, sokiem z cytryny i łyżką jogurtu."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upiecz bakłażany",
+          "min": 25,
+          "tlo": true,
+          "praca": 6,
+          "po": [],
+          "skl": [
+            "baklazan",
+            [
+              "olej_rzepakowy",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Zrób sos pomidorowy",
+          "min": 14,
+          "tlo": true,
+          "praca": 6,
+          "po": [],
+          "skl": [
+            [
+              "olej_rzepakowy",
+              0.5
+            ],
+            "cebula",
+            "czosnek",
+            "cynamon",
+            "ziele_angielskie",
+            "chili",
+            "mieta_suszona",
+            "pomidory_puszka"
+          ]
+        },
+        {
+          "e": "Duś z ciecierzycą",
+          "min": 15,
+          "tlo": true,
+          "praca": 2,
+          "po": [
+            0,
+            1
+          ],
+          "skl": [
+            "ciecierzyca"
+          ]
+        },
+        {
+          "e": "Zalej bulgur wrzątkiem",
+          "min": 15,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            0,
+            1
+          ],
+          "skl": [
+            "bulgur"
+          ],
+          "koniec_z": 2
+        },
+        {
+          "e": "Podaj z bulgurem",
+          "min": 1,
+          "podanie": true,
+          "po": [
+            2,
+            3
+          ],
+          "skl": [
+            "cytryna",
+            "jogurt"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6178,9 +8665,29 @@
           "4 łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "2 łyżeczki kuminu, 1 łyżeczka cynamonu, ziele angielskie, papryka, chili"
+          "kumin",
+          3.5,
+          "2 łyżeczki"
+        ],
+        [
+          "cynamon",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "ziele_angielskie",
+          1.0,
+          "½ łyżeczki mielonego"
+        ],
+        [
+          "papryka_slodka",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
         ],
         [
           "passata",
@@ -6217,7 +8724,127 @@
         "Wymieszaj mięso z połową startej cebuli, połową czosnku, posiekaną natką, płatkami i połową przypraw. Uformuj podłużne klopsiki.",
         "Obsmaż je na oleju na rumiano i odłóż.",
         "Na tej samej patelni podsmaż resztę cebuli, czosnku i przypraw, dodaj koncentrat i passatę, gotuj 5 minut.",
-        "Włóż koftę do sosu i duś 15 minut. Dopraw sokiem z cytryny. Ugotuj bulgur, jogurt podawaj osobno."
+        "Włóż koftę do sosu i duś 15 minut. Dopraw sokiem z cytryny.",
+        "W tym czasie ugotuj bulgur (zalej wrzątkiem 1:1,5 i gotuj 10 minut).",
+        "Podawaj z bulgurem, jogurt osobno."
+      ],
+      "kroki_info": [
+        {
+          "e": "Uformuj klopsiki",
+          "min": 15,
+          "skl": [
+            "mielone_indyk",
+            [
+              "cebula",
+              0.5
+            ],
+            [
+              "czosnek",
+              0.5
+            ],
+            "zielenina",
+            "platki_owsiane",
+            [
+              "kumin",
+              0.5
+            ],
+            [
+              "cynamon",
+              0.5
+            ],
+            [
+              "ziele_angielskie",
+              0.5
+            ],
+            [
+              "papryka_slodka",
+              0.5
+            ],
+            [
+              "chili",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Obsmaż klopsiki",
+          "min": 10,
+          "skl": [
+            "olej_rzepakowy"
+          ]
+        },
+        {
+          "e": "Zrób sos pomidorowy",
+          "min": 8,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            [
+              "cebula",
+              0.5
+            ],
+            [
+              "czosnek",
+              0.5
+            ],
+            [
+              "kumin",
+              0.5
+            ],
+            [
+              "cynamon",
+              0.5
+            ],
+            [
+              "ziele_angielskie",
+              0.5
+            ],
+            [
+              "papryka_slodka",
+              0.5
+            ],
+            [
+              "chili",
+              0.5
+            ],
+            "koncentrat",
+            "passata"
+          ]
+        },
+        {
+          "e": "Duś koftę w sosie",
+          "min": 15,
+          "tlo": true,
+          "praca": 1,
+          "skl": [
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Ugotuj bulgur",
+          "min": 12,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            2
+          ],
+          "skl": [
+            "bulgur"
+          ],
+          "koniec_z": 3
+        },
+        {
+          "e": "Podaj z jogurtem",
+          "min": 1,
+          "podanie": true,
+          "po": [
+            3,
+            4
+          ],
+          "skl": [
+            "jogurt"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6268,9 +8895,29 @@
           "2½ łyżki"
         ],
         [
-          "przyprawy",
-          6,
-          "2 łyżeczki kuminu, 1 łyżeczka kurkumy, pieprz, chili, sumak (opcjonalnie)"
+          "kumin",
+          2.0,
+          "2 łyżeczki"
+        ],
+        [
+          "kurkuma",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "sumak",
+          1.5,
+          "1 łyżeczka (jeśli masz)"
         ],
         [
           "cytryna",
@@ -6291,9 +8938,99 @@
       "kroki": [
         "Jedną cebulę pokrój w cienkie piórka i usmaż na połowie oleju na ciemnozłoto i chrupko — odłóż na posypkę.",
         "Na reszcie oleju zeszklij pozostałą cebulę, czosnek, kumin i kurkumę.",
-        "Dodaj soczewicę, marchew, ziemniaki i 1,5 l wody. Gotuj 25 minut i zmiksuj na gładki krem.",
+        "Dodaj soczewicę, marchew, ziemniaki i 1,5 l wody. Gotuj 25 minut.",
+        "Zmiksuj zupę na gładki krem.",
         "Chleb pokrój w kostkę, posyp kuminem lub sumakiem i podpiecz na suchej patelni lub w piekarniku.",
-        "Na talerzu: dużo soku z cytryny, chrupiąca cebula, grzanki i natka."
+        "Na talerzu: dużo soku z cytryny, chrupiąca cebula, grzanki, natka, pieprz i szczypta chili."
+      ],
+      "kroki_info": [
+        {
+          "e": "Usmaż chrupiącą cebulę",
+          "min": 15,
+          "po": [],
+          "skl": [
+            [
+              "cebula",
+              0.33
+            ],
+            [
+              "olej_rzepakowy",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Zeszklij cebulę z kuminem",
+          "min": 8,
+          "po": [],
+          "skl": [
+            [
+              "cebula",
+              0.67
+            ],
+            [
+              "olej_rzepakowy",
+              0.5
+            ],
+            "czosnek",
+            [
+              "kumin",
+              0.8
+            ],
+            "kurkuma"
+          ]
+        },
+        {
+          "e": "Gotuj zupę",
+          "min": 25,
+          "tlo": true,
+          "praca": 6,
+          "po": [
+            1
+          ],
+          "skl": [
+            "soczewica",
+            "marchew",
+            "ziemniaki"
+          ]
+        },
+        {
+          "e": "Zmiksuj zupę",
+          "min": 3,
+          "po": [
+            2
+          ],
+          "skl": []
+        },
+        {
+          "e": "Zrób grzanki",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "chleb",
+            "sumak",
+            [
+              "kumin",
+              0.2
+            ]
+          ]
+        },
+        {
+          "e": "Podaj z cytryną",
+          "min": 2,
+          "podanie": true,
+          "po": [
+            0,
+            3,
+            4
+          ],
+          "skl": [
+            "cytryna",
+            "zielenina",
+            "pieprz",
+            "chili"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6337,12 +9074,27 @@
         [
           "ziola_doniczka",
           15,
-          "kolendra"
+          "garść kolendry"
         ],
         [
-          "przyprawy",
-          6,
-          "2 łyżeczki kuminu, 1 łyżeczka kolendry mielonej, chili, szczypta proszku do pieczenia"
+          "kumin",
+          3.5,
+          "2 łyżeczki"
+        ],
+        [
+          "kolendra_mielona",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "proszek_do_pieczenia",
+          0.5,
+          "szczypta"
         ],
         [
           "maka_pelnoziarnista",
@@ -6386,12 +9138,111 @@
         ]
       ],
       "kroki": [
-        "Ciecierzycę dokładnie osusz. Zmiksuj ją z cebulą, czosnkiem, ziołami, przyprawami i 2 łyżkami mąki na grudkowatą masę.",
-        "Uformuj ok. 20 kulek, spłaszcz, posmaruj olejem i piecz 25 minut w 210°C, w połowie przewróć.",
-        "Tortille: wymieszaj mąkę z olejem i taką ilością ciepłej wody, żeby powstało miękkie, niekleiste ciasto (ok. 35 ml na 60 g mąki). Zagnieć 3 minuty, przykryj na 15 minut. Podziel na kulki po ok. 30 g, rozwałkuj bardzo cienko i piecz na suchej, mocno rozgrzanej patelni po 30–40 sekund z każdej strony, aż pojawią się brązowe plamki. Trzymaj zawinięte w ściereczkę, potem w pudełku w lodówce; na dalsze dni zamroź, przekładając papierem do pieczenia. Przed jedzeniem podgrzej kilka sekund na suchej patelni.",
+        "Tortille: wymieszaj mąkę z olejem i taką ilością ciepłej wody, żeby powstało miękkie, niekleiste ciasto (ok. 35 ml na 60 g mąki). Zagnieć 3 minuty i przykryj na 15 minut.",
+        "Ciecierzycę dokładnie osusz. Zmiksuj ją z cebulą, czosnkiem, natką, kolendrą, przyprawami i 2 łyżkami mąki na grudkowatą masę.",
+        "Uformuj ok. 20 kulek, spłaszcz i posmaruj olejem.",
+        "Piecz 25 minut w 210°C, w połowie przewróć.",
+        "W tym czasie podziel ciasto na kulki po ok. 30 g, rozwałkuj bardzo cienko i piecz na suchej, mocno rozgrzanej patelni po 30–40 sekund z każdej strony, aż pojawią się brązowe plamki. Trzymaj zawinięte w ściereczkę, potem w pudełku w lodówce; na dalsze dni zamroź, przekładając papierem do pieczenia.",
         "Pikle: cienko pokrojona kapusta zalana octem z 2 łyżkami wody — gotowe po godzinie, wytrzymują tydzień.",
         "Sos: tahini z jogurtem, sokiem z cytryny i odrobiną wody, aż będzie lejący.",
-        "Podanie: podgrzane falafele w placku z ogórkiem, piklami i sosem."
+        "Podanie: podgrzane falafele w placku (podgrzej go kilka sekund na suchej patelni) z ogórkiem, piklami i sosem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zrób ciasto na tortille",
+          "min": 15,
+          "tlo": true,
+          "praca": 6,
+          "po": [],
+          "skl": [
+            [
+              "maka_pelnoziarnista",
+              0.9
+            ],
+            [
+              "olej_rzepakowy",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Zmiksuj masę na falafele",
+          "min": 10,
+          "po": [],
+          "skl": [
+            "ciecierzyca",
+            "cebula",
+            "czosnek",
+            "zielenina",
+            "ziola_doniczka",
+            "kumin",
+            "kolendra_mielona",
+            "chili",
+            "proszek_do_pieczenia",
+            [
+              "maka_pelnoziarnista",
+              0.1
+            ]
+          ]
+        },
+        {
+          "e": "Uformuj falafele",
+          "min": 10,
+          "skl": [
+            [
+              "olej_rzepakowy",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Upiecz falafele",
+          "min": 25,
+          "tlo": true,
+          "praca": 1,
+          "skl": []
+        },
+        {
+          "e": "Upiecz tortille",
+          "min": 25,
+          "po": [
+            0
+          ],
+          "skl": []
+        },
+        {
+          "e": "Zrób pikle",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "kapusta_czerwona",
+            "ocet"
+          ]
+        },
+        {
+          "e": "Zrób sos tahini",
+          "min": 4,
+          "po": [],
+          "skl": [
+            "tahini",
+            "jogurt",
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Podaj z piklami",
+          "min": 2,
+          "podanie": true,
+          "po": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "skl": [
+            "ogorek"
+          ]
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6412,7 +9263,7 @@
       "trwalosc_dni": 2,
       "skladniki": [
         [
-          "fasola",
+          "fasola_biala",
           240,
           "1 puszka"
         ],
@@ -6432,9 +9283,14 @@
           "1 łyżka"
         ],
         [
-          "przyprawy",
-          2,
-          "kumin, płatki chili"
+          "kumin",
+          1.5,
+          "½ łyżeczki"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta płatków"
         ],
         [
           "pomidorki",
@@ -6453,10 +9309,46 @@
         ]
       ],
       "kroki": [
-        "Odsącz i przepłucz fasolę (płukanie zmywa część soli z zalewy).",
+        "Odsącz i przepłucz białą fasolę (płukanie zmywa część soli z zalewy).",
         "Rozgnieć połowę widelcem z czosnkiem, kuminem, sokiem z cytryny i 2 łyżkami wody; resztę zostaw całą.",
         "Możesz podgrzać w mikrofali 1–2 minuty. Na wierzch: pomidorki, natka, oliwa, chili.",
         "Jedz z chlebem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Odsącz fasolę",
+          "min": 2,
+          "skl": [
+            "fasola_biala"
+          ]
+        },
+        {
+          "e": "Rozgnieć fasolę",
+          "min": 4,
+          "skl": [
+            "czosnek",
+            "kumin",
+            "cytryna"
+          ]
+        },
+        {
+          "e": "Dodaj pomidorki i natkę",
+          "min": 3,
+          "skl": [
+            "pomidorki",
+            "zielenina",
+            "oliwa",
+            "chili"
+          ]
+        },
+        {
+          "e": "Podaj z chlebem",
+          "min": 1,
+          "podanie": true,
+          "skl": [
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true,
@@ -6507,9 +9399,19 @@
           "2 łyżki"
         ],
         [
-          "przyprawy",
-          4,
-          "kumin, papryka wędzona, sumak"
+          "kumin",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "papryka_wedzona",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "sumak",
+          1.5,
+          "1 łyżeczka"
         ],
         [
           "marchew",
@@ -6538,6 +9440,84 @@
         "Baba ganoush: wydrąż miąższ bakłażana, rozgnieć z resztą tahini, cytryny i czosnku.",
         "Obie pasty polej oliwą i posyp papryką i sumakiem. Do tego słupki warzyw i chleb.",
         "Pasty trzymaj w osobnych pudełkach (4 dni w lodówce albo zamroź porcje); warzywa krój na bieżąco."
+      ],
+      "kroki_info": [
+        {
+          "e": "Upiecz bakłażany",
+          "min": 40,
+          "tlo": true,
+          "praca": 2,
+          "po": [],
+          "skl": [
+            "baklazan"
+          ]
+        },
+        {
+          "e": "Zmiksuj hummus",
+          "min": 8,
+          "po": [],
+          "skl": [
+            "ciecierzyca",
+            [
+              "tahini",
+              0.5
+            ],
+            [
+              "cytryna",
+              0.5
+            ],
+            [
+              "czosnek",
+              0.5
+            ],
+            "kumin"
+          ]
+        },
+        {
+          "e": "Zrób baba ganoush",
+          "min": 6,
+          "po": [
+            0,
+            1
+          ],
+          "skl": [
+            [
+              "tahini",
+              0.5
+            ],
+            [
+              "cytryna",
+              0.5
+            ],
+            [
+              "czosnek",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Podaj z warzywami",
+          "min": 3,
+          "podanie": true,
+          "skl": [
+            "oliwa",
+            "papryka_wedzona",
+            "sumak",
+            "marchew",
+            "ogorek",
+            "papryka",
+            "chleb"
+          ]
+        },
+        {
+          "e": "Rozłóż do pudełek",
+          "min": 2,
+          "podanie": true,
+          "po": [
+            2
+          ],
+          "skl": []
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6578,9 +9558,19 @@
           "1½ łyżeczki"
         ],
         [
-          "przyprawy",
-          1,
-          "papryka słodka, płatki chili, suszona mięta lub koperek"
+          "papryka_slodka",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "chili",
+          0.0,
+          "szczypta płatków"
+        ],
+        [
+          "mieta_suszona",
+          0.0,
+          "szczypta (albo suszony koperek)"
         ],
         [
           "chleb",
@@ -6593,6 +9583,42 @@
         "Rano jogurt wymieszaj z czosnkiem i rozsmaruj na talerzu. Jajko zalej na 2 minuty wrzątkiem z czajnika, obierz, przekrój.",
         "Oliwę wymieszaj z papryką i chili (to „masło paprykowe” bez masła), polej jajka i jogurt.",
         "Posyp suszoną miętą lub koperkiem i jedz z chlebem."
+      ],
+      "kroki_info": [
+        {
+          "e": "Ugotuj jajka na tydzień",
+          "min": 10,
+          "tlo": true,
+          "praca": 1,
+          "skl": [
+            "jajo"
+          ]
+        },
+        {
+          "e": "Rozsmaruj jogurt, podgrzej jajko",
+          "min": 4,
+          "skl": [
+            "jogurt",
+            "czosnek"
+          ]
+        },
+        {
+          "e": "Polej masłem paprykowym",
+          "min": 2,
+          "skl": [
+            "oliwa",
+            "papryka_slodka",
+            "chili"
+          ]
+        },
+        {
+          "e": "Posyp miętą",
+          "min": 1,
+          "skl": [
+            "mieta_suszona",
+            "chleb"
+          ]
+        }
       ],
       "mrozi_sie": false,
       "bez_garnkow": true,
@@ -6635,7 +9661,7 @@
         [
           "ziola_doniczka",
           15,
-          "kolendra"
+          "garść kolendry"
         ],
         [
           "platki_owsiane",
@@ -6648,9 +9674,24 @@
           "1 jajko"
         ],
         [
-          "przyprawy",
-          6,
-          "2 łyżeczki kuminu, kolendra mielona, chili, szczypta cynamonu"
+          "kumin",
+          3.5,
+          "2 łyżeczki"
+        ],
+        [
+          "kolendra_mielona",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "cynamon",
+          0.5,
+          "szczypta"
         ],
         [
           "passata",
@@ -6679,14 +9720,129 @@
         ]
       ],
       "kroki": [
-        "Rozmrożoną rybę dokładnie osusz i posiekaj nożem lub krótko zmiksuj z połową cebuli, czosnkiem, ziołami, skórką z cytryny, płatkami, jajkiem i połową przypraw.",
+        "Rozmrożoną rybę dokładnie osusz i posiekaj nożem lub krótko zmiksuj z połową cebuli, czosnkiem, natką, kolendrą, skórką z cytryny, płatkami, jajkiem i połową przypraw.",
         "Uformuj klopsiki mokrymi rękami, obsmaż krótko na oleju (albo piecz 15 minut w 200°C).",
         "Sos: reszta cebuli i przypraw podsmażona z koncentratem, potem passata; gotuj 5 minut.",
-        "Włóż kofta do sosu na 10 minut, dopraw sokiem z cytryny. Ugotuj bulgur."
+        "Włóż kofta do sosu na 10 minut, dopraw sokiem z cytryny.",
+        "W tym czasie ugotuj bulgur (zalej wrzątkiem 1:1,5 i gotuj 10 minut)."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zrób masę rybną",
+          "min": 15,
+          "skl": [
+            "mintaj",
+            [
+              "cebula",
+              0.5
+            ],
+            "czosnek",
+            "zielenina",
+            "ziola_doniczka",
+            [
+              "cytryna",
+              0.3
+            ],
+            "platki_owsiane",
+            "jajo",
+            [
+              "kumin",
+              0.5
+            ],
+            [
+              "kolendra_mielona",
+              0.5
+            ],
+            [
+              "chili",
+              0.5
+            ],
+            [
+              "cynamon",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Obsmaż klopsiki",
+          "min": 15,
+          "skl": [
+            [
+              "olej_rzepakowy",
+              0.6
+            ]
+          ]
+        },
+        {
+          "e": "Zrób sos pomidorowy",
+          "min": 8,
+          "tlo": true,
+          "praca": 3,
+          "po": [],
+          "skl": [
+            [
+              "olej_rzepakowy",
+              0.4
+            ],
+            [
+              "cebula",
+              0.5
+            ],
+            [
+              "kumin",
+              0.5
+            ],
+            [
+              "kolendra_mielona",
+              0.5
+            ],
+            [
+              "chili",
+              0.5
+            ],
+            [
+              "cynamon",
+              0.5
+            ],
+            "koncentrat",
+            "passata"
+          ]
+        },
+        {
+          "e": "Duś kofta w sosie",
+          "min": 10,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            1,
+            2
+          ],
+          "skl": [
+            [
+              "cytryna",
+              0.7
+            ]
+          ]
+        },
+        {
+          "e": "Ugotuj bulgur",
+          "min": 12,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            1,
+            2
+          ],
+          "skl": [
+            "bulgur"
+          ],
+          "koniec_z": 3
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
-      "pora_roku": "zima"
+      "pora_roku": "zima",
+      "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki."
     },
     {
       "id": "tacos_rybne",
@@ -6719,9 +9875,29 @@
           "2½ łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "kumin, papryka wędzona, chili, oregano, czosnek granulowany"
+          "kumin",
+          2.0,
+          "2 łyżeczki"
+        ],
+        [
+          "papryka_wedzona",
+          2.5,
+          "2 łyżeczki"
+        ],
+        [
+          "chili",
+          0.5,
+          "szczypta"
+        ],
+        [
+          "oregano",
+          1.5,
+          "1 łyżeczka"
+        ],
+        [
+          "czosnek_granulowany",
+          1.5,
+          "1 łyżeczka"
         ],
         [
           "kapusta_czerwona",
@@ -6729,7 +9905,7 @@
           "¼ główki"
         ],
         [
-          "cytryna",
+          "limonka",
           120,
           "2 limonki"
         ],
@@ -6760,16 +9936,124 @@
         ]
       ],
       "kroki": [
-        "Tortille: wymieszaj mąkę z olejem i taką ilością ciepłej wody, żeby powstało miękkie, niekleiste ciasto (ok. 35 ml na 60 g mąki). Zagnieć 3 minuty, przykryj na 15 minut. Podziel na kulki po ok. 30 g, rozwałkuj bardzo cienko i piecz na suchej, mocno rozgrzanej patelni po 30–40 sekund z każdej strony, aż pojawią się brązowe plamki. Trzymaj zawinięte w ściereczkę, potem w pudełku w lodówce; na dalsze dni zamroź, przekładając papierem do pieczenia. Przed jedzeniem podgrzej kilka sekund na suchej patelni.",
-        "Rybę osusz, natrzyj przyprawami z łyżką oleju i piecz 12 minut w 220°C (albo smaż 3 minuty z każdej strony). Rozdziel widelcem na kawałki.",
+        "Tortille: wymieszaj mąkę z olejem i taką ilością ciepłej wody, żeby powstało miękkie, niekleiste ciasto (ok. 35 ml na 60 g mąki). Zagnieć 3 minuty i przykryj na 15 minut.",
+        "Rozmrożoną rybę osusz, natrzyj przyprawami z łyżką oleju i piecz 12 minut w 220°C (albo smaż 3 minuty z każdej strony). Rozdziel widelcem na kawałki.",
         "Kapusta: cienko poszatkowana, z sokiem z 1 limonki — wytrzymuje 3 dni.",
         "Pico de gallo: pomidorki, czerwona cebula, kolendra, sok z limonki, chili.",
-        "Sos: jogurt ze skórką i sokiem z limonki. Fasolę rozgnieć z kuminem i podgrzej.",
+        "Sos: jogurt ze skórką i sokiem z limonki. Fasolę rozgnieć ze szczyptą kuminu i podgrzej.",
+        "W tym czasie podziel ciasto na kulki po ok. 30 g, rozwałkuj bardzo cienko i piecz na suchej, mocno rozgrzanej patelni po 30–40 sekund z każdej strony, aż pojawią się brązowe plamki. Trzymaj zawinięte w ściereczkę, potem w pudełku w lodówce; na dalsze dni zamroź, przekładając papierem do pieczenia.",
         "Rybę i tortille na dalsze dni zamroź osobno; podgrzej rybę w mikrofali, tortille na patelni."
+      ],
+      "kroki_info": [
+        {
+          "e": "Zrób ciasto na tortille",
+          "min": 15,
+          "tlo": true,
+          "praca": 6,
+          "po": [],
+          "skl": [
+            "maka_pelnoziarnista",
+            [
+              "olej_rzepakowy",
+              0.6
+            ]
+          ]
+        },
+        {
+          "e": "Upiecz rybę",
+          "min": 14,
+          "tlo": true,
+          "praca": 4,
+          "po": [],
+          "skl": [
+            "mintaj",
+            [
+              "olej_rzepakowy",
+              0.4
+            ],
+            [
+              "kumin",
+              0.8
+            ],
+            "papryka_wedzona",
+            [
+              "chili",
+              0.7
+            ],
+            "oregano",
+            "czosnek_granulowany"
+          ]
+        },
+        {
+          "e": "Poszatkuj kapustę",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "kapusta_czerwona",
+            [
+              "limonka",
+              0.5
+            ]
+          ]
+        },
+        {
+          "e": "Zrób pico de gallo",
+          "min": 6,
+          "po": [],
+          "skl": [
+            "pomidorki",
+            "cebula",
+            "ziola_doniczka",
+            [
+              "limonka",
+              0.25
+            ],
+            [
+              "chili",
+              0.3
+            ]
+          ]
+        },
+        {
+          "e": "Zrób sos i fasolę",
+          "min": 5,
+          "po": [],
+          "skl": [
+            "jogurt",
+            [
+              "limonka",
+              0.25
+            ],
+            "fasola",
+            [
+              "kumin",
+              0.2
+            ]
+          ]
+        },
+        {
+          "e": "Upiecz tortille",
+          "min": 25,
+          "po": [
+            0
+          ],
+          "skl": []
+        },
+        {
+          "e": "Zamroź porcje",
+          "min": 3,
+          "podanie": true,
+          "po": [
+            1,
+            5
+          ],
+          "skl": []
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
-      "pora_roku": "zima"
+      "pora_roku": "zima",
+      "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki."
     },
     {
       "id": "kaszotto_losos_koperek",
@@ -6817,7 +10101,7 @@
           "1 cytryna"
         ],
         [
-          "zielenina",
+          "koperek",
           40,
           "pęczek koperku"
         ],
@@ -6832,17 +10116,92 @@
           "1½ łyżki"
         ],
         [
-          "przyprawy",
-          3,
-          "pieprz, płatki chili"
+          "pieprz",
+          1.5,
+          "do smaku"
+        ],
+        [
+          "chili",
+          1.5,
+          "szczypta płatków"
         ]
       ],
       "kroki": [
         "Na oleju zeszklij cebulę i czosnek, dodaj pęczak i smaż 2 minuty, mieszając.",
         "Wlewaj gorącą wodę po szklance, mieszając, aż kasza będzie miękka i kremowa (ok. 30 minut).",
-        "Łososia upiecz 12 minut w 200°C ze skórką cytryny i rozdziel na płatki. Szpinak dodaj do kaszy na ostatnie 5 minut.",
-        "Zdejmij z ognia, wmieszaj jogurt, sok z cytryny, dużo koperku i pieprzu, a na wierzch łososia.",
+        "Łososia upiecz 12 minut w 200°C ze skórką cytryny i rozdziel na płatki.",
+        "Dodaj szpinak do kaszy i gotuj jeszcze 5 minut.",
+        "Zdejmij z ognia, wmieszaj jogurt, sok z cytryny, dużo koperku, pieprz i płatki chili, a na wierzch łososia.",
         "Porcje na dalsze dni zamroź; po podgrzaniu dodaj łyżkę wody i świeży sok z cytryny."
+      ],
+      "kroki_info": [
+        {
+          "e": "Podsmaż pęczak z cebulą",
+          "min": 7,
+          "po": [],
+          "skl": [
+            "olej_rzepakowy",
+            "cebula",
+            "czosnek",
+            "peczak"
+          ]
+        },
+        {
+          "e": "Gotuj kaszotto, dolewając wodę",
+          "min": 30,
+          "skl": []
+        },
+        {
+          "e": "Upiecz łososia",
+          "min": 14,
+          "tlo": true,
+          "praca": 2,
+          "po": [],
+          "skl": [
+            "losos",
+            [
+              "cytryna",
+              0.3
+            ]
+          ],
+          "koniec_z": 1
+        },
+        {
+          "e": "Dodaj szpinak",
+          "min": 5,
+          "tlo": true,
+          "praca": 1,
+          "po": [
+            1
+          ],
+          "skl": [
+            "szpinak_mrozony"
+          ]
+        },
+        {
+          "e": "Wmieszaj jogurt i koperek",
+          "min": 3,
+          "po": [
+            2,
+            3
+          ],
+          "skl": [
+            "jogurt",
+            [
+              "cytryna",
+              0.7
+            ],
+            "koperek",
+            "pieprz",
+            "chili"
+          ]
+        },
+        {
+          "e": "Zamroź porcje",
+          "min": 3,
+          "podanie": true,
+          "skl": []
+        }
       ],
       "mrozi_sie": true,
       "bez_garnkow": false,
@@ -6884,9 +10243,29 @@
           "3 łyżki"
         ],
         [
-          "przyprawy",
-          8,
-          "2 łyżeczki kuminu, 1 łyżeczka cynamonu, ziele angielskie, kurkuma, pieprz"
+          "kumin",
+          3.5,
+          "2 łyżeczki"
+        ],
+        [
+          "cynamon",
+          2.0,
+          "1 łyżeczka"
+        ],
+        [
+          "ziele_angielskie",
+          1.0,
+          "½ łyżeczki mielonego"
+        ],
+        [
+          "kurkuma",
+          1.0,
+          "½ łyżeczki"
+        ],
+        [
+          "pieprz",
+          0.5,
+          "do smaku"
         ],
         [
           "czosnek",
@@ -6916,14 +10295,85 @@
       ],
       "kroki": [
         "Cebulę w piórkach smaż na oleju 25 minut, aż będzie bardzo ciemna, prawie brązowa. Połowę odłóż na wierzch.",
-        "Do reszty cebuli dodaj czosnek i przyprawy, potem ryż i wodę (2,5 raza więcej niż ryżu). Gotuj pod przykryciem 30 minut.",
-        "Rybę natrzyj kuminem i skórką cytryny, połóż na ryżu na ostatnie 10 minut gotowania.",
+        "Do reszty cebuli dodaj czosnek i przyprawy, potem ryż i wodę (2,5 raza więcej niż ryżu). Gotuj pod przykryciem 20 minut.",
+        "Rozmrożoną rybę natrzyj kuminem i skórką cytryny, połóż na ryżu i gotuj pod przykryciem jeszcze 10 minut.",
         "Migdały upraż na suchej patelni. Sos: tahini z sokiem z cytryny i wodą.",
         "Podawaj z cebulą, migdałami, natką i sosem."
       ],
+      "kroki_info": [
+        {
+          "e": "Usmaż cebulę na ciemno",
+          "min": 32,
+          "skl": [
+            "cebula",
+            "olej_rzepakowy"
+          ]
+        },
+        {
+          "e": "Gotuj ryż z przyprawami",
+          "min": 20,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            "czosnek",
+            [
+              "kumin",
+              0.7
+            ],
+            "cynamon",
+            "ziele_angielskie",
+            "kurkuma",
+            "pieprz",
+            "ryz_brazowy"
+          ]
+        },
+        {
+          "e": "Połóż rybę na ryżu",
+          "min": 10,
+          "tlo": true,
+          "praca": 3,
+          "skl": [
+            "mintaj",
+            [
+              "kumin",
+              0.3
+            ],
+            [
+              "cytryna",
+              0.3
+            ]
+          ]
+        },
+        {
+          "e": "Upraż migdały, zrób sos",
+          "min": 5,
+          "po": [],
+          "skl": [
+            "migdaly",
+            "tahini",
+            [
+              "cytryna",
+              0.7
+            ]
+          ]
+        },
+        {
+          "e": "Podaj z natką",
+          "min": 2,
+          "podanie": true,
+          "po": [
+            2,
+            3
+          ],
+          "skl": [
+            "zielenina"
+          ]
+        }
+      ],
       "mrozi_sie": true,
       "bez_garnkow": false,
-      "pora_roku": "zima"
+      "pora_roku": "zima",
+      "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki."
     }
   ]
 }

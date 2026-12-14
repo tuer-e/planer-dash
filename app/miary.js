@@ -52,6 +52,8 @@ const FORMY = {
   torebka: ["torebka", "torebki", "torebek", "torebki"],
   bakłażan: ["bakłażan", "bakłażany", "bakłażanów", "bakłażana"],
   ziemniak: ["ziemniak", "ziemniaki", "ziemniaków", "ziemniaka"],
+  ziarno: ["ziarno", "ziarna", "ziaren", "ziarna"],
+  goździk: ["goździk", "goździki", "goździków", "goździka"],
 };
 // „1 mała” (cebula), „2 duże” (jabłka): rozmiar zamiast miary. Odmiana według rodzaju słowa z przepisu.
 const ROZMIARY = {
