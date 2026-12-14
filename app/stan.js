@@ -226,6 +226,14 @@ export function planZDopisanymi(dane, od) {
   };
 }
 
+// Ile porcji dania gotujesz w tym tygodniu na raz: partia z poniedziałkowego gotowania, a gdy dania tam nie ma —
+// dopisane spoza planu (np. dla gości); null, gdy nie ma go w planie.
+export function porcjeDoGotowania(dane, od, id) {
+  const grupy = (planZDopisanymi(dane, od)?.grupy ?? []).filter((g) => g.przepis === id || (g.dodatkowe ?? []).includes(id));
+  const ile = (rodzaj) => grupy.filter((g) => g.rodzaj === rodzaj).reduce((s, g) => s + porcje(g), 0);
+  return ile("partia") || ile("dopisane") || null;
+}
+
 // Porcje w zamrażarce, które planer może wziąć do planu (tylko dania z poniedziałkowego gotowania).
 function wZamrazarce(dane, ctx) {
   const wynik = {};

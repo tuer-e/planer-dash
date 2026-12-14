@@ -1,5 +1,5 @@
 // Tydzień: gdzie jesteś, co gotujesz w poniedziałek (z „Zamień”), co bez gotowania i lista zakupów.
-import { opcjePodmiany, porcje, slotyJedzone } from "../../silnik/generator.js";
+import { opcjePodmiany, osobyWDniu, porcje, slotyJedzone } from "../../silnik/generator.js";
 import { listaZakupow, tekstPozycji } from "../../silnik/zakupy.js";
 import { kontekst, planZDopisanymi, tenTydzien, ulozTydzien, usunDopisane, zamienDanie } from "../stan.js";
 import { arkuszOpcji, dodaj, dzis, esc, kopiujTekst, krotkaNazwa, odmiana, pokazArkusz, porcjeTxt, powiadom, przyciskWiecej, zakresTygodnia, zamknijArkusz, zl } from "../narzedzia.js";
@@ -9,12 +9,14 @@ import { kafelDnia, przelacz, stanDnia, takieSame as takieSameDni, zPlanu as zPl
 const zPlanu = (plan) => ({ ...zPlanuDni(plan), osoby: { ...(plan?.osoby_dni ?? {}) } });
 const takieSame = (a, b) => takieSameDni(a, b)
   && JSON.stringify(Object.entries(a.osoby ?? {}).sort()) === JSON.stringify(Object.entries(b.osoby ?? {}).sort());
-import { usunProdukt } from "../kuchnia.js";
+import { dopiszProdukt, usunProdukt } from "../kuchnia.js";
+import { nazwaProduktu, skalujMiare } from "../miary.js";
 import { DNI_ZAKUPOW, dzienSkrot, GODZINY_ZAKUPOW, kiedyZakupy, opisKiedy, podzielListe, wDzien } from "../zakupy-kiedy.js";
 import { adresSkrotu, NAZWA_KALENDARZA, NAZWA_LISTY, NAZWA_SKROTU, paczkaDlaSkrotu } from "../kalendarz.js";
 
 const WARIANTY_OPIS = { A: "pon–śr", B: "czw–pt", C: "sob–pon" };
 let wyjazdySzkic = null; // dni wyjazdu wybrane przed ułożeniem planu
+let pokazSzafke = null; // tydzień, w którym rozwinięto sprawdzoną szafkę (po sprawdzeniu wszystkiego zwija się do jednej linii)
 
 function wybranyTydzien(app) {
   const czesci = (app.argument ?? "").split("/");
@@ -164,9 +166,11 @@ function kartaDania(app, od, idGrupy) {
   if (!g) return;
   const ctx = kontekst(app.dane, od);
   const p = ctx.przepisy[g.przepis];
+  // Na raz gotujesz całą partię (i danie na okazję); resztę robisz na bieżąco, na jeden posiłek.
+  const ileGotujesz = g.rodzaj === "partia" || g.rodzaj === "okazja" ? porcje(g) : osobyWDniu(g, slotyJedzone(g)[0]?.[0] ?? 0);
   const opis = g.rodzaj === "partia" ? opisDania(g, ctx) : `${g.rodzaj === "wariant" ? WARIANTY_OPIS[g.id.slice(-1)] ?? "" : dniGrupy(g, od)} · ok. ${p.czas_min} min`;
   arkuszOpcji(p.nazwa, [
-    { nazwa: "Przepis", href: `#przepis/${encodeURIComponent(g.przepis)}` },
+    { nazwa: "Przepis", opis: `na ${porcjeTxt(ileGotujesz)}`, href: `#przepis/${encodeURIComponent(g.przepis)}/${ileGotujesz}` },
     { nazwa: "Zamień na inne danie", akcja: "zamien", dane: { grupa: g.id } },
     g.rodzaj === "partia" ? { nazwa: "Gotuj tylko to", opis: "krok po kroku", href: `#gotowanie/przepis/${encodeURIComponent(g.przepis)}` } : null,
   ], { opis });
@@ -253,13 +257,54 @@ function arkuszZakupow(app, od) {
 }
 
 
+// Na co idzie pozycja: „Curry z ciecierzycą (8 porcji): 2 puszki” — ta sama miara co w przepisie otwartym z planu.
+// Dwa składniki jednego dania kupowane jako ten sam produkt: „2 jajka + 4 białka”.
+function naCoIdzie(x, ctx) {
+  const dania = new Map();
+  for (const d of x.dania ?? []) {
+    const klucz = d.przepis ?? d.nazwa;
+    if (!dania.has(klucz)) dania.set(klucz, []);
+    dania.get(klucz).push(d);
+  }
+  return [...dania.values()].map((czesci) => {
+    const d = czesci[0];
+    const p = d.przepis && ctx.przepisy[d.przepis];
+    const gramy = czesci.reduce((s, c) => s + c.gramy, 0);
+    if (!p) return `${d.nazwa === "dodatki dnia" ? "dodatki do posiłków" : d.nazwa}: ${Math.round(gramy)} g`;
+    const miary = czesci.flatMap((c) => p.skladniki.filter(([pid]) => pid === c.produkt).map(([, , m]) => skalujMiare(m, d.porcje / p.porcje)));
+    return `${krotkaNazwa(p.nazwa, 26)} (${porcjeTxt(d.porcje)}): ${miary.length ? miary.join(" + ") : `${Math.round(gramy)} g`}`;
+  });
+}
+
+// Przyprawy i ocet: zwykle są w domu, więc nie idą na listę — tylko do sprawdzenia przed wyjściem do sklepu.
+function sekcjaSzafki(app, od, lista, ctx, kupione) {
+  const szafka = lista.w_szafce ?? [];
+  if (!szafka.length) return "";
+  const dopisane = app.dane.dopisane_produkty?.[od] ?? [];
+  const sprawdzone = (x) => kupione[`?${x.id}`] || dopisane.includes(x.id);
+  const wszystko = szafka.every(sprawdzone);
+  if (wszystko && pokazSzafke !== od) {
+    return `<section class="sekcja"><div class="rozsun"><span class="wyciszony">Szafka sprawdzona: ${odmiana(szafka.length, "pozycja", "pozycje", "pozycji")}</span>
+      <button type="button" class="link" data-akcja="pokazSzafke">pokaż</button></div></section>`;
+  }
+  return `<section class="sekcja"><h2>Sprawdź w szafce</h2>
+    <p class="ciemny maly">Przyprawy i ocet zwykle masz. Zaznacz, co jest; czego brak — dopisz do listy.</p><div>${szafka.map((x) => {
+      const naLiscie = dopisane.includes(x.id);
+      return `<label class="zakupy-pozycja${kupione[`?${x.id}`] && !naLiscie ? " kupione" : ""}">
+        <input type="checkbox" data-zmiana="kupione" data-id="?${esc(x.id)}"${sprawdzone(x) ? " checked" : ""}${naLiscie ? " disabled" : ""}>
+        <span style="flex-grow:1"><b>${esc(nazwaProduktu(x.nazwa))}</b>${naCoIdzie(x, ctx).map((l) => `<br><span class="ciemny maly">${esc(l)}</span>`).join("")}${naLiscie ? `<br><span class="wyciszony maly">dopisane do listy</span>` : ""}</span>
+        ${naLiscie ? "" : `<button type="button" class="link" data-akcja="brakWSzafce" data-id="${esc(x.id)}">brak</button>`}
+      </label>`;
+    }).join("")}</div>${wszystko ? `<button type="button" class="link" data-akcja="zwinSzafke" style="align-self:flex-start">zwiń</button>` : ""}</section>`;
+}
+
 function rysujZakupy(app, od, plan, nastepny) {
   const { ctx, lista, kiedy, teraz, dokup } = zakupyTygodnia(app, od);
   const kupione = app.dane.kupione[od] ?? {};
   const wiersz = (x) => `
       <label class="zakupy-pozycja${kupione[x.id] ? " kupione" : ""}">
         <input type="checkbox" data-zmiana="kupione" data-id="${x.id}"${kupione[x.id] ? " checked" : ""}>
-        <span style="flex-grow:1"><b>${esc(x.nazwa)}</b><br><span class="wyciszony maly">${esc(x.ilosc)}${x.do_sprawdzenia ? " · sprawdź, czy masz" : ""}</span></span>
+        <span style="flex-grow:1"><b>${esc(x.nazwa)}</b><br><span class="wyciszony maly">${esc(x.ilosc)}${x.do_sprawdzenia ? " · sprawdź, czy masz" : ""}</span>${naCoIdzie(x, ctx).map((l) => `<br><span class="ciemny maly">${esc(l)}</span>`).join("")}</span>
         ${x.do_sprawdzenia ? `<button type="button" class="link" data-akcja="mam" data-id="${x.id}">mam</button>` : ""}
       </label>`;
   const dopisane = app.dane.dodatkowe[od] ?? [];
@@ -271,15 +316,16 @@ function rysujZakupy(app, od, plan, nastepny) {
       ${kiedy.dzien !== 0 ? `<p class="ciemny maly">zakupy: ${opisKiedy(od, kiedy)}</p>` : ""}</header>
     <div class="rzad-glowny"><button type="button" class="przycisk glowny" data-akcja="kopiujListe">Kopiuj listę</button>${przyciskWiecej("opcjeListy")}</div>
     ${dopisane.length ? `<section class="sekcja"><h2>Dopisane spoza planu</h2>${dopisane.map((x) => `
-      <div class="rozsun"><a class="link" href="#przepis/${encodeURIComponent(x.przepis)}">${esc(ctx.przepisy[x.przepis]?.nazwa ?? x.przepis)} · ${porcjeTxt(x.porcje)}</a>
+      <div class="rozsun"><a class="link" href="#przepis/${encodeURIComponent(x.przepis)}/${x.porcje}">${esc(ctx.przepisy[x.przepis]?.nazwa ?? x.przepis)} · ${porcjeTxt(x.porcje)}</a>
       <button type="button" class="link" data-akcja="usunDopisane" data-id="${x.id}">Usuń</button></div>`).join("")}
       <p class="wyciszony maly">Ich składniki są już na liście poniżej.</p></section>` : ""}
-    ${produktyZKuchni.length ? `<section class="sekcja"><h2>Dopisane z kuchni</h2><div>${produktyZKuchni.map((id) => `
+    ${produktyZKuchni.length ? `<section class="sekcja"><h2>Dopisane produkty</h2><div>${produktyZKuchni.map((id) => `
       <label class="zakupy-pozycja${kupione[`+${id}`] ? " kupione" : ""}">
         <input type="checkbox" data-zmiana="kupione" data-id="+${esc(id)}"${kupione[`+${id}`] ? " checked" : ""}>
         <span style="flex-grow:1"><b>${esc(ctx.produkty[id]?.nazwa ?? id)}</b></span>
         <button type="button" class="link" data-akcja="usunProdukt" data-id="${esc(id)}">usuń</button>
       </label>`).join("")}</div></section>` : ""}
+    ${sekcjaSzafki(app, od, lista, ctx, kupione)}
     ${dokup.length ? `<h2 class="czesc-zakupow">Kup ${esc(wDzien(dodaj(od, kiedy.dzien)))}</h2>
       <p class="ciemny maly">Trwałe i to, co wytrzyma do użycia.</p>` : ""}
     ${lista.dzialy.map((d) => ({ ...d, pozycje: d.pozycje.filter((x) => teraz.includes(x)) })).filter((d) => d.pozycje.length)
@@ -409,6 +455,21 @@ export const akcje = {
   },
   zakupyGotowe(app) {
     zamknijArkusz();
+    app.odswiez();
+  },
+  brakWSzafce(app, cel) {
+    const { od } = wybranyTydzien(app);
+    dopiszProdukt(app.dane, od, cel.dataset.id);
+    app.zapisz();
+    app.odswiez();
+    powiadom("Dopisane do listy zakupów.");
+  },
+  pokazSzafke(app) {
+    pokazSzafke = wybranyTydzien(app).od;
+    app.odswiez();
+  },
+  zwinSzafke(app) {
+    pokazSzafke = null;
     app.odswiez();
   },
   usunProdukt(app, cel) {

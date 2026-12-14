@@ -13,7 +13,7 @@ let zakladka = "lodowka";
 const ekran = document.getElementById("ekran");
 
 export const app = {
-  wersja: "25",
+  wersja: "26",
   pomiar: "",
   dane: wczytaj(),
   ekran: "lodowka",

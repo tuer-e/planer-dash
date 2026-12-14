@@ -61,12 +61,16 @@ const ROZMIARY = {
   duża: ["duża", "duże", "dużych", "dużej"], duży: ["duży", "duże", "dużych", "dużego"], duże: ["duże", "duże", "dużych", "dużego"],
   średnia: ["średnia", "średnie", "średnich", "średniej"], średni: ["średni", "średnie", "średnich", "średniego"],
   średnie: ["średnie", "średnie", "średnich", "średniego"],
+  czerwona: ["czerwona", "czerwone", "czerwonych", "czerwonej"], czerwony: ["czerwony", "czerwone", "czerwonych", "czerwonego"],
 };
 Object.assign(FORMY, ROZMIARY);
 const LEMAT = {};
 for (const [j, f] of Object.entries(FORMY)) if (!(j in ROZMIARY)) for (const w of f) LEMAT[w] ??= j;
 for (const j of Object.keys(ROZMIARY)) LEMAT[j] = j;
-Object.assign(LEMAT, { małej: "mała", małych: "małe", dużej: "duża", dużych: "duże", średniej: "średnia", średnich: "średnie" });
+Object.assign(LEMAT, {
+  małej: "mała", małych: "małe", dużej: "duża", dużych: "duże", średniej: "średnia", średnich: "średnie",
+  czerwonej: "czerwona", czerwone: "czerwona", czerwonych: "czerwona",
+});
 
 const ULAMKI = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅕": 0.2, "⅖": 0.4, "⅗": 0.6, "⅘": 0.8 };
 const ZNAKI = [[0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"], [0.2, "⅕"], [0.4, "⅖"], [0.6, "⅗"], [0.8, "⅘"]];
@@ -110,6 +114,74 @@ export function piszMiare({ ile, jedn, dopisek = "", tekst = "" }) {
   const n = Math.round(ile);
   const forma = ulamek ? f[3] : n === 1 ? f[0] : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? f[1] : f[2];
   return [txt, forma, dopisek].filter(Boolean).join(" ");
+}
+
+// Miara na inną liczbę porcji: „1½ puszki” × 2 → „3 puszki”. Zaokrąglenie kuchenne: poniżej 3 do ćwiartek albo
+// trzecich, poniżej 10 do połówek, wyżej do całych; ząbków, kromek itp. nie dzielimy.
+// Miary opisowe: liczba w środku też się zmienia („sok z ¼ cytryny” → „sok z ½ cytryny”), bez liczby — dopisek „(×2)”.
+const BEZ_ILOSCI = /^(do smaku|odrobina|opcjonalnie)/i;
+const ROWNE = [...new Set([0.2, ...Array.from({ length: 13 }, (_, i) => i / 4), ...Array.from({ length: 10 }, (_, i) => i / 3)])].filter((x) => x > 0);
+// Bez liczby z przodu te słowa to raczej nazwa („papryka słodka i wędzona” — przyprawa), nie ilość sztuk.
+const WARZYWA = new Set(["papryka", "marchewka", "cebula", "cytryna", "limonka", "ogórek", "gruszka", "jabłko", "banan", "cukinia", "burak", "dynia", "pomarańcza", "bakłażan", "ziemniak", "korzeń"]);
+const ZNAK_LICZBY = "[\\d¼½¾⅓⅔⅕⅖⅗⅘]";
+
+function zaokrKuchenne(ile, jedn) {
+  if (CALE.has(jedn) || jedn === "szczypta") return Math.max(1, Math.round(ile));
+  // Sztuki według rozmiaru („2 duże” cebule): od dwóch w górę całe — nikt nie kroi 6½ cebuli.
+  if (jedn in ROZMIARY && ile >= 2) return Math.round(ile);
+  if (ile < 3) return ROWNE.reduce((a, b) => (Math.abs(b - ile) < Math.abs(a - ile) - 1e-9 ? b : a));
+  if (ile < 10) return Math.round(ile * 2) / 2;
+  return Math.round(ile);
+}
+
+const czynnikTxt = (k) => liczba(k).txt;
+
+export function skalujMiare(miara, czynnik) {
+  if (Math.abs(czynnik - 1) < 1e-9) return miara;
+  let t = String(miara ?? "").trim();
+  const ok = /^ok\.\s+/.exec(t);
+  if (ok) t = t.slice(ok[0].length);
+  t = t.replace(/^(\d+) i ([¼½¾⅓⅔⅕⅖⅗⅘])/u, "$1$2"); // „1 i ⅓ łyżki”
+  const przed = ok ? "ok. " : "";
+  // „1 woreczek + ¼” → 1¼ woreczka.
+  const plus = new RegExp(`\\s*\\+\\s*((?:\\d+)?[¼½¾⅓⅔⅕⅖⅗⅘]|\\d+(?:[.,]\\d+)?)\\s*$`, "u").exec(t);
+  if (plus && /^\d|^[¼½¾⅓⅔⅕⅖⅗⅘]/u.test(t)) {
+    const m0 = czytajMiare(t.slice(0, plus.index));
+    if (m0.jedn) {
+      const reszta = /^(\d+)?([¼½¾⅓⅔⅕⅖⅗⅘])?/u.exec(plus[1]);
+      t = piszMiare({ ...m0, ile: m0.ile + Number(reszta[1] ?? 0) + (ULAMKI[reszta[2]] ?? 0) });
+    }
+  }
+  // Nawiasy z liczbami („(8 tortilli)”, „(800 g)”) po przeliczeniu byłyby nieprawdziwe — znikają.
+  t = t.replace(new RegExp(`\\s*\\([^)]*${ZNAK_LICZBY}[^)]*\\)`, "gu"), "").trim();
+  // „100 g (¼ opakowania 400 g)”: gramy, bez nawiasu (po przeliczeniu już nieprawdziwego).
+  const gramy = /^(\d+(?:[.,]\d+)?)\s*g(\s|$)/.exec(t);
+  if (gramy) return `${przed}${Math.max(1, Math.round(Number(gramy[1].replace(",", ".")) * czynnik))} g`;
+  const m = czytajMiare(t);
+  const bezLiczby = !new RegExp(`^(${ZNAK_LICZBY}|pół)`, "u").test(t);
+  const slowo0 = t.split(/\s+/)[0].toLowerCase();
+  // „papryka słodka i wędzona” (przyprawa) albo samo „liście” (kilka, nie jeden): opis, nie ilość.
+  if (m.jedn && bezLiczby && ((WARZYWA.has(m.jedn) && m.dopisek) || (FORMY[m.jedn] && slowo0 !== m.jedn && !(m.jedn in ROZMIARY)))) {
+    return `${przed}${t} (×${czynnikTxt(czynnik)})`;
+  }
+  if (!m.jedn) {
+    if (BEZ_ILOSCI.test(t)) return miara;
+    const liczbaW = [...t.matchAll(/(\d+(?:[.,]\d+)?)?([¼½¾⅓⅔⅕⅖⅗⅘])?/gu)].find((x) => x[0]);
+    if (!liczbaW) return `${przed}${t} (×${czynnikTxt(czynnik)})`;
+    const ile = (liczbaW[1] ? Number(liczbaW[1].replace(",", ".")) : 0) + (liczbaW[2] ? ULAMKI[liczbaW[2]] : 0);
+    return przed + t.slice(0, liczbaW.index) + liczba(zaokrKuchenne(ile * czynnik, null)).txt + t.slice(liczbaW.index + liczbaW[0].length);
+  }
+  // „1 duży filet” → „2 duże filety”: rozmiar i rzeczownik odmieniamy razem („1 duża tortilla” — tortilli nie dzielimy).
+  const [slowo = "", ...reszta] = m.dopisek.split(/\s+/);
+  const rzecz = m.jedn in ROZMIARY && LEMAT[slowo.toLowerCase()] && !(LEMAT[slowo.toLowerCase()] in ROZMIARY) ? LEMAT[slowo.toLowerCase()] : null;
+  const ile = zaokrKuchenne(m.ile * czynnik, CALE.has(rzecz) ? rzecz : m.jedn);
+  if (Math.abs(ile - m.ile) < 1e-9 && t === String(miara).trim()) return miara; // tyle samo: zostaje słowo z przepisu („szczypta”)
+  if (rzecz) {
+    const rozmiar = piszMiare({ ile, jedn: m.jedn });
+    const forma = piszMiare({ ile, jedn: rzecz }).split(" ").slice(1).join(" ");
+    return [przed + rozmiar, forma, ...reszta].filter(Boolean).join(" ");
+  }
+  return przed + piszMiare({ ...m, ile });
 }
 
 // Następna / poprzednia ilość w tej samej mierze (¼, ⅓, ½, ⅔, ¾, 1, 1½, 2…). Gramy: krok 10 albo 25 g.

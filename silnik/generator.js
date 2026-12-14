@@ -686,10 +686,13 @@ export function dodatkiDnia(grupy, d, ctx) {
 }
 
 // Gramy do kupienia na produkt (po zamianach) + nazwy dań, które go używają.
+// `dania`: ile z tego idzie na które danie (przepis, porcje, gramy) — do rozbicia pozycji na liście zakupów.
 export function zapotrzebowanie(grupy, ctx, zamiany = {}) {
   zamiany = zamiany || {};
   const potrzeby = {};
-  const dodaj = (idProduktu, gramyJadalne, skad) => {
+  const porcjeDan = {};
+  const dodaj = (idProduktu, gramyJadalne, skad, przepis = null) => {
+    const zPrzepisu = idProduktu;
     idProduktu = zamiany[idProduktu] ?? idProduktu;
     const p = ctx.produkty[idProduktu];
     let gramy = gramyJadalne * 100.0 / (p.jadalne_proc ?? 100);
@@ -698,19 +701,24 @@ export function zapotrzebowanie(grupy, ctx, zamiany = {}) {
       idProduktu = p.kupowane_jako;
       gramy = sztuki * ctx.produkty[idProduktu].sztuka_g;
     }
-    const wpis = potrzeby[idProduktu] ?? (potrzeby[idProduktu] = { gramy: 0.0, uzyte_w: new Set() });
+    const wpis = potrzeby[idProduktu] ?? (potrzeby[idProduktu] = { gramy: 0.0, uzyte_w: new Set(), dania: {} });
     wpis.gramy += gramy;
     wpis.uzyte_w.add(skad);
+    // Osobno każdy składnik przepisu: jajko i białka to w sklepie te same jajka, ale w przepisie dwie miary.
+    const danie = wpis.dania[`${przepis ?? skad}|${zPrzepisu}`] ??= { przepis, nazwa: skad, produkt: zPrzepisu, porcje: 0, gramy: 0.0 };
+    danie.gramy += gramy;
   };
   for (const g of grupy) {
     if (g.rodzaj === "zamrazarka") continue;
     const ile = porcje(g);
     for (const i of przepisyGrupy(g)) {
       const przepis = ctx.przepisy[i];
-      for (const [idProduktu, gramy] of przepis.skladniki) dodaj(idProduktu, gramy * ile / przepis.porcje, przepis.nazwa);
+      porcjeDan[i] = (porcjeDan[i] ?? 0) + ile;
+      for (const [idProduktu, gramy] of przepis.skladniki) dodaj(idProduktu, gramy * ile / przepis.porcje, przepis.nazwa, i);
     }
   }
   for (let d = 0; d < LICZBA_DNI; d++) for (const x of dodatkiDnia(grupy, d, ctx)) dodaj(x.produkt, x.gramy, "dodatki dnia");
+  for (const wpis of Object.values(potrzeby)) for (const danie of Object.values(wpis.dania)) if (danie.przepis) danie.porcje = porcjeDan[danie.przepis];
   return potrzeby;
 }
 

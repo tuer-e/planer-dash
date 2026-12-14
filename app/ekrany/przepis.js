@@ -1,17 +1,19 @@
 // Przepis: otwiera się nad ekranem, z którego przyszedłeś, a „Wróć” prowadzi z powrotem.
-// Adres: #przepis/<id> albo #przepis/<id>/<liczba porcji> (np. z „Goście”).
+// Adres: #przepis/<id> albo #przepis/<id>/<liczba porcji> (z planu, z gotowania, z „Goście”) — wtedy składniki
+// są przeliczone na tyle porcji, ile gotujesz (tak samo liczy lista zakupów), z przełącznikiem na przepis bazowy.
 import { wartosciPorcji } from "../../silnik/katalog.js";
 import { doPodania, krokiDania } from "../harmonogram.js";
 import {
   dopiszDoZakupow, kontekst, MAKS_NOTATKI, notatka, opisZmian, planZDopisanymi, przepisOryginalny, przepisy, podobneWSmaku, przywrocOryginal, smaki, tekstZamian, tenTydzien, ustawNotatke,
   wersjaPrzepisu, zapiszWersjePrzepisu,
 } from "../stan.js";
-import { czytajMiare, doSzukania, krokIlosci, nazwaProduktu, piszMiare, zwyklaMiara } from "../miary.js";
+import { czytajMiare, doSzukania, krokIlosci, nazwaProduktu, piszMiare, skalujMiare, zwyklaMiara } from "../miary.js";
 import { arkuszOpcji, dataSlownie, dodaj, esc, kopiujTekst, odmiana, pokazArkusz, porcjeTxt, powiadom, przyciskWiecej, zakresTygodnia, zamknijArkusz } from "../narzedzia.js";
 
 let porcjeDoZakupow = null;
 let ostatniPrzepis = null;
 let edytuje = false; // czy pole notatki jest otwarte
+let naBaze = false; // przepis otwarty na Twoje porcje, ale chcesz zobaczyć ilości z przepisu bazowego
 // Składniki do zmiany (kopia robocza na czas jednej zmiany — każda zmiana zapisuje się od razu jako Twoja wersja).
 // Ilości w miarach kuchennych, gramy liczone w tle.
 let skladniki = null; // [{produkt, ile, jedn, dopisek, tekst, gNaJedn, miara, zmienione, zamiast, dodany}]
@@ -41,16 +43,18 @@ export function rysuj(app) {
     porcjeDoZakupow = porcje ?? 2;
     edytuje = false;
     skladniki = null;
+    naBaze = false;
   }
   const w = wartosciPorcji(p, ctx.produkty);
+  const k = czynnik(p, porcje);
   const podanie = p.kroki.filter(doPodania);
   const wersja = wersjaPrzepisu(app.dane, id);
   return `<header class="naglowek">${wroc}<h1>${esc(p.nazwa)}</h1>
       <p class="wyciszony">${odmiana(p.porcje, "porcja", "porcje", "porcji")} · ok. ${p.czas_min} min${p.na_zapas ? ` · lodówka ${odmiana(p.trwalosc_dni, "dzień", "dni", "dni")}` : ""}${p.mrozi_sie ? " · mrozi się" : ""}${wersja ? ` · Twoja wersja z ${dataSlownie(wersja.zmieniono)}` : ""}</p></header>
     <div class="rzad-glowny"><a class="przycisk glowny" href="#gotowanie/przepis/${encodeURIComponent(id)}">Gotuj krok po kroku</a>${przyciskWiecej("opcjePrzepisu")}</div>
     ${sekcjaNotatki(app, id)}
-    ${sekcjaSkladnikow(app, id, p, ctx)}
-    <section class="sekcja"><h2>Przygotowanie</h2>${uwagaOZamianach(app, id, ctx)}<ol class="kroki">${krokiDania(p).map((k) => `<li>${esc(k.tekst)}</li>`).join("")}</ol></section>
+    ${sekcjaSkladnikow(app, id, p, ctx, porcje)}
+    <section class="sekcja"><h2>Przygotowanie</h2>${uwagaOZamianach(app, id, ctx)}${k !== 1 ? `<p class="wyciszony maly">Ilości w krokach są na ${porcjeTxt(p.porcje)}. Gotujesz ${porcjeTxt(porcje)} — bierz ${razy(k)}.</p>` : ""}<ol class="kroki">${krokiDania(p).map((k) => `<li>${esc(k.tekst)}</li>`).join("")}</ol></section>
     ${podanie.length ? `<section class="sekcja"><h2>Podanie</h2>${podanie.map((t) => `<p>${esc(t)}</p>`).join("")}</section>` : ""}
     <p class="ciemny maly">Porcja: ok. ${Math.round(w.kcal)} kcal · sód ${Math.round(w.sod_mg)} mg · ok. ${w.koszt_zl.toFixed(2).replace(".", ",")} zł</p>`;
 }
@@ -59,7 +63,15 @@ export function rysuj(app) {
 
 const nazwa = (ctx, id) => nazwaProduktu(ctx.produkty[id]?.nazwa ?? id);
 
-function sekcjaSkladnikow(app, id, p, ctx) {
+// Przeliczenie składników: Twoje porcje ÷ porcje przepisu (1, gdy bez porcji w adresie albo pokazujesz bazę).
+const czynnik = (p, porcje) => (porcje && porcje !== p.porcje && !naBaze ? porcje / p.porcje : 1);
+const RAZY = { 0.5: "połowę", 1.5: "półtora raza tyle", 2: "dwa razy tyle", 3: "trzy razy tyle", 4: "cztery razy tyle" };
+const razy = (k) => RAZY[k] ?? (Number.isInteger(k) ? `${k} razy tyle` : k > 2 ? `${String(Math.round(k * 10) / 10).replace(".", ",")} raza tyle`
+  : k > 1 ? `o ${Math.round((k - 1) * 100)}% więcej` : `o ${Math.round((1 - k) * 100)}% mniej`);
+
+function sekcjaSkladnikow(app, id, p, ctx, porcje) {
+  const k = czynnik(p, porcje);
+  const ile = k !== 1 ? porcje : p.porcje;
   const z = opisZmian(app.dane, id);
   const dopisek = (pid, miara) => {
     if (!z) return "";
@@ -70,12 +82,14 @@ function sekcjaSkladnikow(app, id, p, ctx) {
     return il ? `było: ${il.bylo}` : "";
   };
   // Stuknięcie składnika otwiera jego kartę: ilość − / +, zamiana, usunięcie.
-  return `<section class="sekcja"><h2>Składniki (na ${porcjeTxt(p.porcje)})</h2>
+  const przelacz = porcje && porcje !== p.porcje
+    ? `<button type="button" class="link" data-akcja="przelaczPorcje" style="align-self:flex-start">${naBaze ? `pokaż na ${porcjeTxt(porcje)} (tyle gotujesz)` : `pokaż przepis na ${porcjeTxt(p.porcje)}`}</button>` : "";
+  return `<section class="sekcja"><h2>Składniki (na ${porcjeTxt(ile)})</h2>
     <div>${p.skladniki.map(([pid, , miara], i) => {
       const d = dopisek(pid, miara);
       return `<button type="button" class="wiersz skladnik" data-akcja="kartaSkladnika" data-i="${i}">
-        <span>${esc(nazwa(ctx, pid))}${d ? `<br><span class="ciemny maly">${esc(d)}</span>` : ""}</span><span class="wyciszony" style="text-align:right">${esc(miara)}</span></button>`;
-    }).join("")}</div>
+        <span>${esc(nazwa(ctx, pid))}${d ? `<br><span class="ciemny maly">${esc(d)}</span>` : ""}</span><span class="wyciszony" style="text-align:right">${esc(skalujMiare(miara, k))}</span></button>`;
+    }).join("")}</div>${przelacz}
     ${z?.usuniete.length ? `<p class="ciemny maly">Usunięte: ${z.usuniete.map((x) => esc(nazwa(ctx, x).toLowerCase())).join(", ")}</p>` : ""}</section>`;
 }
 
@@ -118,6 +132,9 @@ function zapiszRobocze(app, id) {
 
 function kartaSkladnika(app, id, i) {
   const ctx = kontekst(app.dane, tenTydzien());
+  const p = przepisy()[id];
+  const { porcje } = argumenty(app);
+  const k = czynnik(p, porcje);
   const [pid, , miara] = przepisy()[id].skladniki[i] ?? [];
   if (!pid) return zamknijArkusz();
   const ilosc = `<div class="ilosc-karty">
@@ -127,7 +144,7 @@ function kartaSkladnika(app, id, i) {
   arkuszOpcji(nazwa(ctx, pid), [
     { nazwa: "Zamień", opis: "podobne w smaku", akcja: "wybierzZamiane", dane: { i } },
     przepisy()[id].skladniki.length > 1 ? { nazwa: "Usuń z przepisu", akcja: "usunSkladnik", dane: { i } } : null,
-  ], { opis: "Zmiany zapisują się od razu jako Twoja wersja.", dodatek: ilosc });
+  ], { opis: `${k !== 1 ? `Ilość w przepisie na ${porcjeTxt(p.porcje)} (Ty gotujesz ${porcjeTxt(porcje)}: ${skalujMiare(miara, k)}). ` : ""}Zmiany zapisują się od razu jako Twoja wersja.`, dodatek: ilosc });
 }
 
 function opcjePrzepisu(app, id) {
@@ -245,6 +262,10 @@ export function poOpuszczeniu() {
 export const akcje = {
   opcjePrzepisu(app) {
     opcjePrzepisu(app, argumenty(app).id);
+  },
+  przelaczPorcje(app) {
+    naBaze = !naBaze;
+    app.odswiez();
   },
   kartaSkladnika(app, cel) {
     kartaSkladnika(app, argumenty(app).id, Number(cel.dataset.i));

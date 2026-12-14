@@ -2,7 +2,7 @@
 // Plan przelicza się na bieżąco: gdy coś zajmie dłużej albo krócej, reszta przesuwa się sama.
 import { slotyJedzone } from "../../silnik/generator.js";
 import { etykietaKroku, koniecPlanu, krokiDania, uloz } from "../harmonogram.js";
-import { kontekst, przepisy, tekstZamian, tenTydzien, wlozDoLodowki } from "../stan.js";
+import { kontekst, porcjeDoGotowania, przepisy, tekstZamian, tenTydzien, wlozDoLodowki } from "../stan.js";
 import { arkuszOpcji, dodaj, esc, kopiujTekst, krotkaNazwa, odmiana, pokazArkusz, powiadom, przyciskWiecej, zamknijArkusz } from "../narzedzia.js";
 import { adresZaproszenia, czytajKod, godzina, ileOsob, kodZaproszenia, MAKS_OSOB, NAZWY_OSOB, planOsoby, podzielDania } from "../razem.js";
 
@@ -533,13 +533,19 @@ export function poOpuszczeniu() {
   blokada = null;
 }
 
+// Przepis na tyle porcji, ile gotujesz z planu tego tygodnia (jak na liście zakupów).
+function adresPrzepisu(app, id) {
+  const n = porcjeDoGotowania(app.dane, tenTydzien(), id);
+  return `#przepis/${encodeURIComponent(id)}${n ? `/${n}` : ""}`;
+}
+
 // „⋯” przy gotowaniu: przepisy dań, zaproszenie, przerwanie — rzadkie rzeczy poza kartą „Teraz”.
 function opcjeGotowania(app) {
   const sesja = app.dane.gotowanie;
   if (!sesja?.start) return;
   const p = przepisy();
   arkuszOpcji("Więcej", [
-    ...sesja.dania.map((id) => ({ nazwa: `Przepis: ${krotkaNazwa(p[id]?.nazwa ?? id)}`, href: `#przepis/${encodeURIComponent(id)}` })),
+    ...sesja.dania.map((id) => ({ nazwa: `Przepis: ${krotkaNazwa(p[id]?.nazwa ?? id)}`, href: adresPrzepisu(app, id) })),
     sesja.razem?.ja === 0 ? { nazwa: "Wyślij zaproszenie jeszcze raz", akcja: "razemUdostepnij" } : null,
     sesja.koniecMin == null ? { nazwa: "Przerwij gotowanie", akcja: "przerwij" } : null,
   ]);
@@ -554,7 +560,7 @@ export const akcje = {
     const p = przepisy();
     arkuszOpcji("Więcej", [
       ids.length > 1 ? { nazwa: "Gotujemy razem", opis: "podziel dania między osoby", akcja: "razemOtworz" } : null,
-      ...ids.map((id) => ({ nazwa: `Przepis: ${krotkaNazwa(p[id]?.nazwa ?? id)}`, href: `#przepis/${encodeURIComponent(id)}` })),
+      ...ids.map((id) => ({ nazwa: `Przepis: ${krotkaNazwa(p[id]?.nazwa ?? id)}`, href: adresPrzepisu(app, id) })),
     ]);
   },
   wybierz(app, cel) {
