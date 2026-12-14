@@ -1,5 +1,5 @@
 // Tydzień: gdzie jesteś, co gotujesz w poniedziałek (z „Zamień”), co bez gotowania i lista zakupów.
-import { opcjePodmiany, osobyWDniu, porcje, slotyJedzone } from "../../silnik/generator.js";
+import { opcjePodmiany, osobyWDniu, porcje, przepisyGrupy, slotyJedzone } from "../../silnik/generator.js";
 import { listaZakupow, tekstPozycji } from "../../silnik/zakupy.js";
 import { kontekst, planZDopisanymi, tenTydzien, ulozTydzien, usunDopisane, zamienDanie } from "../stan.js";
 import { arkuszOpcji, dodaj, dzis, esc, kopiujTekst, krotkaNazwa, odmiana, pokazArkusz, porcjeTxt, powiadom, przyciskWiecej, zakresTygodnia, zamknijArkusz, zl } from "../narzedzia.js";
@@ -16,6 +16,8 @@ import { adresSkrotu, NAZWA_KALENDARZA, NAZWA_LISTY, NAZWA_SKROTU, paczkaDlaSkro
 
 const WARIANTY_OPIS = { A: "pon–śr", B: "czw–pt", C: "sob–pon" };
 let wyjazdySzkic = null; // dni wyjazdu wybrane przed ułożeniem planu
+// Dania planu jako „posiłek:przepis” (bez zamrażarki) — do porównania przed i po „Ułóż od nowa”.
+const daniaPlanu = (plan) => new Set((plan?.grupy ?? []).filter((g) => g.rodzaj !== "zamrazarka" && slotyJedzone(g).length).flatMap((g) => przepisyGrupy(g).map((i) => `${g.posilek}:${i}`)));
 let pokazSzafke = null; // tydzień, w którym rozwinięto sprawdzoną szafkę (po sprawdzeniu wszystkiego zwija się do jednej linii)
 
 function wybranyTydzien(app) {
@@ -156,7 +158,8 @@ function opcjeTygodnia(app, od, nastepny) {
     { nazwa: "Dzień zakupów", opis: opisKiedy(od, kiedyZakupy(plan, app.dane.profil)), akcja: "zmienZakupy" },
     nastepny ? null : { nazwa: "Zacznij gotowanie", href: "#gotowanie" },
     { nazwa: "Dni i osoby", opis: opisMiejsc(app, zPlanu(plan)), akcja: "wyjazdy" },
-    { nazwa: "Ułóż tydzień od nowa", akcja: "ulozOdNowa" },
+    // Po poniedziałkowym gotowaniu dania są już w lodówce — nowy plan rozminąłby się z nimi.
+    plan?.ugotowano ? null : { nazwa: "Ułóż tydzień od nowa", akcja: "ulozOdNowa" },
   ]);
 }
 
@@ -394,21 +397,28 @@ export const akcje = {
   },
   uloz(app, cel) {
     const { od } = wybranyTydzien(app);
+    const odNowa = cel.dataset.odNowa === "1" && Boolean(app.dane.tygodnie[od]);
+    const przed = odNowa ? daniaPlanu(app.dane.tygodnie[od]) : null;
     zamknijArkusz();
     cel.disabled = true;
     cel.textContent = "Układam…";
+    if (odNowa) powiadom("Układam nowy plan…");
     setTimeout(() => {
       const m = wyjazdySzkic && wyjazdySzkic.od === od ? wyjazdySzkic : zPlanu(app.dane.tygodnie[od]);
-      ulozTydzien(app.dane, od, m.dni, m.pol, m.osoby ?? {});
+      const plan = ulozTydzien(app.dane, od, m.dni, m.pol, m.osoby ?? {}, { odNowa });
       wyjazdySzkic = null;
       app.zapisz();
       app.odswiez();
-      powiadom("Plan gotowy.");
+      if (!odNowa) return powiadom("Plan gotowy.");
+      const po = daniaPlanu(plan);
+      const inne = [...po].filter((x) => !przed.has(x)).length;
+      powiadom(inne ? `Nowy plan: ${inne} z ${po.size} dań inne niż wcześniej.` : "Nie ma innych dań, które pasują do zasad i budżetu — plan bez zmian.");
     }, 30);
   },
   ulozOdNowa(app) {
     pokazArkusz(`<h1>Ułożyć od nowa?</h1><p class="wyciszony">Twoje zamiany dań w tym tygodniu przepadną, a lista zakupów się zmieni.</p>
-      <button type="button" class="przycisk glowny szeroki" data-akcja="uloz">Ułóż od nowa</button>
+      <p class="wyciszony maly">Planer wybierze inne dania niż teraz — tam, gdzie pasują do zasad DASH i budżetu. Dania z zamrażarki zostają.</p>
+      <button type="button" class="przycisk glowny szeroki" data-akcja="uloz" data-od-nowa="1">Ułóż od nowa</button>
       <button type="button" class="przycisk szeroki" data-akcja="zamknij">Zostaw</button>`);
   },
   zamien(app, cel) {

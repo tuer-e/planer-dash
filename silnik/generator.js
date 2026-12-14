@@ -15,6 +15,10 @@ const UDZIAL_POSILKU = { sniadanie: 0.25, przekaska: 0.12, obiad: 0.36, kolacja:
 
 export const OKNA_ROTACJI = { obiad: 3, kolacja: 2, sniadanie: 1, przekaska: 0 };
 export const KARA_ZA_POWTORKE = 100.0;
+// „Ułóż od nowa”: dania z obecnego planu (i wcześniejszych prób) karane — wracają tylko, gdy bez nich nie da się
+// spełnić zasad DASH i budżetu. Kara mniejsza niż za powtórkę z poprzednich tygodni: lepiej wrócić do dania
+// z tego tygodnia niż do zeszłotygodniowego.
+export const KARA_OD_NOWA = KARA_ZA_POWTORKE / 2;
 const OKNO_OKAZJI = 4;
 const KARA_POZA_SEZONEM = 0.5;
 const KARA_POZA_KROTKIM_SEZONEM = 2;
@@ -77,6 +81,8 @@ export class Kontekst {
     this.w = {};
     for (const [i, p] of Object.entries(this.przepisy)) this.w[i] = wartosciPorcji(p, produkty);
     this.ostatnie = this._ostatnioUzyte(historia);
+    this.unikaj = new Set();
+    this.karaOdNowa = KARA_OD_NOWA;
     this.ratyZapasow = this._ratyZapasow();
     this.rezerwaStala = zaokr(suma(Object.values(this.ratyZapasow)), 2);
     this.ustawTryb("sam");
@@ -153,6 +159,7 @@ export class Kontekst {
     let wynik = this.w[id].koszt_zl + this.karaSezonowa(id) + this.rozrzut(id);
     const niedawno = this.ostatnie[grupa.posilek];
     if ((niedawno && niedawno.has(id)) || (grupa.rodzaj === "okazja" && this.ostatnie.okazja.has(id))) wynik += KARA_ZA_POWTORKE;
+    if (this.unikaj.has(id)) wynik += this.karaOdNowa;
     return wynik;
   }
 
@@ -596,7 +603,7 @@ export function sprawdzZamrazarke(zamrazarka, ctx) {
   return wynik;
 }
 
-export function generujTydzien(od, trybWeekendu, ctx, { usuniete = [], mamWDomu = [], poniedzialek = null, poza = null, zamrazarka = null, polowki = {}, osobyDni = {} } = {}) {
+export function generujTydzien(od, trybWeekendu, ctx, { usuniete = [], mamWDomu = [], poniedzialek = null, poza = null, zamrazarka = null, polowki = {}, osobyDni = {}, unikaj = [] } = {}) {
   if (dzienTygodnia(od) !== 0) throw new Error("Tydzień planu zaczyna się w poniedziałek.");
   const ust = sprawdzUstawienia(poniedzialek);
   if (poza == null) poza = trybWeekendu === "poza_domem" ? [...WEEKEND] : [];
@@ -607,6 +614,7 @@ export function generujTydzien(od, trybWeekendu, ctx, { usuniete = [], mamWDomu 
   osobyDni = Object.fromEntries(Object.entries(osobyDni ?? {}).filter(([d, n]) => Number.isInteger(n) && n > 1 && n <= 6 && Number(d) >= 0 && Number(d) < LICZBA_DNI));
   ctx.ustawTryb(trybWeekendu, [], osobyDni);
   ctx.mamWDomu = new Set(mamWDomu);
+  ctx.unikaj = new Set(unikaj);
   let grupy = szkielet(trybWeekendu, usuniete, ust, poza, zamrazarka, ctx, polowki, osobyDni);
   wybierzPartie(grupy, ctx);
   for (const g of grupy) if (g.rodzaj === "partia" && !g.przepis && slotyJedzone(g).length) wypelnij(grupy, g, ctx);
@@ -627,7 +635,81 @@ export function generujTydzien(od, trybWeekendu, ctx, { usuniete = [], mamWDomu 
     mam_w_domu: [...ctx.mamWDomu].sort(), poniedzialek: ust, z_zamrazarki: zZamrazarkiPoprzednich,
     ...(Object.keys(polowki).length ? { poza_pol: polowki } : {}),
     ...(Object.keys(osobyDni).length ? { osoby_dni: osobyDni } : {}),
+    ...(unikaj.length ? { odrzucone: [...new Set(unikaj)].sort() } : {}),
   };
+}
+
+// „Ułóż od nowa”: plan z innych dań niż `unikaj`, ale nie kosztem zasad. Gdy nowy plan jest pod jakimś względem
+// gorszy od zwykłego (nowe albo większe przekroczenie: cholesterol, ryby, kalorie dnia…, więcej powtórek z
+// poprzednich tygodni, ponad budżet, a zwykły się mieści), planer podmienia pojedyncze dania na takie, które to
+// naprawiają. Jeśli to nie wystarczy, kara maleje i część dań z obecnego planu wraca. Gdy nic nie przejdzie — zwykły plan.
+const KARY_OD_NOWA = [KARA_OD_NOWA, 10, 3];
+const KROKI_NAPRAWY_OD_NOWA = 3;
+
+// Ostrzeżenia planu jako {rodzaj: jak bardzo}: „Cholesterol średnio 227 mg/dzień (limit 200)” → 27 ponad limit,
+// „Środa 17.12: 1500 kcal z planu (cel 1900)” → 400 od celu (dzień liczy się osobno), powtórki — ile ich jest.
+export function wagaOstrzezen(ostrzezenia) {
+  const wynik = {};
+  for (const o of ostrzezenia) {
+    if (o.startsWith("Plan kosztuje")) continue;
+    if (o.startsWith("Powtórka")) {
+      wynik.powtorki = (wynik.powtorki ?? 0) + 1;
+      continue;
+    }
+    const data = /\b\d{1,2}\.\d{2}\b/.exec(o)?.[0] ?? "";
+    const bez = data ? o.replace(data, "") : o;
+    const liczby = [...bez.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
+    const klucz = `${bez.replace(/\d+(?:\.\d+)?/g, "#")}${data ? ` @${data}` : ""}`;
+    wynik[klucz] = liczby.length >= 2 ? Math.abs(liczby[0] - liczby[1]) : 1;
+  }
+  return wynik;
+}
+
+export function generujOdNowa(od, trybWeekendu, ctx, opcje = {}, unikaj = []) {
+  const zwykly = generujTydzien(od, trybWeekendu, ctx, opcje);
+  const koszt = (plan) => kosztTygodnia(plan.grupy, ctx).jedzenie + ctx.rezerwaStala;
+  const wagi = (plan) => wagaOstrzezen(podsumuj(kopia(plan), ctx).ostrzezenia);
+  const bazowe = wagi(zwykly);
+  const granica = Math.max(ctx.budzet, koszt(zwykly)) + 0.01;
+  // „Dług” planu: ile rzeczy jest gorzej niż w zwykłym planie (z małym marginesem na wahania kalorii) + budżet.
+  const dlug = (plan) => Object.entries(wagi(plan)).filter(([k, v]) => !(k in bazowe) || v > bazowe[k] * 1.1 + 1).length
+    + (koszt(plan) > granica ? 1 : 0);
+
+  const napraw = (plan) => {
+    let teraz = dlug(plan);
+    for (let krok = 0; krok < KROKI_NAPRAWY_OD_NOWA && teraz > 0; krok++) {
+      let najlepsza = null;
+      for (const g of plan.grupy) {
+        if (!g.przepis || g.rodzaj === "zamrazarka" || !slotyJedzone(g).length) continue;
+        const stary = g.przepis;
+        for (const i of kandydaci(g, ctx)) {
+          if (i === stary) continue;
+          g.przepis = i;
+          if (!naruszenia(plan.grupy, ctx).length) {
+            const ocena = [dlug(plan), ctx.ostatnie[g.posilek]?.has(i) ? 1 : 0, ctx.unikaj.has(i) ? 1 : 0, ctx.ocena(i, g)];
+            if (ocena[0] < teraz && (!najlepsza || porownaj(ocena, najlepsza.ocena) < 0)) najlepsza = { ocena, g, i };
+          }
+          g.przepis = stary;
+        }
+      }
+      if (!najlepsza) break;
+      najlepsza.g.przepis = najlepsza.i;
+      teraz = najlepsza.ocena[0];
+    }
+    return teraz === 0;
+  };
+
+  try {
+    for (const kara of KARY_OD_NOWA) {
+      ctx.karaOdNowa = kara;
+      const plan = generujTydzien(od, trybWeekendu, ctx, { ...opcje, unikaj });
+      if (napraw(plan)) return plan;
+    }
+  } finally {
+    ctx.karaOdNowa = KARA_OD_NOWA;
+    ctx.unikaj = new Set();
+  }
+  return { ...zwykly, odrzucone: [...new Set(unikaj)].sort() };
 }
 
 export function usunieteMiejsca(plan) {

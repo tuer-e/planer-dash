@@ -1,7 +1,7 @@
 // Dane planera: wszystko zapisane tylko w tym telefonie (pamięć przeglądarki), bez konta i serwera.
 // Lodówka zamiast grafiku: po poniedziałkowym gotowaniu porcje trafiają do lodówki lub zamrażarki
 // z terminem „dobre do”; jesz, na co masz ochotę, a planer tylko podpowiada, co zjeść najpierw.
-import { Kontekst, generujTydzien, podmien, porcje, slotyJedzone, zZamrazarki } from "../silnik/generator.js";
+import { Kontekst, generujOdNowa, generujTydzien, podmien, porcje, przepisyGrupy, slotyJedzone, zZamrazarki } from "../silnik/generator.js";
 import { produktyZKatalogu, przepisyZKatalogu } from "../silnik/katalog.js";
 import { dodaj, dzis, poniedzialek, roznica } from "./narzedzia.js";
 import { nazwaProduktu } from "./miary.js";
@@ -176,9 +176,21 @@ export function tenTydzien(dzisiaj = dzis()) {
   return poniedzialek(dzisiaj);
 }
 
-export function ulozTydzien(dane, od, poza, polowki = {}, osobyDni = {}) {
+const daniaGrup = (plan) => plan.grupy.filter((g) => g.rodzaj !== "zamrazarka").map((g) => `${g.id}:${przepisyGrupy(g).join("+")}`).sort().join("|");
+const takieSameDania = (a, b) => daniaGrup(a) === daniaGrup(b);
+
+// odNowa: „Ułóż od nowa” — omiń dania obecnego planu i wcześniejszych prób z tego tygodnia (dania z zamrażarki zostają).
+export function ulozTydzien(dane, od, poza, polowki = {}, osobyDni = {}, { odNowa = false } = {}) {
   const ctx = kontekst(dane, od);
-  const plan = generujTydzien(od, "sam", ctx, { poza, polowki, osobyDni, zamrazarka: wZamrazarce(dane, ctx) });
+  const stary = dane.tygodnie[od];
+  const unikaj = odNowa && stary ? [...(stary.odrzucone ?? []), ...stary.grupy.filter((g) => g.rodzaj !== "zamrazarka").flatMap((g) => przepisyGrupy(g))] : [];
+  const opcje = { poza, polowki, osobyDni, zamrazarka: wZamrazarce(dane, ctx) };
+  let plan = unikaj.length ? generujOdNowa(od, "sam", ctx, opcje, unikaj) : generujTydzien(od, "sam", ctx, opcje);
+  // Po wielu próbach lista odrzuconych obejmuje prawie wszystko i plan przestaje się zmieniać — zaczynamy ją od nowa
+  // (omijamy tylko dania z obecnego planu).
+  if (unikaj.length && stary.odrzucone?.length && takieSameDania(plan, stary)) {
+    plan = generujOdNowa(od, "sam", kontekst(dane, od), opcje, stary.grupy.filter((g) => g.rodzaj !== "zamrazarka").flatMap((g) => przepisyGrupy(g)));
+  }
   plan.zamiany_produktow = {};
   dane.tygodnie[od] = plan;
   delete dane.kupione[od];
