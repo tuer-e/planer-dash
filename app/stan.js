@@ -162,6 +162,11 @@ export function opisZmian(dane, id) {
   return { zamiany, dodane, usuniete, ilosci, zmieniono: w.zmieniono };
 }
 
+// Produkty z katalogu z Twoimi zmianami (nazwy, własne produkty) — bez liczenia całego kontekstu planu.
+export function produkty(dane) {
+  return produktyZKatalogu(katalog.produkty, dane.produkty_zmiany, dane.produkty_wlasne);
+}
+
 export function kontekst(dane, od) {
   const historia = Object.values(dane.tygodnie)
     .filter((p) => roznica(od, p.od) >= 7 && roznica(od, p.od) <= TYGODNIE_HISTORII * 7)

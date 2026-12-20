@@ -9,7 +9,8 @@ export const NAZWY_OSOB = ["Ty", "Druga osoba", "Trzecia osoba"];
 export const MAKS_OSOB = 3;
 
 export function aktywneMinuty(id) {
-  return krokiDania(przepisy()[id]).filter((k) => !k.bierny).reduce((s, k) => s + k.min, 0);
+  // Przy krokach w tle i „zaglądasz” liczy się tylko praca na początku.
+  return krokiDania(przepisy()[id]).reduce((s, k) => s + k.praca, 0);
 }
 
 // Najcięższe danie (najwięcej pracy przy garnku) trafia do osoby, która ma jeszcze najmniej.

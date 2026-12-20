@@ -326,6 +326,34 @@ label.pole input[aria-invalid="true"] { border-color: var(--tekst2); }
 .got-karta .co { font-size: 14px; color: var(--wyciszony); }
 .krok-tekst { font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--tekst); }
 .minutnik { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; color: var(--tekst); }
+.minutnik.cichy { color: var(--wyciszony); }
+/* Kafelek „zaglądasz”: poziome paski. Ciemniejszy pasek u góry kafelka w tle = praca rękami na początku. */
+.kafel.dogl { background: repeating-linear-gradient(0deg, #383838 0 3px, #262626 3px 9px); color: var(--tekst2); }
+.kafel.wybrany.dogl { background: repeating-linear-gradient(0deg, #4A4A4A 0 3px, #333 3px 9px); }
+.kafel.swieci.dogl { background: repeating-linear-gradient(0deg, #F2F2F2 0 3px, #BDBDBD 3px 9px); color: var(--odwrocony); font-weight: 700; }
+.kafel-praca { position: absolute; left: 0; right: 0; top: 0; background: #4A4A4A; border-radius: 8px 8px 0 0; pointer-events: none; }
+.kafel.swieci .kafel-praca, .kafel.zrobiony .kafel-praca { display: none; }
+.kafel span { position: relative; }
+.got-start { min-height: calc(100vh - 170px); }
+.got-zaczynam { margin-top: auto; }
+.got-pytanie { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--powierzchnia); border-radius: var(--promien); padding: 6px 6px 6px 16px; }
+.got-gora .got-plan { color: var(--wyciszony); padding: 10px 0; }
+.got-karta .krok-tekst { font-size: 24px; line-height: 1.2; font-weight: 700; margin-top: -4px; }
+.got-rada { margin: 0; font-size: 15px; color: var(--wyciszony); }
+.got-skl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.got-skl li { display: flex; justify-content: space-between; gap: 12px; }
+.got-skl b { color: var(--tekst); font-weight: 600; text-align: right; white-space: nowrap; }
+.got-skl li.potem { color: var(--ciemny); font-size: 13px; margin-top: 6px; }
+.got-rzad { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.got-rzad .minutnik { flex: 1; margin: 0; }
+.got-rzad .minutnik + .link { margin-left: -8px; }
+.got-rzad > span:first-child { flex: 1; }
+.got-wtle { display: flex; flex-direction: column; gap: 4px; padding: 0 4px; }
+.got-wtle p { margin: 0; display: flex; justify-content: space-between; gap: 12px; color: var(--wyciszony); font-size: 15px; }
+.got-wtle b { font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.gotowanie-alarm .nawigacja { display: none; }
+.got-alarm { min-height: calc(100vh - 100px); display: flex; flex-direction: column; justify-content: center; gap: 14px; text-align: center; }
+.got-alarm h1 { font-size: 30px; line-height: 1.15; margin: 0 0 28px; color: var(--tekst); }
 
 /* Telefon obrócony poziomo podczas gotowania: oś z lewej, karta z prawej, bez dolnego menu */
 body.gotowanie-poziomo .nawigacja { display: none; }

@@ -9,7 +9,7 @@
     "czas_aktywny_min: ile realnie stoisz przy garnkach (reszta to pieczenie/gotowanie bez Ciebie).",
     "przygotuj_wieczorem: co zrobić dzień wcześniej (trafia do przypomnień w Kalendarzu).",
     "pora_roku: „zima” albo „lato” — poza swoją porą przepis wchodzi do planu tylko w ostateczności; brak pola = cały rok. wycofany: true — przepis nie trafia do nowych planów (stare tygodnie dalej go pokazują).",
-    "kroki_info (równolegle do kroki): e = krótka nazwa kroku; min = ile trwa; tlo = robi się samo (praca = ile minut rąk na początku); podanie = wskazówka do jedzenia, nie część gotowania; po = po których krokach (brak = po poprzednim, [] = od razu); koniec_z = ma się skończyć razem z tym krokiem; skl = składniki użyte w kroku ([id, część], gdy tylko część)."
+    "kroki_info (równolegle do kroki): e = krótka nazwa kroku; min = ile trwa; tlo = robi się samo (praca = ile minut rąk na początku); podanie = wskazówka do jedzenia, nie część gotowania; po = po których krokach (brak = po poprzednim, [] = od razu); koniec_z = ma się skończyć razem z tym krokiem; skl = składniki użyte w kroku ([id, część], gdy tylko część). Do trybu gotowania: dogl = „zaglądasz” (praca na początku, potem tylko co kilka minut mieszasz; najwyżej dwa naraz); w_tle = 2–4 słowa do listy „w tle”; alarm = polecenie, gdy krok w tle się skończy; potem = od którego składnika w skl zaczyna się druga partia; rada = to, co zdanie kroku mówi ponad nazwę i składniki (karta gotowania nie pokazuje pełnego zdania)."
   ],
   "przepisy": [
     {
@@ -53,7 +53,7 @@
         ],
         [
           "cynamon",
-          1.0,
+          1,
           "szczypta"
         ]
       ],
@@ -69,7 +69,8 @@
           "skl": [
             "platki_owsiane",
             "mleko"
-          ]
+          ],
+          "rada": "Mieszaj cały czas, żeby nie przywarło"
         },
         {
           "e": "Zetrzyj jabłko",
@@ -77,7 +78,8 @@
           "skl": [
             "jablko",
             "cynamon"
-          ]
+          ],
+          "rada": "Na grubych oczkach; wmieszaj do owsianki"
         },
         {
           "e": "Posyp orzechami",
@@ -85,7 +87,8 @@
           "skl": [
             "orzechy_wloskie",
             "siemie_lniane"
-          ]
+          ],
+          "rada": "Orzechy posiekaj"
         }
       ],
       "mrozi_sie": false,
@@ -143,14 +146,16 @@
           "skl": [
             "platki_owsiane",
             "jogurt_kubeczek"
-          ]
+          ],
+          "rada": "Wieczorem, w słoiku; dodaj 3 łyżki wody i wymieszaj"
         },
         {
           "e": "Wyłóż owoce",
           "min": 1,
           "skl": [
             "owoce_mrozone"
-          ]
+          ],
+          "rada": "Na wierzch, prosto z zamrażarki; rozmrożą się do rana"
         },
         {
           "e": "Dodaj migdały i miód",
@@ -158,7 +163,8 @@
           "skl": [
             "migdaly",
             "miod"
-          ]
+          ],
+          "rada": "Rano; migdały posiekaj"
         }
       ],
       "przygotuj_wieczorem": "Zalej płatki jogurtem w słoiku, wyłóż zamrożone owoce — rano gotowe.",
@@ -234,7 +240,8 @@
             "jogurt",
             "szczypiorek",
             "pieprz"
-          ]
+          ],
+          "rada": "Widelcem; szczypiorek posiekaj"
         },
         {
           "e": "Posmaruj chleb",
@@ -242,7 +249,8 @@
           "skl": [
             "chleb",
             "awokado"
-          ]
+          ],
+          "rada": "Najpierw rozgniecione awokado, na to twarożek"
         },
         {
           "e": "Ułóż rzodkiewkę i pomidor",
@@ -250,7 +258,8 @@
           "skl": [
             "rzodkiewka",
             "pomidor"
-          ]
+          ],
+          "rada": "W plasterkach"
         }
       ],
       "mrozi_sie": false,
@@ -323,7 +332,8 @@
           "skl": [
             "olej_rzepakowy",
             "pomidorki"
-          ]
+          ],
+          "rada": "Pomidorki przekrój; wrzuć na rozgrzany olej"
         },
         {
           "e": "Usmaż jajka",
@@ -331,7 +341,8 @@
           "skl": [
             "jajo",
             "bialko_jaja"
-          ]
+          ],
+          "rada": "Roztrzep jajko z białkami; mieszaj na małym ogniu"
         },
         {
           "e": "Dodaj mozzarellę",
@@ -341,7 +352,8 @@
             "szczypiorek",
             "chleb",
             "mix_salat"
-          ]
+          ],
+          "rada": "Pod koniec; mozzarellę porwij; chleb i sałatę podaj obok"
         }
       ],
       "mrozi_sie": false,
@@ -422,7 +434,10 @@
           "skl": [
             "jajo",
             "bialko_jaja"
-          ]
+          ],
+          "w_tle": "jajka na twardo",
+          "alarm": "Odcedź jajka",
+          "rada": "Ugotuj 3 jajka; do pasty 1 całe i 2 białka, żółtka odłóż"
         },
         {
           "e": "Zrób pastę",
@@ -432,7 +447,8 @@
             "musztarda",
             "szczypiorek",
             "pieprz"
-          ]
+          ],
+          "rada": "Jajka posiekaj"
         },
         {
           "e": "Podaj na chlebie",
@@ -518,7 +534,8 @@
             "oliwa",
             "cytryna",
             "czosnek"
-          ]
+          ],
+          "rada": "Ciecierzycę wypłucz; dolej 2 łyżki wody"
         },
         {
           "e": "Posmaruj chleb",
@@ -533,7 +550,8 @@
           "skl": [
             "papryka",
             "rukola"
-          ]
+          ],
+          "rada": "Paprykę w paski; resztę hummusu do lodówki, do 3 dni"
         }
       ],
       "mrozi_sie": false,
@@ -593,7 +611,8 @@
             "musli",
             "banan",
             "siemie_lniane"
-          ]
+          ],
+          "rada": "Banana pokrój"
         }
       ],
       "mrozi_sie": false,
@@ -663,7 +682,8 @@
             "limonka",
             "pieprz",
             "chili"
-          ]
+          ],
+          "rada": "Widelcem; z limonki wyciśnij sok"
         },
         {
           "e": "Posmaruj chleb",
@@ -671,14 +691,16 @@
           "skl": [
             "chleb",
             "pomidor"
-          ]
+          ],
+          "rada": "Na awokado plastry pomidora"
         },
         {
           "e": "Posyp twarogiem",
           "min": 1,
           "skl": [
             "twarog_chudy"
-          ]
+          ],
+          "rada": "Twaróg pokrusz"
         }
       ],
       "mrozi_sie": false,
@@ -741,7 +763,8 @@
             "tunczyk",
             "jogurt",
             "pieprz"
-          ]
+          ],
+          "rada": "Tuńczyka odsącz"
         },
         {
           "e": "Złóż kanapkę",
@@ -797,7 +820,8 @@
             "jogurt_kubeczek",
             "gruszka",
             "orzechy_wloskie"
-          ]
+          ],
+          "rada": "Gruszkę pokrój; orzechy na wierzch; zamiast gruszki może być jabłko lub banan"
         }
       ],
       "mrozi_sie": false,
@@ -902,7 +926,8 @@
             "oliwa",
             "cytryna",
             "pieprz"
-          ]
+          ],
+          "rada": "Widelcem, z sokiem z cytryny; albo użyj gotowego hummusu"
         },
         {
           "e": "Posmaruj chleb",
@@ -957,7 +982,8 @@
             "maslanka",
             "owoce_mrozone",
             "platki_owsiane"
-          ]
+          ],
+          "rada": "Blenderem; przelej do butelki"
         }
       ],
       "mrozi_sie": false,
@@ -1024,7 +1050,8 @@
           "skl": [
             "marchew",
             "papryka"
-          ]
+          ],
+          "rada": "W słupki"
         },
         {
           "e": "Zrób dip",
@@ -1035,7 +1062,8 @@
             "czosnek",
             "pieprz",
             "chleb"
-          ]
+          ],
+          "rada": "Koperek posiekaj; chleb podaj obok"
         }
       ],
       "mrozi_sie": false,
@@ -1172,12 +1200,12 @@
         ],
         [
           "curry",
-          5.0,
+          5,
           "2 łyżeczki"
         ],
         [
           "kurkuma",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -1201,7 +1229,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Podsmaż kurczaka",
@@ -1215,7 +1246,9 @@
             "curry",
             "kurkuma",
             "piers_kurczaka"
-          ]
+          ],
+          "potem": 6,
+          "rada": "Kurczaka pokrój w kostkę; smaż, mieszając"
         },
         {
           "e": "Duś z warzywami",
@@ -1226,7 +1259,10 @@
             "kalafior",
             "papryka",
             "pomidory_puszka"
-          ]
+          ],
+          "w_tle": "curry z kalafiorem",
+          "alarm": "Zdejmij curry z ognia",
+          "rada": "Kalafior w różyczki; duś pod przykryciem"
         },
         {
           "e": "Wmieszaj jogurt",
@@ -1237,7 +1273,8 @@
           ],
           "skl": [
             "jogurt"
-          ]
+          ],
+          "rada": "Poza ogniem; nie gotuj już, bo jogurt się zważy"
         }
       ],
       "mrozi_sie": true,
@@ -1299,7 +1336,7 @@
         ],
         [
           "papryka_wedzona",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
@@ -1309,7 +1346,7 @@
         ],
         [
           "oregano",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -1338,7 +1375,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Podsmaż mięso z przyprawami",
@@ -1353,7 +1393,9 @@
             "papryka_wedzona",
             "chili",
             "oregano"
-          ]
+          ],
+          "potem": 3,
+          "rada": "Najpierw zeszklij cebulę; smaż, aż mięso zbieleje"
         },
         {
           "e": "Gotuj chili",
@@ -1364,7 +1406,10 @@
             "papryka",
             "pomidory_puszka",
             "fasola"
-          ]
+          ],
+          "w_tle": "chili",
+          "alarm": "Zdejmij chili z ognia",
+          "rada": "Fasolę wypłucz"
         },
         {
           "e": "Skrop limonką",
@@ -1375,7 +1420,8 @@
           ],
           "skl": [
             "limonka"
-          ]
+          ],
+          "rada": "Podziel na 2 pudełka"
         }
       ],
       "mrozi_sie": true,
@@ -2581,7 +2627,8 @@
             "sezam",
             "oliwa",
             "cytryna"
-          ]
+          ],
+          "rada": "Albo użyj gotowego hummusu"
         },
         {
           "e": "Zwiń wrapa",
@@ -2592,7 +2639,8 @@
             "marchew",
             "rukola",
             "jogurt"
-          ]
+          ],
+          "rada": "Posmaruj pastą z ciecierzycy; marchew zetrzyj"
         }
       ],
       "mrozi_sie": false,
@@ -3094,17 +3142,17 @@
         ],
         [
           "kurkuma",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
           "galka",
-          1.0,
+          1,
           "szczypta"
         ],
         [
           "pieprz",
-          1.0,
+          1,
           "do smaku"
         ],
         [
@@ -3148,7 +3196,10 @@
           "skl": [
             "dynia",
             "marchew"
-          ]
+          ],
+          "w_tle": "zupa",
+          "alarm": "Sprawdź, czy dynia miękka",
+          "rada": "Dynia w kostkę, Hokkaido nie obieraj; wlej 3 szklanki wody"
         },
         {
           "e": "Zmiksuj zupę",
@@ -3167,7 +3218,8 @@
             "jogurt",
             "pestki_slonecznika",
             "chleb"
-          ]
+          ],
+          "rada": "Pestki uprażyj na suchej patelni; chleb opiecz"
         }
       ],
       "mrozi_sie": true,
@@ -3247,7 +3299,8 @@
             "makrela_puszka",
             "twarog_chudy",
             "jogurt"
-          ]
+          ],
+          "rada": "Makrelę razem z sosem z puszki; widelcem"
         },
         {
           "e": "Wmieszaj cebulę",
@@ -3256,7 +3309,8 @@
             "cebula",
             "szczypiorek",
             "pieprz"
-          ]
+          ],
+          "rada": "Cebulę i szczypiorek posiekaj"
         },
         {
           "e": "Podaj na chlebie",
@@ -3405,7 +3459,8 @@
             "fasola_biala",
             "pomidor",
             "cebula"
-          ]
+          ],
+          "rada": "Fasolę wypłucz"
         },
         {
           "e": "Wymieszaj sałatkę",
@@ -3423,7 +3478,8 @@
           "skl": [
             "sardynki",
             "chleb"
-          ]
+          ],
+          "rada": "Sardynki na wierzch; chleb podaj obok"
         }
       ],
       "mrozi_sie": false,
@@ -3688,17 +3744,17 @@
         ],
         [
           "curry",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "kurkuma",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
           "kumin",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -3727,7 +3783,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Zeszklij cebulę z przyprawami",
@@ -3752,7 +3811,9 @@
             "pomidory_puszka",
             "ciecierzyca",
             "szpinak_mrozony"
-          ]
+          ],
+          "w_tle": "curry",
+          "alarm": "Zdejmij curry z ognia"
         },
         {
           "e": "Podaj z ryżem",
@@ -3764,7 +3825,8 @@
           ],
           "skl": [
             "jogurt"
-          ]
+          ],
+          "rada": "Nałóż na ryż"
         }
       ],
       "mrozi_sie": true,
@@ -3838,7 +3900,10 @@
           "praca": 1,
           "skl": [
             "bulgur"
-          ]
+          ],
+          "w_tle": "bulgur",
+          "alarm": "Odkryj i ostudź bulgur",
+          "rada": "Wrzątek 1:1,5; przykryj pokrywką"
         },
         {
           "e": "Pokrój warzywa i natkę",
@@ -3848,7 +3913,8 @@
             "pomidor",
             "ogorek",
             "zielenina"
-          ]
+          ],
+          "rada": "Drobno"
         },
         {
           "e": "Wymieszaj sałatkę",
@@ -3862,7 +3928,8 @@
             "cytryna",
             "oliwa",
             "pieprz"
-          ]
+          ],
+          "rada": "Dodaj ostudzony bulgur; z cytryny wyciśnij sok"
         }
       ],
       "mrozi_sie": false,
@@ -4297,7 +4364,10 @@
             "koperek",
             "zielenina",
             "pieprz"
-          ]
+          ],
+          "w_tle": "łosoś w piekarniku",
+          "alarm": "Wyjmij łososia z piekarnika",
+          "rada": "Piekarnik 200°C; zioła posiekaj, rybę skrop sokiem z cytryny"
         },
         {
           "e": "Zalej bulgur wrzątkiem",
@@ -4307,7 +4377,10 @@
           "po": [],
           "skl": [
             "bulgur"
-          ]
+          ],
+          "w_tle": "bulgur pod przykryciem",
+          "alarm": "Sprawdź, czy bulgur miękki",
+          "rada": "Wrzątek 1:1,5; przykryj pokrywką"
         },
         {
           "e": "Ugotuj fasolkę na parze",
@@ -4318,7 +4391,9 @@
           "skl": [
             "fasolka_szparagowa",
             "oliwa"
-          ]
+          ],
+          "w_tle": "fasolka na parze",
+          "alarm": "Skrop fasolkę oliwą"
         },
         {
           "e": "Zrób sos cytrynowy",
@@ -4331,7 +4406,8 @@
               "cytryna",
               0.5
             ]
-          ]
+          ],
+          "rada": "Do jogurtu skórka i sok z cytryny; podawaj na ciepłych talerzach"
         }
       ],
       "mrozi_sie": false,
@@ -4420,22 +4496,31 @@
             "cebula",
             "czosnek",
             "peczak"
-          ]
+          ],
+          "potem": 3,
+          "rada": "Cebulę z czosnkiem zeszklij; pęczak mieszaj ok. 2 minuty"
         },
         {
           "e": "Gotuj pęczak, dolewając wodę",
           "min": 30,
-          "skl": []
+          "skl": [],
+          "dogl": true,
+          "praca": 1,
+          "w_tle": "dolewaj wodę",
+          "alarm": "Sprawdź, czy pęczak miękki",
+          "rada": "Gorąca woda po pół szklanki; dolej, gdy wsiąknie; mieszaj"
         },
         {
           "e": "Usmaż pieczarki",
           "min": 14,
           "skl": [
             "pieczarki",
-            "szpinak_mrozony",
             "tymianek",
+            "szpinak_mrozony",
             "pieprz"
-          ]
+          ],
+          "potem": 2,
+          "rada": "Smaż na osobnej patelni na złoto; potem wszystko do kaszy"
         },
         {
           "e": "Wmieszaj jogurt i pestki",
@@ -4443,7 +4528,8 @@
           "skl": [
             "jogurt",
             "pestki_slonecznika"
-          ]
+          ],
+          "rada": "Zdejmij z ognia przed jogurtem; pestki upraż na suchej patelni"
         }
       ],
       "mrozi_sie": false,
@@ -4531,7 +4617,10 @@
               0.5
             ],
             "rozmaryn_doniczka"
-          ]
+          ],
+          "w_tle": "ziemniaki w piekarniku",
+          "alarm": "Wyjmij ziemniaki z piekarnika",
+          "rada": "Piekarnik 210°C; ziemniaki pokrój w ćwiartki"
         },
         {
           "e": "Usmaż kurczaka",
@@ -4544,7 +4633,8 @@
               0.5
             ]
           ],
-          "koniec_z": 0
+          "koniec_z": 0,
+          "rada": "Rozbij filet na dwa kotlety; po 5 minut z każdej strony"
         },
         {
           "e": "Zrób sos cytrynowy",
@@ -4552,7 +4642,8 @@
           "skl": [
             "czosnek",
             "cytryna"
-          ]
+          ],
+          "rada": "Sok z cytryny i 4 łyżki wody; gotuj, aż zgęstnieje"
         },
         {
           "e": "Podaj z sałatą",
@@ -4566,7 +4657,8 @@
             "mix_salat",
             "pomidorki",
             "ocet"
-          ]
+          ],
+          "rada": "Sałatę z pomidorkami skrop octem"
         }
       ],
       "mrozi_sie": false,
@@ -4650,7 +4742,10 @@
           "po": [],
           "skl": [
             "peczak"
-          ]
+          ],
+          "w_tle": "kasza",
+          "alarm": "Sprawdź, czy pęczak miękki",
+          "rada": "Wody 2,5 raza więcej niż kaszy; pod przykryciem"
         },
         {
           "e": "Zrób sos pomidorowy",
@@ -4664,7 +4759,11 @@
             "czosnek",
             "pomidory_puszka",
             "oliwki"
-          ]
+          ],
+          "w_tle": "sos pomidorowy",
+          "alarm": "Włóż rybę do sosu",
+          "potem": 3,
+          "rada": "Najpierw zeszklij cebulę z czosnkiem; oliwki posiekaj"
         },
         {
           "e": "Duś rybę w sosie",
@@ -4673,7 +4772,10 @@
           "praca": 1,
           "skl": [
             "mintaj"
-          ]
+          ],
+          "w_tle": "ryba w sosie",
+          "alarm": "Zdejmij rybę z ognia",
+          "rada": "Ryba musi być rozmrożona; duś pod przykryciem"
         },
         {
           "e": "Posyp natką",
@@ -4762,7 +4864,7 @@
         ],
         [
           "papryka_wedzona",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
@@ -4793,7 +4895,9 @@
             "papryka_wedzona",
             "chili",
             "fasola"
-          ]
+          ],
+          "potem": 5,
+          "rada": "Indyka pokrój w paski i obtocz w przyprawach; fasolę wypłucz"
         },
         {
           "e": "Zrób guacamole",
@@ -4804,7 +4908,8 @@
             "limonka",
             "cebula",
             "pomidor"
-          ]
+          ],
+          "rada": "Awokado rozgnieć; cebulę i pomidor posiekaj; wyciśnij sok z limonki"
         },
         {
           "e": "Podgrzej tortille",
@@ -4813,7 +4918,8 @@
           "skl": [
             "tortilla"
           ],
-          "koniec_z": 0
+          "koniec_z": 0,
+          "rada": "Sucha patelnia; tortille przekrój na pół"
         },
         {
           "e": "Złóż tacos",
@@ -4826,7 +4932,8 @@
           "skl": [
             "kapusta_czerwona",
             "jogurt"
-          ]
+          ],
+          "rada": "Kolejno: mięso, kapusta, guacamole, łyżka jogurtu"
         }
       ],
       "mrozi_sie": false,
@@ -4917,7 +5024,10 @@
             "cukinia",
             "oliwa",
             "rozmaryn_suszony"
-          ]
+          ],
+          "w_tle": "warzywa w piekarniku",
+          "alarm": "Wyjmij warzywa z piekarnika",
+          "rada": "Piekarnik 220°C"
         },
         {
           "e": "Usmaż steki",
@@ -4925,7 +5035,8 @@
           "skl": [
             "wolowina",
             "pieprz"
-          ]
+          ],
+          "rada": "Osusz steki; bardzo gorąca patelnia, 2–3 minuty na stronę; odstaw na 5 minut"
         },
         {
           "e": "Zrób sos czosnkowy",
@@ -4935,7 +5046,8 @@
             "jogurt",
             "czosnek",
             "rukola"
-          ]
+          ],
+          "rada": "Podaj ze stekiem i warzywami"
         }
       ],
       "mrozi_sie": false,
@@ -5005,7 +5117,7 @@
         ],
         [
           "czosnek_granulowany",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -5032,7 +5144,10 @@
             "majeranek",
             "papryka_slodka",
             "czosnek_granulowany"
-          ]
+          ],
+          "w_tle": "udka w piekarniku",
+          "alarm": "Wyjmij udka z piekarnika",
+          "rada": "Piekarnik 200°C; zdejmij skórę z udek; natrzyj je przyprawami i połową oleju"
         },
         {
           "e": "Zrób surówkę",
@@ -5043,7 +5158,8 @@
             "jablko",
             "jogurt",
             "cytryna"
-          ]
+          ],
+          "rada": "Kapustę poszatkuj, jabłko zetrzyj; wyciśnij sok z cytryny"
         }
       ],
       "mrozi_sie": false,
@@ -5098,7 +5214,7 @@
         ],
         [
           "papryka_slodka",
-          4.0,
+          4,
           "1 łyżka"
         ],
         [
@@ -5139,7 +5255,9 @@
             "papryka_slodka",
             "majeranek",
             "ziele_angielskie"
-          ]
+          ],
+          "potem": 2,
+          "rada": "Indyka pokrój w kostkę"
         },
         {
           "e": "Duś gulasz",
@@ -5150,7 +5268,10 @@
             "papryka",
             "pieczarki",
             "koncentrat"
-          ]
+          ],
+          "w_tle": "gulasz",
+          "alarm": "Zdejmij gulasz z ognia",
+          "rada": "Dolej 1,5 szklanki wody"
         },
         {
           "e": "Ugotuj kaszę",
@@ -5163,7 +5284,10 @@
           "skl": [
             "kasza_gryczana"
           ],
-          "koniec_z": 1
+          "koniec_z": 1,
+          "w_tle": "kasza gryczana",
+          "alarm": "Odcedź kaszę",
+          "rada": "W woreczkach, we wrzącej wodzie"
         },
         {
           "e": "Podaj z ogórkiem",
@@ -5175,7 +5299,8 @@
           ],
           "skl": [
             "ogorek"
-          ]
+          ],
+          "rada": "Ogórek pokrój w plasterki"
         }
       ],
       "mrozi_sie": false,
@@ -5240,7 +5365,7 @@
         ],
         [
           "oregano",
-          3.0,
+          3,
           "1 łyżeczka"
         ],
         [
@@ -5270,7 +5395,10 @@
           "po": [],
           "skl": [
             "makaron_pelnoziarnisty"
-          ]
+          ],
+          "w_tle": "makaron",
+          "alarm": "Odcedź makaron",
+          "rada": "Al dente — jeszcze dojdzie w piekarniku"
         },
         {
           "e": "Blanszuj brokuł",
@@ -5278,7 +5406,8 @@
           "po": [],
           "skl": [
             "brokul"
-          ]
+          ],
+          "rada": "Podziel na różyczki; 3 minuty we wrzątku, potem odcedź"
         },
         {
           "e": "Podsmaż mięso",
@@ -5292,7 +5421,8 @@
             "oregano",
             "galka",
             "pieprz"
-          ]
+          ],
+          "potem": 3
         },
         {
           "e": "Wymieszaj z jogurtem",
@@ -5305,14 +5435,18 @@
           "skl": [
             "jogurt",
             "mozzarella_light"
-          ]
+          ],
+          "rada": "Wymieszaj makaron, brokuł i mięso; przełóż do naczynia; mozzarellę porwij na wierzch"
         },
         {
           "e": "Zapiekaj",
           "min": 20,
           "tlo": true,
           "praca": 1,
-          "skl": []
+          "skl": [],
+          "w_tle": "zapiekanka w piekarniku",
+          "alarm": "Wyjmij zapiekankę z piekarnika",
+          "rada": "Piekarnik 190°C"
         }
       ],
       "mrozi_sie": false,
@@ -5372,22 +5506,22 @@
         ],
         [
           "kumin",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "papryka_wedzona",
-          3.0,
+          3,
           "2 łyżeczki"
         ],
         [
           "chili",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
           "oregano",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
@@ -5421,7 +5555,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Zeszklij cebulę z przyprawami",
@@ -5436,7 +5573,8 @@
             "chili",
             "oregano",
             "papryka"
-          ]
+          ],
+          "potem": 7
         },
         {
           "e": "Gotuj chili",
@@ -5447,7 +5585,11 @@
             "pomidory_puszka",
             "soczewica",
             "fasola"
-          ]
+          ],
+          "w_tle": "chili",
+          "alarm": "Zdejmij chili z ognia",
+          "potem": 2,
+          "rada": "Dolej 2 szklanki wody; fasolę wypłucz i dodaj na ostatnie 5 minut"
         },
         {
           "e": "Podaj z ryżem",
@@ -5555,7 +5697,8 @@
             "cebula",
             "bialko_jaja",
             "platki_owsiane"
-          ]
+          ],
+          "rada": "Rybę rozmroź; zmiel lub drobno posiekaj z cebulą; ulep 16 pulpetów"
         },
         {
           "e": "Ugotuj pulpety",
@@ -5565,7 +5708,10 @@
           "skl": [
             "ziele_angielskie",
             "lisc_laurowy"
-          ]
+          ],
+          "w_tle": "pulpety",
+          "alarm": "Wyjmij pulpety łyżką cedzakową",
+          "rada": "Do gotującej się wody, bez soli; zostaw wywar na sos"
         },
         {
           "e": "Ugotuj ziemniaki i marchew",
@@ -5577,7 +5723,11 @@
             "ziemniaki",
             "marchew",
             "olej_rzepakowy"
-          ]
+          ],
+          "w_tle": "ziemniaki z marchewką",
+          "alarm": "Odcedź ziemniaki z marchewką",
+          "potem": 2,
+          "rada": "Obierz; olej dopiero po odcedzeniu"
         },
         {
           "e": "Zrób sos koperkowy",
@@ -5588,7 +5738,8 @@
           "skl": [
             "jogurt",
             "koperek"
-          ]
+          ],
+          "rada": "Dolej 4 łyżki wywaru; koperek posiekaj, trochę zostaw na wierzch"
         },
         {
           "e": "Polej pulpety sosem",
@@ -5597,7 +5748,8 @@
             2,
             3
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Posyp odłożonym koperkiem"
         }
       ],
       "przygotuj_wieczorem": "Przełóż rybę z zamrażarki do lodówki.",
@@ -5686,7 +5838,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Obsmaż kurczaka",
@@ -5697,7 +5852,9 @@
             "piers_kurczaka",
             "cebula",
             "czosnek"
-          ]
+          ],
+          "potem": 2,
+          "rada": "Kurczaka pokrój w kostkę"
         },
         {
           "e": "Duś leczo",
@@ -5710,7 +5867,9 @@
             "pomidory_puszka",
             "papryka_slodka",
             "papryka_wedzona"
-          ]
+          ],
+          "w_tle": "leczo",
+          "alarm": "Zdejmij leczo z ognia"
         }
       ],
       "mrozi_sie": false,
@@ -5756,7 +5915,7 @@
         ],
         [
           "cynamon",
-          2.0,
+          2,
           "1 łyżeczka"
         ]
       ],
@@ -5774,14 +5933,18 @@
             "orzechy_wloskie",
             "miod",
             "cynamon"
-          ]
+          ],
+          "rada": "Orzechy posiekaj, wymieszaj z miodem i cynamonem"
         },
         {
           "e": "Upiecz jabłka",
           "min": 25,
           "tlo": true,
           "praca": 1,
-          "skl": []
+          "skl": [],
+          "w_tle": "jabłka w piekarniku",
+          "alarm": "Wyjmij jabłka z piekarnika",
+          "rada": "Piekarnik 190°C"
         },
         {
           "e": "Podaj z jogurtem",
@@ -5856,7 +6019,8 @@
             "cytrusy",
             "banan",
             "gruszka"
-          ]
+          ],
+          "rada": "Wymieszaj z sokiem z pomarańczy"
         },
         {
           "e": "Podaj z jogurtem",
@@ -5866,7 +6030,8 @@
             "jogurt",
             "mieta_doniczka",
             "migdaly"
-          ]
+          ],
+          "rada": "Migdały posiekaj"
         }
       ],
       "mrozi_sie": false,
@@ -5921,7 +6086,8 @@
           "min": 4,
           "skl": [
             "platki_owsiane"
-          ]
+          ],
+          "rada": "Sucha patelnia; mieszaj, aż się zrumienią"
         },
         {
           "e": "Ułóż warstwy",
@@ -5930,7 +6096,8 @@
             "owoce_mrozone",
             "skyr",
             "miod"
-          ]
+          ],
+          "rada": "Warstwami w szklankach: owoce, skyr z miodem, płatki"
         }
       ],
       "mrozi_sie": false,
@@ -6007,7 +6174,10 @@
             "miod",
             "gozdziki",
             "cytryna"
-          ]
+          ],
+          "w_tle": "gruszki w herbacie",
+          "alarm": "Wyjmij gruszki z naparu",
+          "rada": "Gruszki obierz; gotuj w zaparzonej herbacie"
         },
         {
           "e": "Podaj z jogurtem",
@@ -6342,22 +6512,22 @@
         ],
         [
           "kumin",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "papryka_wedzona",
-          3.0,
+          3,
           "2 łyżeczki"
         ],
         [
           "chili",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
           "oregano",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
@@ -6391,7 +6561,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Zeszklij cebulę z przyprawami",
@@ -6406,7 +6579,8 @@
             "chili",
             "oregano",
             "papryka"
-          ]
+          ],
+          "potem": 7
         },
         {
           "e": "Gotuj chili",
@@ -6417,7 +6591,11 @@
             "pomidory_puszka",
             "soczewica",
             "fasola"
-          ]
+          ],
+          "w_tle": "chili",
+          "alarm": "Zdejmij chili z ognia",
+          "potem": 2,
+          "rada": "Dolej 2 szklanki wody; fasolę wypłucz i dodaj na ostatnie 5 minut"
         },
         {
           "e": "Podaj z ryżem",
@@ -6649,7 +6827,8 @@
             "czosnek",
             "papryka_wedzona",
             "pieprz"
-          ]
+          ],
+          "rada": "Fasolę wypłucz; gnieć widelcem"
         },
         {
           "e": "Posmaruj chleb",
@@ -6737,7 +6916,8 @@
             "papryka",
             "ogorek",
             "cebula"
-          ]
+          ],
+          "rada": "Ciecierzycę wypłucz"
         },
         {
           "e": "Wymieszaj sałatkę",
@@ -6748,7 +6928,8 @@
             "kumin",
             "pieprz",
             "chleb"
-          ]
+          ],
+          "rada": "Podaj z chlebem"
         }
       ],
       "mrozi_sie": false,
@@ -6827,7 +7008,8 @@
             "jogurt",
             "pieprz",
             "koperek_suszony"
-          ]
+          ],
+          "rada": "Odsącz tuńczyka"
         },
         {
           "e": "Zwiń wrapa",
@@ -6838,7 +7020,8 @@
             "papryka",
             "marchew",
             "migdaly"
-          ]
+          ],
+          "rada": "Kapustę posiekaj, marchew zetrzyj; posyp migdałami i zwiń"
         }
       ],
       "mrozi_sie": false,
@@ -6904,7 +7087,8 @@
             "platki_owsiane",
             "orzechy_wloskie",
             "miod"
-          ]
+          ],
+          "rada": "Orzechy posiekaj; miodem polej na koniec"
         }
       ],
       "mrozi_sie": false,
@@ -7025,7 +7209,7 @@
         ],
         [
           "cynamon",
-          1.0,
+          1,
           "szczypta"
         ]
       ],
@@ -7111,7 +7295,7 @@
         ],
         [
           "papryka_slodka",
-          7.0,
+          7,
           "2 łyżki"
         ],
         [
@@ -7178,7 +7362,8 @@
               "olej_rzepakowy",
               0.5
             ]
-          ]
+          ],
+          "rada": "Kostka 2 cm; obsmażaj partiami, aż mocno się zrumieni"
         },
         {
           "e": "Zeszklij cebulę z przyprawami",
@@ -7197,7 +7382,13 @@
             "majeranek",
             "chili",
             "lisc_laurowy"
-          ]
+          ],
+          "dogl": true,
+          "praca": 3,
+          "w_tle": "mieszaj cebulę",
+          "alarm": "Dodaj czosnek i przyprawy",
+          "potem": 2,
+          "rada": "Cebula w piórka, ma być złota; przyprawy smaż chwilę, aż zapachną"
         },
         {
           "e": "Duś gulasz",
@@ -7206,7 +7397,10 @@
           "praca": 2,
           "skl": [
             "pomidory_puszka"
-          ]
+          ],
+          "w_tle": "gulasz",
+          "alarm": "Dodaj paprykę i marchew",
+          "rada": "Wrzuć obsmażone mięso; 2 szklanki wody; przykryj, mały ogień"
         },
         {
           "e": "Dodaj paprykę i marchew",
@@ -7216,7 +7410,9 @@
           "skl": [
             "papryka",
             "marchew"
-          ]
+          ],
+          "w_tle": "gulasz z warzywami",
+          "alarm": "Wlej ocet i dopraw pieprzem"
         },
         {
           "e": "Ugotuj pęczak",
@@ -7229,7 +7425,10 @@
           "skl": [
             "peczak"
           ],
-          "koniec_z": 3
+          "koniec_z": 3,
+          "w_tle": "pęczak",
+          "alarm": "Sprawdź, czy pęczak miękki",
+          "rada": "Wody 2,5 raza więcej niż kaszy; pod przykryciem"
         },
         {
           "e": "Dopraw octem i pieprzem",
@@ -7242,7 +7441,8 @@
             "ocet_balsamiczny",
             "pieprz",
             "zielenina"
-          ]
+          ],
+          "rada": "Kwas zastępuje sól; natkę dodaj przy podaniu"
         }
       ],
       "mrozi_sie": true,
@@ -7305,22 +7505,22 @@
         ],
         [
           "kumin",
-          3.0,
+          3,
           "2 łyżeczki"
         ],
         [
           "cynamon",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "kurkuma",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "chili",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -7354,7 +7554,8 @@
           "skl": [
             "kumin",
             "cynamon"
-          ]
+          ],
+          "rada": "Sucha patelnia; tylko do zapachu, łatwo przypalić"
         },
         {
           "e": "Zeszklij cebulę z przyprawami",
@@ -7366,7 +7567,9 @@
             "imbir",
             "kurkuma",
             "chili"
-          ]
+          ],
+          "potem": 2,
+          "rada": "Imbir zetrzyj; na koniec dodaj uprażone przyprawy"
         },
         {
           "e": "Duś dynię",
@@ -7377,7 +7580,10 @@
             "dynia",
             "pomidory_puszka",
             "morele_suszone"
-          ]
+          ],
+          "w_tle": "dynia z pomidorami",
+          "alarm": "Dodaj ciecierzycę",
+          "rada": "Dynia w kostkę, morele pokrój; 1 szklanka wody"
         },
         {
           "e": "Dodaj ciecierzycę",
@@ -7386,7 +7592,10 @@
           "praca": 1,
           "skl": [
             "ciecierzyca"
-          ]
+          ],
+          "w_tle": "gulasz",
+          "alarm": "Dodaj cytrynę i kolendrę",
+          "rada": "Ciecierzycę odsącz"
         },
         {
           "e": "Zalej kuskus wrzątkiem",
@@ -7398,7 +7607,10 @@
           ],
           "skl": [
             "kuskus"
-          ]
+          ],
+          "w_tle": "kuskus",
+          "alarm": "Sprawdź, czy kuskus miękki",
+          "rada": "Wrzątek 1:1,5; przykryj"
         },
         {
           "e": "Dodaj cytrynę i kolendrę",
@@ -7410,7 +7622,8 @@
           "skl": [
             "cytryna",
             "ziola_doniczka"
-          ]
+          ],
+          "rada": "Sok i skórka z cytryny"
         }
       ],
       "mrozi_sie": true,
@@ -7525,7 +7738,9 @@
             "pieprz",
             "czosnek",
             "olej_rzepakowy"
-          ]
+          ],
+          "potem": 4,
+          "rada": "Zdejmij skórę; natrzyj przyprawami, obsmaż z obu stron"
         },
         {
           "e": "Podsmaż cebulę i marchew",
@@ -7533,7 +7748,8 @@
           "skl": [
             "cebula",
             "marchew"
-          ]
+          ],
+          "rada": "Cebula w piórka, marchew w plastry"
         },
         {
           "e": "Duś ze śliwkami",
@@ -7546,7 +7762,10 @@
             "lisc_laurowy",
             "cynamon",
             "chili"
-          ]
+          ],
+          "w_tle": "udka ze śliwkami",
+          "alarm": "Wlej ocet balsamiczny",
+          "rada": "1 szklanka wody; przykryj"
         },
         {
           "e": "Ugotuj kaszę",
@@ -7559,7 +7778,10 @@
           "skl": [
             "kasza_gryczana"
           ],
-          "koniec_z": 2
+          "koniec_z": 2,
+          "w_tle": "kasza",
+          "alarm": "Odcedź kaszę",
+          "rada": "W woreczkach, we wrzącej wodzie"
         },
         {
           "e": "Odparuj sos z octem",
@@ -7569,7 +7791,8 @@
           ],
           "skl": [
             "ocet_balsamiczny"
-          ]
+          ],
+          "rada": "Sos ma być gęsty, słodko-kwaśny"
         },
         {
           "e": "Posyp natką",
@@ -7580,7 +7803,8 @@
           ],
           "skl": [
             "zielenina"
-          ]
+          ],
+          "rada": "Mięso możesz zdjąć z kości przed pakowaniem"
         }
       ],
       "mrozi_sie": true,
@@ -7638,12 +7862,12 @@
         ],
         [
           "kumin",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "oregano",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
@@ -7700,7 +7924,10 @@
               "olej_rzepakowy",
               0.6
             ]
-          ]
+          ],
+          "w_tle": "ciasto na tortille",
+          "alarm": "Podziel ciasto na kulki",
+          "rada": "Ok. 35 ml ciepłej wody na 60 g mąki; zagnieć 3 min, przykryj"
         },
         {
           "e": "Ugotuj udka",
@@ -7715,7 +7942,10 @@
               0.5
             ],
             "czosnek"
-          ]
+          ],
+          "w_tle": "udka",
+          "alarm": "Wyjmij udka z wywaru",
+          "rada": "Udka bez skóry; mało wody; wywar zachowaj do sosu"
         },
         {
           "e": "Zrób sos",
@@ -7740,7 +7970,11 @@
             "oregano",
             "koncentrat",
             "pomidory_puszka"
-          ]
+          ],
+          "w_tle": "sos",
+          "alarm": "Zmiksuj sos",
+          "potem": 2,
+          "rada": "Pomidory na końcu, z ½ szklanki wywaru z udek"
         },
         {
           "e": "Poszarp mięso",
@@ -7748,7 +7982,8 @@
           "po": [
             1
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Najpierw ostudź udka; szarp widelcem"
         },
         {
           "e": "Duś mięso w sosie",
@@ -7764,7 +7999,10 @@
               "limonka",
               0.25
             ]
-          ]
+          ],
+          "w_tle": "kurczak w sosie",
+          "alarm": "Dopraw sokiem z limonki",
+          "rada": "Sos ma oblepić kurczaka"
         },
         {
           "e": "Upiecz tortille",
@@ -7772,7 +8010,8 @@
           "po": [
             0
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Kulki po 30 g, wałkuj cienko; sucha, gorąca patelnia, 30–40 s na stronę"
         },
         {
           "e": "Zrób surówkę",
@@ -7785,7 +8024,8 @@
               0.5
             ],
             "ziola_doniczka"
-          ]
+          ],
+          "rada": "Kapustę szatkuj cienko; wytrzyma 3 dni"
         },
         {
           "e": "Podaj z jogurtem",
@@ -7802,7 +8042,8 @@
               "limonka",
               0.25
             ]
-          ]
+          ],
+          "rada": "Tortillę podgrzej kilka sekund na suchej patelni"
         }
       ],
       "mrozi_sie": true,
@@ -7860,7 +8101,7 @@
         ],
         [
           "mieta_suszona",
-          4.0,
+          4,
           "2 łyżki"
         ],
         [
@@ -7870,7 +8111,7 @@
         ],
         [
           "chili",
-          0.0,
+          0,
           "szczypta płatków"
         ],
         [
@@ -7907,7 +8148,8 @@
             "koncentrat",
             "papryka_slodka",
             "kumin"
-          ]
+          ],
+          "potem": 3
         },
         {
           "e": "Gotuj zupę",
@@ -7917,7 +8159,10 @@
           "skl": [
             "soczewica",
             "bulgur"
-          ]
+          ],
+          "w_tle": "zupa",
+          "alarm": "Dodaj miętę i chili",
+          "rada": "1,5 l wody; soczewica ma się rozpaść"
         },
         {
           "e": "Dodaj miętę i chili",
@@ -7926,7 +8171,8 @@
             "mieta_suszona",
             "chili",
             "cytryna"
-          ]
+          ],
+          "rada": "Cytrynę wyciśnij obficie dopiero na talerzu"
         },
         {
           "e": "Podaj z chlebem",
@@ -7988,7 +8234,7 @@
         ],
         [
           "kumin",
-          2.0,
+          2,
           "2 łyżeczki"
         ],
         [
@@ -8049,7 +8295,10 @@
           "po": [],
           "skl": [
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Odcedź ryż",
+          "rada": "W dużej ilości wrzącej wody, jak makaron"
         },
         {
           "e": "Natrzyj rybę przyprawami",
@@ -8070,7 +8319,8 @@
               "limonka",
               0.5
             ]
-          ]
+          ],
+          "rada": "Rybę najpierw osusz; przyprawy wymieszaj z olejem i sokiem z limonki"
         },
         {
           "e": "Upiecz paprykę i cebulę",
@@ -8081,7 +8331,10 @@
           "skl": [
             "papryka",
             "cebula"
-          ]
+          ],
+          "w_tle": "warzywa w piekarniku",
+          "alarm": "Dołóż rybę i fasolę",
+          "rada": "220°C; papryka i cebula w paski"
         },
         {
           "e": "Dołóż rybę i fasolę",
@@ -8094,7 +8347,10 @@
           ],
           "skl": [
             "fasola"
-          ]
+          ],
+          "w_tle": "ryba w piekarniku",
+          "alarm": "Wyjmij blachę z piekarnika",
+          "rada": "Fasolę wypłucz"
         },
         {
           "e": "Zrób salsę i sos",
@@ -8112,7 +8368,8 @@
               "chili",
               0.3
             ]
-          ]
+          ],
+          "rada": "Salsa: posiekane pomidorki, kolendra, limonka, chili; sos: jogurt ze skórką limonki"
         },
         {
           "e": "Zamroź porcje",
@@ -8122,7 +8379,8 @@
             0,
             3
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Bez salsy; salsę rób świeżą albo na 2 dni"
         }
       ],
       "mrozi_sie": true,
@@ -8166,12 +8424,12 @@
         ],
         [
           "kumin",
-          4.0,
+          4,
           "2 łyżeczki"
         ],
         [
           "cynamon",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -8226,7 +8484,11 @@
           "skl": [
             "soczewica_brazowa",
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "soczewica z ryżem",
+          "alarm": "Odcedź soczewicę z ryżem",
+          "rada": "Dużo wody; ryż wsyp po 15 minutach",
+          "potem": 1
         },
         {
           "e": "Usmaż cebulę na złoto",
@@ -8235,7 +8497,12 @@
           "skl": [
             "cebula",
             "olej_rzepakowy"
-          ]
+          ],
+          "dogl": true,
+          "praca": 6,
+          "w_tle": "mieszaj cebulę",
+          "alarm": "Sprawdź, czy cebula ciemnozłota",
+          "rada": "Cienkie piórka; ma być ciemnozłota, częściowo chrupiąca"
         },
         {
           "e": "Wymieszaj z przyprawami",
@@ -8249,7 +8516,8 @@
             "cynamon",
             "ziele_angielskie",
             "pieprz"
-          ]
+          ],
+          "rada": "Przyprawy upraż na suchej patelni; połowę cebuli zostaw na wierzch"
         },
         {
           "e": "Zrób sos jogurtowy",
@@ -8261,7 +8529,8 @@
             "czosnek",
             "cytryna",
             "zielenina"
-          ]
+          ],
+          "rada": "Ogórek zetrzyj; trzymaj osobno, do 4 dni"
         }
       ],
       "mrozi_sie": true,
@@ -8314,17 +8583,17 @@
         ],
         [
           "pieprz",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
           "ziele_angielskie",
-          1.0,
+          1,
           "½ łyżeczki mielonego"
         ],
         [
           "cynamon",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -8334,7 +8603,7 @@
         ],
         [
           "kolendra_mielona",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -8344,7 +8613,7 @@
         ],
         [
           "papryka_slodka",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
@@ -8401,7 +8670,9 @@
             "papryka_slodka",
             "udo_kurczaka",
             "ziemniaki"
-          ]
+          ],
+          "potem": 10,
+          "rada": "Sok i skórka z cytryny; udka bez skóry, ziemniaki w ćwiartkach"
         },
         {
           "e": "Upiecz na blasze",
@@ -8410,7 +8681,10 @@
           "praca": 4,
           "skl": [
             "cebula"
-          ]
+          ],
+          "w_tle": "udka w piekarniku",
+          "alarm": "Wyjmij blachę z piekarnika",
+          "rada": "200°C; cebula w ósemkach; w połowie przewróć"
         },
         {
           "e": "Zrób jogurt czosnkowy",
@@ -8426,7 +8700,8 @@
               "cytryna",
               0.1
             ]
-          ]
+          ],
+          "rada": "Tylko odrobina skórki z cytryny"
         },
         {
           "e": "Zrób surówkę",
@@ -8440,7 +8715,8 @@
               "pieprz",
               0.3
             ]
-          ]
+          ],
+          "rada": "Kapustę szatkuj; wytrzyma 4 dni"
         },
         {
           "e": "Zamroź porcje",
@@ -8451,7 +8727,8 @@
             2,
             3
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Ziemniaki po rozmrożeniu podgrzej na suchej patelni"
         }
       ],
       "mrozi_sie": true,
@@ -8558,7 +8835,10 @@
               "olej_rzepakowy",
               0.5
             ]
-          ]
+          ],
+          "w_tle": "bakłażany w piekarniku",
+          "alarm": "Wyjmij bakłażany z piekarnika",
+          "rada": "Pokrój w kostkę; 220°C; mają się zrumienić"
         },
         {
           "e": "Zrób sos pomidorowy",
@@ -8578,7 +8858,11 @@
             "chili",
             "mieta_suszona",
             "pomidory_puszka"
-          ]
+          ],
+          "w_tle": "sos pomidorowy",
+          "alarm": "Dodaj bakłażan i ciecierzycę",
+          "potem": 2,
+          "rada": "Pomidory dodaj po przyprawach"
         },
         {
           "e": "Duś z ciecierzycą",
@@ -8591,7 +8875,10 @@
           ],
           "skl": [
             "ciecierzyca"
-          ]
+          ],
+          "w_tle": "gulasz",
+          "alarm": "Zdejmij gulasz z ognia",
+          "rada": "Ciecierzycę odsącz; najlepszy na drugi dzień"
         },
         {
           "e": "Zalej bulgur wrzątkiem",
@@ -8605,7 +8892,10 @@
           "skl": [
             "bulgur"
           ],
-          "koniec_z": 2
+          "koniec_z": 2,
+          "w_tle": "bulgur",
+          "alarm": "Sprawdź, czy bulgur miękki",
+          "rada": "Wrzątek 1:1,5; przykryj"
         },
         {
           "e": "Podaj z bulgurem",
@@ -8676,7 +8966,7 @@
         ],
         [
           "ziele_angielskie",
-          1.0,
+          1,
           "½ łyżeczki mielonego"
         ],
         [
@@ -8740,7 +9030,7 @@
             ],
             [
               "czosnek",
-              0.5
+              0.67
             ],
             "zielenina",
             "platki_owsiane",
@@ -8764,14 +9054,16 @@
               "chili",
               0.5
             ]
-          ]
+          ],
+          "rada": "Cebulę zetrzyj, natkę posiekaj; klopsiki podłużne"
         },
         {
           "e": "Obsmaż klopsiki",
           "min": 10,
           "skl": [
             "olej_rzepakowy"
-          ]
+          ],
+          "rada": "Na rumiano; potem odłóż"
         },
         {
           "e": "Zrób sos pomidorowy",
@@ -8785,7 +9077,7 @@
             ],
             [
               "czosnek",
-              0.5
+              0.33
             ],
             [
               "kumin",
@@ -8809,7 +9101,11 @@
             ],
             "koncentrat",
             "passata"
-          ]
+          ],
+          "w_tle": "sos",
+          "alarm": "Włóż koftę do sosu",
+          "potem": 7,
+          "rada": "Ta sama patelnia"
         },
         {
           "e": "Duś koftę w sosie",
@@ -8818,7 +9114,9 @@
           "praca": 1,
           "skl": [
             "cytryna"
-          ]
+          ],
+          "w_tle": "kofta w sosie",
+          "alarm": "Dopraw sokiem z cytryny"
         },
         {
           "e": "Ugotuj bulgur",
@@ -8831,7 +9129,10 @@
           "skl": [
             "bulgur"
           ],
-          "koniec_z": 3
+          "koniec_z": 3,
+          "w_tle": "bulgur",
+          "alarm": "Sprawdź, czy bulgur miękki",
+          "rada": "Wrzątek 1:1,5"
         },
         {
           "e": "Podaj z jogurtem",
@@ -8896,7 +9197,7 @@
         ],
         [
           "kumin",
-          2.0,
+          2,
           "2 łyżeczki"
         ],
         [
@@ -8957,7 +9258,12 @@
               "olej_rzepakowy",
               0.5
             ]
-          ]
+          ],
+          "dogl": true,
+          "praca": 4,
+          "w_tle": "mieszaj cebulę",
+          "alarm": "Odłóż cebulę na posypkę",
+          "rada": "Cienkie piórka; smaż na ciemnozłoto i chrupko"
         },
         {
           "e": "Zeszklij cebulę z kuminem",
@@ -8965,12 +9271,12 @@
           "po": [],
           "skl": [
             [
-              "cebula",
-              0.67
-            ],
-            [
               "olej_rzepakowy",
               0.5
+            ],
+            [
+              "cebula",
+              0.67
             ],
             "czosnek",
             [
@@ -8978,7 +9284,8 @@
               0.8
             ],
             "kurkuma"
-          ]
+          ],
+          "potem": 2
         },
         {
           "e": "Gotuj zupę",
@@ -8992,7 +9299,10 @@
             "soczewica",
             "marchew",
             "ziemniaki"
-          ]
+          ],
+          "w_tle": "zupa",
+          "alarm": "Zmiksuj zupę",
+          "rada": "1,5 l wody"
         },
         {
           "e": "Zmiksuj zupę",
@@ -9013,7 +9323,8 @@
               "kumin",
               0.2
             ]
-          ]
+          ],
+          "rada": "Chleb w kostkę; sucha patelnia lub piekarnik"
         },
         {
           "e": "Podaj z cytryną",
@@ -9029,7 +9340,8 @@
             "zielenina",
             "pieprz",
             "chili"
-          ]
+          ],
+          "rada": "Dużo soku z cytryny; na wierzch cebula i grzanki"
         }
       ],
       "mrozi_sie": true,
@@ -9163,7 +9475,10 @@
               "olej_rzepakowy",
               0.5
             ]
-          ]
+          ],
+          "w_tle": "ciasto na tortille",
+          "alarm": "Podziel ciasto na kulki",
+          "rada": "Ok. 35 ml ciepłej wody na 60 g mąki; zagnieć 3 min, przykryj"
         },
         {
           "e": "Zmiksuj masę na falafele",
@@ -9183,7 +9498,8 @@
               "maka_pelnoziarnista",
               0.1
             ]
-          ]
+          ],
+          "rada": "Ciecierzycę dokładnie osusz; masa grudkowata, nie gładka"
         },
         {
           "e": "Uformuj falafele",
@@ -9193,14 +9509,18 @@
               "olej_rzepakowy",
               0.5
             ]
-          ]
+          ],
+          "rada": "Ok. 20 kulek; spłaszcz i posmaruj olejem"
         },
         {
           "e": "Upiecz falafele",
           "min": 25,
           "tlo": true,
           "praca": 1,
-          "skl": []
+          "skl": [],
+          "w_tle": "falafele w piekarniku",
+          "alarm": "Wyjmij falafele z piekarnika",
+          "rada": "210°C; w połowie przewróć"
         },
         {
           "e": "Upiecz tortille",
@@ -9208,7 +9528,8 @@
           "po": [
             0
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Kulki po 30 g, wałkuj cienko; sucha, gorąca patelnia, 30–40 s na stronę"
         },
         {
           "e": "Zrób pikle",
@@ -9217,7 +9538,8 @@
           "skl": [
             "kapusta_czerwona",
             "ocet"
-          ]
+          ],
+          "rada": "Kapusta cienko; ocet z 2 łyżkami wody; gotowe po godzinie"
         },
         {
           "e": "Zrób sos tahini",
@@ -9227,7 +9549,8 @@
             "tahini",
             "jogurt",
             "cytryna"
-          ]
+          ],
+          "rada": "Dolej odrobinę wody, aż sos będzie lejący"
         },
         {
           "e": "Podaj z piklami",
@@ -9241,7 +9564,8 @@
           ],
           "skl": [
             "ogorek"
-          ]
+          ],
+          "rada": "Placek podgrzej kilka sekund na suchej patelni"
         }
       ],
       "mrozi_sie": true,
@@ -9320,7 +9644,8 @@
           "min": 2,
           "skl": [
             "fasola_biala"
-          ]
+          ],
+          "rada": "Dobrze przepłucz; płukanie zmywa sól z zalewy"
         },
         {
           "e": "Rozgnieć fasolę",
@@ -9329,7 +9654,8 @@
             "czosnek",
             "kumin",
             "cytryna"
-          ]
+          ],
+          "rada": "Rozgnieć połowę, resztę zostaw całą; dodaj 2 łyżki wody"
         },
         {
           "e": "Dodaj pomidorki i natkę",
@@ -9339,7 +9665,8 @@
             "zielenina",
             "oliwa",
             "chili"
-          ]
+          ],
+          "rada": "Możesz najpierw podgrzać w mikrofali; dodatki na wierzch"
         },
         {
           "e": "Podaj z chlebem",
@@ -9405,7 +9732,7 @@
         ],
         [
           "papryka_wedzona",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -9450,7 +9777,10 @@
           "po": [],
           "skl": [
             "baklazan"
-          ]
+          ],
+          "w_tle": "bakłażany w piekarniku",
+          "alarm": "Wyjmij bakłażany z piekarnika",
+          "rada": "Nakłuj, piecz w całości w 230°C; mają się zapaść"
         },
         {
           "e": "Zmiksuj hummus",
@@ -9468,10 +9798,11 @@
             ],
             [
               "czosnek",
-              0.5
+              0.67
             ],
             "kumin"
-          ]
+          ],
+          "rada": "Dolewaj zimną wodę, aż będzie gładki"
         },
         {
           "e": "Zrób baba ganoush",
@@ -9491,9 +9822,10 @@
             ],
             [
               "czosnek",
-              0.5
+              0.33
             ]
-          ]
+          ],
+          "rada": "Wydrąż miąższ bakłażana i rozgnieć"
         },
         {
           "e": "Podaj z warzywami",
@@ -9507,7 +9839,8 @@
             "ogorek",
             "papryka",
             "chleb"
-          ]
+          ],
+          "rada": "Pasty polej oliwą, posyp papryką i sumakiem; warzywa w słupki"
         },
         {
           "e": "Rozłóż do pudełek",
@@ -9516,7 +9849,8 @@
           "po": [
             2
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Pasty osobno; 4 dni w lodówce albo zamroź; warzywa krój na bieżąco"
         }
       ],
       "mrozi_sie": true,
@@ -9559,17 +9893,17 @@
         ],
         [
           "papryka_slodka",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
           "chili",
-          0.0,
+          0,
           "szczypta płatków"
         ],
         [
           "mieta_suszona",
-          0.0,
+          0,
           "szczypta (albo suszony koperek)"
         ],
         [
@@ -9592,7 +9926,10 @@
           "praca": 1,
           "skl": [
             "jajo"
-          ]
+          ],
+          "w_tle": "jajka",
+          "alarm": "Ostudź jajka",
+          "rada": "Na cały tydzień; w lodówce do 7 dni"
         },
         {
           "e": "Rozsmaruj jogurt, podgrzej jajko",
@@ -9600,7 +9937,8 @@
           "skl": [
             "jogurt",
             "czosnek"
-          ]
+          ],
+          "rada": "Jogurt rozsmaruj na talerzu; jajko zalej wrzątkiem na 2 min, obierz"
         },
         {
           "e": "Polej masłem paprykowym",
@@ -9609,7 +9947,8 @@
             "oliwa",
             "papryka_slodka",
             "chili"
-          ]
+          ],
+          "rada": "Wymieszaj oliwę z przyprawami; polej jajka i jogurt"
         },
         {
           "e": "Posyp miętą",
@@ -9617,7 +9956,8 @@
           "skl": [
             "mieta_suszona",
             "chleb"
-          ]
+          ],
+          "rada": "Zamiast mięty może być koperek"
         }
       ],
       "mrozi_sie": false,
@@ -9761,7 +10101,8 @@
               "cynamon",
               0.5
             ]
-          ]
+          ],
+          "rada": "Rybę dokładnie osusz; siekaj nożem albo krótko zmiksuj"
         },
         {
           "e": "Obsmaż klopsiki",
@@ -9771,7 +10112,8 @@
               "olej_rzepakowy",
               0.6
             ]
-          ]
+          ],
+          "rada": "Formuj mokrymi rękami; albo piecz 15 min w 200°C"
         },
         {
           "e": "Zrób sos pomidorowy",
@@ -9806,7 +10148,10 @@
             ],
             "koncentrat",
             "passata"
-          ]
+          ],
+          "w_tle": "sos",
+          "alarm": "Włóż kofta do sosu",
+          "potem": 7
         },
         {
           "e": "Duś kofta w sosie",
@@ -9822,7 +10167,9 @@
               "cytryna",
               0.7
             ]
-          ]
+          ],
+          "w_tle": "kofta w sosie",
+          "alarm": "Dopraw sokiem z cytryny"
         },
         {
           "e": "Ugotuj bulgur",
@@ -9836,7 +10183,10 @@
           "skl": [
             "bulgur"
           ],
-          "koniec_z": 3
+          "koniec_z": 3,
+          "w_tle": "bulgur",
+          "alarm": "Sprawdź, czy bulgur miękki",
+          "rada": "Wrzątek 1:1,5"
         }
       ],
       "mrozi_sie": true,
@@ -9876,7 +10226,7 @@
         ],
         [
           "kumin",
-          2.0,
+          2,
           "2 łyżeczki"
         ],
         [
@@ -9957,7 +10307,10 @@
               "olej_rzepakowy",
               0.6
             ]
-          ]
+          ],
+          "w_tle": "ciasto na tortille",
+          "alarm": "Podziel ciasto na kulki",
+          "rada": "Ok. 35 ml ciepłej wody na 60 g mąki; zagnieć 3 min, przykryj"
         },
         {
           "e": "Upiecz rybę",
@@ -9982,7 +10335,10 @@
             ],
             "oregano",
             "czosnek_granulowany"
-          ]
+          ],
+          "w_tle": "ryba w piekarniku",
+          "alarm": "Rozdziel rybę widelcem",
+          "rada": "Rybę osusz; 220°C albo smaż po 3 min z każdej strony"
         },
         {
           "e": "Poszatkuj kapustę",
@@ -9994,7 +10350,8 @@
               "limonka",
               0.5
             ]
-          ]
+          ],
+          "rada": "Szatkuj cienko; wytrzyma 3 dni"
         },
         {
           "e": "Zrób pico de gallo",
@@ -10012,7 +10369,8 @@
               "chili",
               0.3
             ]
-          ]
+          ],
+          "rada": "Czerwona cebula; pomidorki i cebulę drobno posiekaj"
         },
         {
           "e": "Zrób sos i fasolę",
@@ -10029,7 +10387,8 @@
               "kumin",
               0.2
             ]
-          ]
+          ],
+          "rada": "Sos: jogurt z limonką; fasolę rozgnieć z kuminem i podgrzej"
         },
         {
           "e": "Upiecz tortille",
@@ -10037,7 +10396,8 @@
           "po": [
             0
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Kulki po 30 g, wałkuj cienko; sucha, gorąca patelnia, 30–40 s na stronę"
         },
         {
           "e": "Zamroź porcje",
@@ -10047,7 +10407,8 @@
             1,
             5
           ],
-          "skl": []
+          "skl": [],
+          "rada": "Rybę i tortille zamroź osobno; rybę podgrzej w mikrofali, tortille na patelni"
         }
       ],
       "mrozi_sie": true,
@@ -10144,12 +10505,19 @@
             "cebula",
             "czosnek",
             "peczak"
-          ]
+          ],
+          "potem": 3,
+          "rada": "Mieszaj"
         },
         {
           "e": "Gotuj kaszotto, dolewając wodę",
           "min": 30,
-          "skl": []
+          "skl": [],
+          "dogl": true,
+          "praca": 2,
+          "w_tle": "dolewaj wodę",
+          "alarm": "Dodaj szpinak do kaszy",
+          "rada": "Gorąca woda po szklance; mieszaj, aż kasza miękka i kremowa"
         },
         {
           "e": "Upiecz łososia",
@@ -10164,7 +10532,10 @@
               0.3
             ]
           ],
-          "koniec_z": 1
+          "koniec_z": 1,
+          "w_tle": "łosoś w piekarniku",
+          "alarm": "Wyjmij łososia z piekarnika",
+          "rada": "200°C; potem rozdziel na płatki"
         },
         {
           "e": "Dodaj szpinak",
@@ -10176,7 +10547,9 @@
           ],
           "skl": [
             "szpinak_mrozony"
-          ]
+          ],
+          "w_tle": "kasza ze szpinakiem",
+          "alarm": "Zdejmij kaszę z ognia"
         },
         {
           "e": "Wmieszaj jogurt i koperek",
@@ -10194,13 +10567,15 @@
             "koperek",
             "pieprz",
             "chili"
-          ]
+          ],
+          "rada": "Najpierw zdejmij z ognia; łosoś na wierzch"
         },
         {
           "e": "Zamroź porcje",
           "min": 3,
           "podanie": true,
-          "skl": []
+          "skl": [],
+          "rada": "Po podgrzaniu dodaj łyżkę wody i sok z cytryny"
         }
       ],
       "mrozi_sie": true,
@@ -10249,17 +10624,17 @@
         ],
         [
           "cynamon",
-          2.0,
+          2,
           "1 łyżeczka"
         ],
         [
           "ziele_angielskie",
-          1.0,
+          1,
           "½ łyżeczki mielonego"
         ],
         [
           "kurkuma",
-          1.0,
+          1,
           "½ łyżeczki"
         ],
         [
@@ -10307,7 +10682,12 @@
           "skl": [
             "cebula",
             "olej_rzepakowy"
-          ]
+          ],
+          "dogl": true,
+          "praca": 5,
+          "w_tle": "mieszaj cebulę",
+          "alarm": "Odłóż połowę cebuli",
+          "rada": "Cebula w piórka; ma być prawie brązowa; połowę odłóż na wierzch"
         },
         {
           "e": "Gotuj ryż z przyprawami",
@@ -10325,7 +10705,11 @@
             "kurkuma",
             "pieprz",
             "ryz_brazowy"
-          ]
+          ],
+          "w_tle": "ryż",
+          "alarm": "Połóż rybę na ryżu",
+          "potem": 6,
+          "rada": "Wody 2,5 raza więcej niż ryżu; przykryj"
         },
         {
           "e": "Połóż rybę na ryżu",
@@ -10342,7 +10726,10 @@
               "cytryna",
               0.3
             ]
-          ]
+          ],
+          "w_tle": "ryba na ryżu",
+          "alarm": "Zdejmij garnek z ognia",
+          "rada": "Rybę natrzyj przed położeniem; przykryj"
         },
         {
           "e": "Upraż migdały, zrób sos",
@@ -10355,7 +10742,8 @@
               "cytryna",
               0.7
             ]
-          ]
+          ],
+          "rada": "Migdały na suchej patelni; sos: tahini, cytryna, woda"
         },
         {
           "e": "Podaj z natką",
@@ -10367,7 +10755,8 @@
           ],
           "skl": [
             "zielenina"
-          ]
+          ],
+          "rada": "Na wierzch cebula i migdały"
         }
       ],
       "mrozi_sie": true,

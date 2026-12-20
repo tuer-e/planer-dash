@@ -2,7 +2,7 @@
 // Adres: #przepis/<id> albo #przepis/<id>/<liczba porcji> (z planu, z gotowania, z „Goście”) — wtedy składniki
 // są przeliczone na tyle porcji, ile gotujesz (tak samo liczy lista zakupów), z przełącznikiem na przepis bazowy.
 import { wartosciPorcji } from "../../silnik/katalog.js";
-import { doPodania, krokiDania } from "../harmonogram.js";
+import { krokiDania, krokiDoPodania } from "../harmonogram.js";
 import {
   dopiszDoZakupow, kontekst, MAKS_NOTATKI, notatka, opisZmian, planZDopisanymi, przepisOryginalny, przepisy, podobneWSmaku, przywrocOryginal, smaki, tekstZamian, tenTydzien, ustawNotatke,
   wersjaPrzepisu, zapiszWersjePrzepisu,
@@ -47,11 +47,11 @@ export function rysuj(app) {
   }
   const w = wartosciPorcji(p, ctx.produkty);
   const k = czynnik(p, porcje);
-  const podanie = p.kroki.filter(doPodania);
+  const podanie = krokiDoPodania(p);
   const wersja = wersjaPrzepisu(app.dane, id);
   return `<header class="naglowek">${wroc}<h1>${esc(p.nazwa)}</h1>
       <p class="wyciszony">${odmiana(p.porcje, "porcja", "porcje", "porcji")} · ok. ${p.czas_min} min${p.na_zapas ? ` · lodówka ${odmiana(p.trwalosc_dni, "dzień", "dni", "dni")}` : ""}${p.mrozi_sie ? " · mrozi się" : ""}${wersja ? ` · Twoja wersja z ${dataSlownie(wersja.zmieniono)}` : ""}</p></header>
-    <div class="rzad-glowny"><a class="przycisk glowny" href="#gotowanie/przepis/${encodeURIComponent(id)}">Gotuj krok po kroku</a>${przyciskWiecej("opcjePrzepisu")}</div>
+    <div class="rzad-glowny"><a class="przycisk glowny" href="#gotowanie/przepis/${encodeURIComponent(id)}${porcje ? `/${porcje}` : ""}">Gotuj krok po kroku</a>${przyciskWiecej("opcjePrzepisu")}</div>
     ${sekcjaNotatki(app, id)}
     ${sekcjaSkladnikow(app, id, p, ctx, porcje)}
     <section class="sekcja"><h2>Przygotowanie</h2>${uwagaOZamianach(app, id, ctx)}${k !== 1 ? `<p class="wyciszony maly">Ilości w krokach są na ${porcjeTxt(p.porcje)}. Gotujesz ${porcjeTxt(porcje)} — bierz ${razy(k)}.</p>` : ""}<ol class="kroki">${krokiDania(p).map((k) => `<li>${esc(k.tekst)}</li>`).join("")}</ol></section>
