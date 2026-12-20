@@ -28,7 +28,7 @@ export function rysuj(app) {
       <a class="wiersz duzy" href="#wiecej/kopia"><span>Kopia zapasowa</span>${dawnoKopia ? `<span class="opis">warto zrobić</span>` : ""}</a>
     </nav>
     <a class="link wyciszony" href="#wiecej/uwaga" style="align-self:flex-start">Zgłoś uwagę</a>
-    <p class="wyciszony maly">Wersja ${app.wersja}${app.pomiar ? ` · ${app.pomiar}` : ""}</p>`;
+    ${app.pomiar ? `<details class="wersja"><summary class="wyciszony maly">Wersja ${app.wersja}</summary><p class="ciemny maly">${app.pomiar}</p></details>` : `<p class="wyciszony maly">Wersja ${app.wersja}</p>`}`;
 }
 
 // --- Przepisy ---

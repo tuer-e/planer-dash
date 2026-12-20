@@ -86,6 +86,8 @@ p { margin: 0; }
 .ciemny { color: var(--ciemny); }
 .jasny { color: var(--tekst); }
 .maly { font-size: 15px; }
+/* Cicha linijka, którą można stuknąć (np. „Cały tydzień: dom” → dni i osoby). */
+.link-cichy { background: none; border: 0; padding: 8px 0; min-height: 44px; text-align: left; color: var(--ciemny); font-size: 15px; cursor: pointer; align-self: flex-start; }
 .naglowek { display: flex; flex-direction: column; gap: 8px; }
 .sekcja { display: flex; flex-direction: column; gap: 10px; }
 .lista { display: flex; flex-direction: column; gap: 6px; }
@@ -407,6 +409,8 @@ body.gotowanie-poziomo main {
 @media (prefers-reduced-motion: reduce) { .miejsce .rys span { transition: none; } }
 .karteczka { background: #222; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; cursor: default; }
 .karteczka h1 { font-size: 26px; line-height: 1.15; }
+a.karteczka-link { color: inherit; text-decoration: none; cursor: pointer; }
+a.karteczka-link:active { background: #2a2a2a; }
 .karteczka .przyciski { display: flex; align-items: center; gap: 4px 20px; margin-top: 12px; flex-wrap: wrap; }
 .karteczka .przyciski .link { white-space: nowrap; }
 .porcje-kafle { display: inline-flex; gap: 4px; flex-wrap: wrap; }
@@ -496,3 +500,6 @@ input, textarea, .kroki, .notatka-tekst { -webkit-user-select: text; user-select
 .dzien.osoby small { font-size: 13px; }
 .dzien.wiecej-osob { background: var(--sredni); color: var(--tekst); }
 .dzien:disabled { opacity: 0.4; }
+/* „Wersja N” w Więcej: pomiary ekranu (do sprawdzania układu na iPhonie) dopiero po stuknięciu. */
+.wersja summary { list-style: none; cursor: pointer; }
+.wersja summary::-webkit-details-marker { display: none; }

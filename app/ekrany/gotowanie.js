@@ -303,6 +303,7 @@ export function rysuj(app) {
         ...nowaSesja(app, stara.dania, stara.start, stara.tydzien),
         zrobione: dania.flatMap((d, k) => d.kroki.map((s) => ({ danie: k, krok: s.i, start: 0, koniec: 0, aktywny: true, e: s.e }))),
         koniecMin: minutaTeraz(stara),
+        stara: true, // bez osi i czasu — kroki sprzed aktualizacji nie mają godzin
       };
     } else app.dane.gotowanie = null;
   }
@@ -384,10 +385,10 @@ function rysujGotowanie(app, sesja) {
   const pokazany = koniecGotowania ? null : coPokazac(surowe, sesja, dania, m);
   const bloki = uklad(surowe, pokazany);
   const z = sesja.razem;
-  const zOsia = poziomo() || z || pokazPlan || koniecGotowania;
+  const zOsia = !sesja.stara && (poziomo() || z || pokazPlan || koniecGotowania);
   let gora;
   if (sesja.koniecMin != null) {
-    gora = `<div class="got-gora"><b>${z ? "Twoja część gotowa" : "Gotowe"}</b><span class="wyciszony maly">w ${odmiana(Math.round(sesja.koniecMin), "minutę", "minuty", "minut")}</span></div>`;
+    gora = `<div class="got-gora"><b>${z ? "Twoja część gotowa" : "Gotowe"}</b>${sesja.stara ? "" : `<span class="wyciszony maly">w ${odmiana(Math.round(sesja.koniecMin), "minutę", "minuty", "minut")}</span>`}</div>`;
   } else if (z) {
     const koniec = Math.max(m, koniecPlanu(bloki));
     const koniecWszystkich = Math.max(koniec, ...z.grupy.map((g, k) => (k === z.ja ? 0 : planOsoby(g).koniec)));

@@ -2,7 +2,7 @@
 import { opcjePodmiany, osobyWDniu, porcje, przepisyGrupy, slotyJedzone } from "../../silnik/generator.js";
 import { listaZakupow, tekstPozycji } from "../../silnik/zakupy.js";
 import { kontekst, planZDopisanymi, tenTydzien, ulozTydzien, usunDopisane, zamienDanie } from "../stan.js";
-import { arkuszOpcji, dodaj, dzis, esc, kopiujTekst, krotkaNazwa, odmiana, pokazArkusz, porcjeTxt, powiadom, przyciskWiecej, zakresTygodnia, zamknijArkusz, zl } from "../narzedzia.js";
+import { arkuszOpcji, dodaj, dzienKrotko, dzis, esc, kopiujTekst, krotkaNazwa, odmiana, pokazArkusz, porcjeTxt, powiadom, przyciskWiecej, zakresTygodnia, zamknijArkusz, zl } from "../narzedzia.js";
 import { kafelDnia, przelacz, stanDnia, takieSame as takieSameDni, zPlanu as zPlanuDni } from "../wyjazdy.js";
 
 // Szkic tygodnia przed ułożeniem: gdzie jesteś (dni, połówki) i ile osób je w danym dniu ({dzień: 2|3}).
@@ -43,15 +43,14 @@ function dniWyjazdu(app, od, miejsca) {
     <h2>Gdzie jesteś</h2>
     <div class="dni" style="grid-template-columns:repeat(7,minmax(0,1fr))">${dni.map((d) =>
       kafelDnia(d, dodaj(od, d), stanDnia(miejsca, d), dom, wyjazd, "przelaczDzien")).join("")}</div>
-    <p class="wyciszony maly">W poniedziałek zakupy i gotowanie. Stukaj dzień, żeby zmienić miejsce; przy połowie dnia górny napis to rano, dolny wieczór.</p>
+    <p class="ciemny maly">Pół dnia: górny napis rano, dolny wieczór.</p>
     <h2>Ile osób je</h2>
     <div class="dni" style="grid-template-columns:repeat(7,minmax(0,1fr))">${dni.map((d) => {
       const n = osoby[d] ?? 1;
       const poza = stanDnia(miejsca, d) === "caly";
       return `<button type="button" class="dzien osoby${n > 1 ? " wiecej-osob" : ""}" data-akcja="przelaczOsoby" data-dzien="${d}"${poza ? " disabled" : ""}
-        aria-label="${dzienSkrot(dodaj(od, d))}: ${poza ? "poza domem" : odmiana(n, "osoba", "osoby", "osób")}"><b>${dzienSkrot(dodaj(od, d))}</b><small>${poza ? "—" : `${n} os.`}</small></button>`;
+        aria-label="${dzienSkrot(dodaj(od, d))}: ${poza ? "poza domem" : odmiana(n, "osoba", "osoby", "osób")}"><b>${dzienKrotko(dodaj(od, d))}</b><small>${poza ? "—" : `${n} os.`}</small></button>`;
     }).join("")}</div>
-    <p class="wyciszony maly">Stuknij dzień: 1, 2 albo 3 osoby. Porcje i budżet liczą się na tyle osób.</p>
   </div>`;
 }
 
@@ -72,17 +71,18 @@ export function rysuj(app) {
       const poprzedni = app.dane.tygodnie[dodaj(od, -7)];
       wyjazdySzkic = { od, ...zPlanuDni(poprzedni), osoby: {} };
     }
-    czesci.push(dniWyjazdu(app, od, wyjazdySzkic));
-    czesci.push(`<button type="button" class="przycisk glowny szeroki" data-akcja="uloz">Ułóż plan</button>
-      <p class="wyciszony maly">Planer wybierze dania na poniedziałkowe gotowanie, kolacje bez gotowania i śniadania, w budżecie ${zl(app.dane.profil.budzet_tydzien_zl)}.</p>`);
+    // Dni i osoby: jedna cicha linijka; stuknięcie otwiera kartę z dniami.
+    czesci.push(liniaMiejsc(app, wyjazdySzkic));
+    czesci.push(`<button type="button" class="przycisk glowny szeroki" data-akcja="uloz">Ułóż plan</button>`);
     return czesci.join("");
   }
 
   const ctx = kontekst(app.dane, od);
   const zmienioneDni = wyjazdySzkic && wyjazdySzkic.od === od && !takieSame(wyjazdySzkic, zPlanu(plan));
-  // Gdzie jesteś: jedna cicha linijka zamiast paska dni; zmiana dni pod „⋯ → Dni wyjazdów”.
-  czesci.push(`<p class="ciemny maly gdzie">${esc(opisMiejsc(app, zmienioneDni ? wyjazdySzkic : zPlanu(plan)))}</p>`);
-  if (zmienioneDni) {
+  // Gdzie jesteś: jedna cicha linijka zamiast paska dni; stuknięcie otwiera kartę „Dni i osoby”.
+  // Po poniedziałkowym gotowaniu dania są już w lodówce — nowego planu z tego ekranu nie układamy (jak w „⋯”).
+  czesci.push(plan.ugotowano ? `<p class="ciemny maly gdzie">${esc(opisMiejsc(app, zPlanu(plan)))}</p>` : liniaMiejsc(app, zmienioneDni ? wyjazdySzkic : zPlanu(plan)));
+  if (zmienioneDni && !plan.ugotowano) {
     czesci.push(`<button type="button" class="przycisk glowny szeroki" data-akcja="uloz">Ułóż od nowa z tymi dniami</button>`);
   }
 
@@ -109,15 +109,17 @@ export function rysuj(app) {
   }
 
   const lista = listaZakupow(planZDopisanymi(app.dane, od), ctx, app.dane.zapasy);
-  const ile = lista.dzialy.reduce((s, d) => s + d.pozycje.length, 0);
+  // Budżet tylko wtedy, gdy koszt go przekracza.
+  const ponad = lista.koszt.w_sklepie_zl > lista.koszt.budzet_zl;
   czesci.push(`<section class="karta">
-    <div class="rozsun"><h3>Zakupy</h3><b>ok. ${zl(lista.koszt.w_sklepie_zl)}</b></div>
-    <p class="wyciszony maly">${odmiana(ile, "pozycja", "pozycje", "pozycji")} · budżet ${zl(lista.koszt.budzet_zl)}</p>
+    <p><b>ok. ${zl(lista.koszt.w_sklepie_zl)}</b>${ponad ? `<span class="wyciszony"> · budżet ${zl(lista.koszt.budzet_zl)}</span>` : ""}</p>
     <div class="rzad-glowny"><a class="przycisk${zmienioneDni ? "" : " glowny"}" href="${adres(nastepny, true)}">Lista zakupów</a>${przyciskWiecej("opcjeTygodnia")}</div>
     ${linijkaKiedy(app, od, plan)}
   </section>`);
   return czesci.join("");
 }
+
+const liniaMiejsc = (app, miejsca) => `<button type="button" class="link-cichy gdzie" data-akcja="wyjazdy">${esc(opisMiejsc(app, miejsca))}</button>`;
 
 // „sob–nd: <wyjazd> · pt wieczorem: <wyjazd>” albo „Cały tydzień: <dom>”.
 function opisMiejsc(app, miejsca) {
@@ -157,7 +159,6 @@ function opcjeTygodnia(app, od, nastepny) {
     { nazwa: "Wyślij do Kalendarza i Przypomnień", opis: opisWyslania(plan), akcja: "wyslij" },
     { nazwa: "Dzień zakupów", opis: opisKiedy(od, kiedyZakupy(plan, app.dane.profil)), akcja: "zmienZakupy" },
     nastepny ? null : { nazwa: "Zacznij gotowanie", href: "#gotowanie" },
-    { nazwa: "Dni i osoby", opis: opisMiejsc(app, zPlanu(plan)), akcja: "wyjazdy" },
     // Po poniedziałkowym gotowaniu dania są już w lodówce — nowy plan rozminąłby się z nimi.
     plan?.ugotowano ? null : { nazwa: "Ułóż tydzień od nowa", akcja: "ulozOdNowa" },
   ]);
@@ -260,9 +261,10 @@ function arkuszZakupow(app, od) {
 }
 
 
-// Na co idzie pozycja: „Curry z ciecierzycą (8 porcji): 2 puszki” — ta sama miara co w przepisie otwartym z planu.
+// Na co idzie pozycja: „Curry z ciecierzycą: 2 puszki”. Liczba porcji tylko wtedy, gdy różni się od tej, na którą
+// przepis otwiera się z planu (partia, okazja); śniadania i kolacje otwierają się na jeden posiłek, więc tam ją piszemy.
 // Dwa składniki jednego dania kupowane jako ten sam produkt: „2 jajka + 4 białka”.
-function naCoIdzie(x, ctx) {
+function naCoIdzie(x, ctx, naRaz = new Map()) {
   const dania = new Map();
   for (const d of x.dania ?? []) {
     const klucz = d.przepis ?? d.nazwa;
@@ -275,8 +277,15 @@ function naCoIdzie(x, ctx) {
     const gramy = czesci.reduce((s, c) => s + c.gramy, 0);
     if (!p) return `${d.nazwa === "dodatki dnia" ? "dodatki do posiłków" : d.nazwa}: ${Math.round(gramy)} g`;
     const miary = czesci.flatMap((c) => p.skladniki.filter(([pid]) => pid === c.produkt).map(([, , m]) => skalujMiare(m, d.porcje / p.porcje)));
-    return `${krotkaNazwa(p.nazwa, 26)} (${porcjeTxt(d.porcje)}): ${miary.length ? miary.join(" + ") : `${Math.round(gramy)} g`}`;
+    const ile = naRaz.get(d.przepis) === d.porcje ? "" : ` (${porcjeTxt(d.porcje)})`;
+    return `${krotkaNazwa(p.nazwa, 26)}${ile}: ${miary.length ? miary.join(" + ") : `${Math.round(gramy)} g`}`;
   });
+}
+
+// Przyprawy w szafce: wystarczy, do jakich dań — przy sprawdzaniu szafki ilość nie gra roli.
+function doJakichDan(x, ctx) {
+  const nazwy = [...new Set((x.dania ?? []).map((d) => (d.przepis && ctx.przepisy[d.przepis] ? krotkaNazwa(ctx.przepisy[d.przepis].nazwa, 26) : d.nazwa === "dodatki dnia" ? "dodatki do posiłków" : d.nazwa)))];
+  return nazwy.join(", ");
 }
 
 // Przyprawy i ocet: zwykle są w domu, więc nie idą na listę — tylko do sprawdzenia przed wyjściem do sklepu.
@@ -291,11 +300,11 @@ function sekcjaSzafki(app, od, lista, ctx, kupione) {
       <button type="button" class="link" data-akcja="pokazSzafke">pokaż</button></div></section>`;
   }
   return `<section class="sekcja"><h2>Sprawdź w szafce</h2>
-    <p class="ciemny maly">Przyprawy i ocet zwykle masz. Zaznacz, co jest; czego brak — dopisz do listy.</p><div>${szafka.map((x) => {
+    <div>${szafka.map((x) => {
       const naLiscie = dopisane.includes(x.id);
       return `<label class="zakupy-pozycja${kupione[`?${x.id}`] && !naLiscie ? " kupione" : ""}">
         <input type="checkbox" data-zmiana="kupione" data-id="?${esc(x.id)}"${sprawdzone(x) ? " checked" : ""}${naLiscie ? " disabled" : ""}>
-        <span style="flex-grow:1"><b>${esc(nazwaProduktu(x.nazwa))}</b>${naCoIdzie(x, ctx).map((l) => `<br><span class="ciemny maly">${esc(l)}</span>`).join("")}${naLiscie ? `<br><span class="wyciszony maly">dopisane do listy</span>` : ""}</span>
+        <span style="flex-grow:1"><b>${esc(nazwaProduktu(x.nazwa))}</b><br><span class="ciemny maly">${esc(doJakichDan(x, ctx))}</span>${naLiscie ? `<br><span class="wyciszony maly">dopisane do listy</span>` : ""}</span>
         ${naLiscie ? "" : `<button type="button" class="link" data-akcja="brakWSzafce" data-id="${esc(x.id)}">brak</button>`}
       </label>`;
     }).join("")}</div>${wszystko ? `<button type="button" class="link" data-akcja="zwinSzafke" style="align-self:flex-start">zwiń</button>` : ""}</section>`;
@@ -304,11 +313,13 @@ function sekcjaSzafki(app, od, lista, ctx, kupione) {
 function rysujZakupy(app, od, plan, nastepny) {
   const { ctx, lista, kiedy, teraz, dokup } = zakupyTygodnia(app, od);
   const kupione = app.dane.kupione[od] ?? {};
+  // Na ile porcji przepis otwiera się z planu, gdy gotujesz go na raz (partia, okazja).
+  const naRaz = new Map(plan.grupy.filter((g) => (g.rodzaj === "partia" || g.rodzaj === "okazja") && g.przepis).map((g) => [g.przepis, porcje(g)]));
   const wiersz = (x) => `
       <label class="zakupy-pozycja${kupione[x.id] ? " kupione" : ""}">
         <input type="checkbox" data-zmiana="kupione" data-id="${x.id}"${kupione[x.id] ? " checked" : ""}>
-        <span style="flex-grow:1"><b>${esc(x.nazwa)}</b><br><span class="wyciszony maly">${esc(x.ilosc)}${x.do_sprawdzenia ? " · sprawdź, czy masz" : ""}</span>${naCoIdzie(x, ctx).map((l) => `<br><span class="ciemny maly">${esc(l)}</span>`).join("")}</span>
-        ${x.do_sprawdzenia ? `<button type="button" class="link" data-akcja="mam" data-id="${x.id}">mam</button>` : ""}
+        <span style="flex-grow:1"><b>${esc(x.nazwa)}</b><br><span class="wyciszony maly">${esc(x.ilosc)}</span>${naCoIdzie(x, ctx, naRaz).map((l) => `<br><span class="ciemny maly">${esc(l)}</span>`).join("")}</span>
+        ${x.do_sprawdzenia ? `<button type="button" class="link" data-akcja="mam" data-id="${x.id}">mam w domu</button>` : ""}
       </label>`;
   const dopisane = app.dane.dodatkowe[od] ?? [];
   const produktyZKuchni = app.dane.dopisane_produkty?.[od] ?? [];
@@ -320,8 +331,7 @@ function rysujZakupy(app, od, plan, nastepny) {
     <div class="rzad-glowny"><button type="button" class="przycisk glowny" data-akcja="kopiujListe">Kopiuj listę</button>${przyciskWiecej("opcjeListy")}</div>
     ${dopisane.length ? `<section class="sekcja"><h2>Dopisane spoza planu</h2>${dopisane.map((x) => `
       <div class="rozsun"><a class="link" href="#przepis/${encodeURIComponent(x.przepis)}/${x.porcje}">${esc(ctx.przepisy[x.przepis]?.nazwa ?? x.przepis)} · ${porcjeTxt(x.porcje)}</a>
-      <button type="button" class="link" data-akcja="usunDopisane" data-id="${x.id}">Usuń</button></div>`).join("")}
-      <p class="wyciszony maly">Ich składniki są już na liście poniżej.</p></section>` : ""}
+      <button type="button" class="link" data-akcja="usunDopisane" data-id="${x.id}">Usuń</button></div>`).join("")}</section>` : ""}
     ${produktyZKuchni.length ? `<section class="sekcja"><h2>Dopisane produkty</h2><div>${produktyZKuchni.map((id) => `
       <label class="zakupy-pozycja${kupione[`+${id}`] ? " kupione" : ""}">
         <input type="checkbox" data-zmiana="kupione" data-id="+${esc(id)}"${kupione[`+${id}`] ? " checked" : ""}>
@@ -329,12 +339,10 @@ function rysujZakupy(app, od, plan, nastepny) {
         <button type="button" class="link" data-akcja="usunProdukt" data-id="${esc(id)}">usuń</button>
       </label>`).join("")}</div></section>` : ""}
     ${sekcjaSzafki(app, od, lista, ctx, kupione)}
-    ${dokup.length ? `<h2 class="czesc-zakupow">Kup ${esc(wDzien(dodaj(od, kiedy.dzien)))}</h2>
-      <p class="ciemny maly">Trwałe i to, co wytrzyma do użycia.</p>` : ""}
+    ${dokup.length ? `<h2 class="czesc-zakupow">Kup ${esc(wDzien(dodaj(od, kiedy.dzien)))}</h2>` : ""}
     ${lista.dzialy.map((d) => ({ ...d, pozycje: d.pozycje.filter((x) => teraz.includes(x)) })).filter((d) => d.pozycje.length)
       .map((d) => `<section class="sekcja"><h2>${esc(d.nazwa)}</h2><div>${d.pozycje.map(wiersz).join("")}</div></section>`).join("")}
     ${dokup.length ? `<h2 class="czesc-zakupow">Dokup ${esc(wDzien(od))}</h2>
-      <p class="ciemny maly">Przed gotowaniem — świeże, które do tego czasu by nie wytrzymały.</p>
       <section class="sekcja"><div>${dokup.map(wiersz).join("")}</div></section>` : ""}
     ${lista.przeglad_zapasow.some((x) => x.stan === "jest" && x.potrzebny) ? `<section class="sekcja"><h2>Masz w szafce</h2>${lista.przeglad_zapasow.filter((x) => x.stan === "jest" && x.potrzebny).map((x) => `
       <div class="rozsun"><span>${esc(x.nazwa)}</span><button type="button" class="link" data-akcja="konczySie" data-id="${x.id}">Kończy się</button></div>`).join("")}</section>` : ""}`;
@@ -359,7 +367,7 @@ export const akcje = {
     if (!wyjazdySzkic || wyjazdySzkic.od !== od) wyjazdySzkic = { od, ...zPlanu(app.dane.tygodnie[od]) };
     wyjazdySzkic = { od, ...przelacz(wyjazdySzkic, d), osoby: wyjazdySzkic.osoby ?? {} };
     app.odswiez();
-    if (app.dane.tygodnie[od]) arkuszWyjazdow(app, od);
+    arkuszWyjazdow(app, od);
   },
   przelaczOsoby(app, cel) {
     const { od } = wybranyTydzien(app);
@@ -371,7 +379,7 @@ export const akcje = {
     else delete osoby[d];
     wyjazdySzkic = { ...wyjazdySzkic, osoby };
     app.odswiez();
-    if (app.dane.tygodnie[od]) arkuszWyjazdow(app, od);
+    arkuszWyjazdow(app, od);
   },
   opcjeTygodnia(app) {
     const { od, nastepny } = wybranyTydzien(app);

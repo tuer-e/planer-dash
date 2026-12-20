@@ -43,7 +43,7 @@ function wyjazdTekst(app, plan, dzisiaj) {
 }
 
 // Kuchnia narysowana na górze ekranu: lodówka, spiżarnia (regał) i plecak (pudełko śniadaniowe). Podpowiadane miejsce (według pory dnia)
-// jest jaśniejsze; stuknięcie innego otwiera je pod rysunkiem. Lodówka pokazuje karteczkę „Najpierw” i półki.
+// jest jaśniejsze; stuknięcie innego otwiera je pod rysunkiem. Lodówka pokazuje karteczkę (danie z najkrótszym terminem) i półki.
 let miejsce = null; // miejsce wybrane ręcznie; null = to, które podpowiada pora dnia
 let wybrane = null; // id porcji przeniesionej na karteczkę stuknięciem półki
 let ostatniaPodpowiedz = "";
@@ -65,7 +65,7 @@ function karteczka(app, x, dzisiaj, pierwsze, ileWZamrazarce, plan) {
       <div class="przyciski"><button type="button" class="link" data-akcja="cofnijPrzelozenie" data-id="${x.id}">z powrotem do zamrażarki</button></div>`;
   }
   if (x) {
-    return `<span class="wyciszony maly">${x === pierwsze ? "Najpierw" : "Wybrane"}</span><h1>${esc(nazwa(x))}</h1>
+    return `${x === pierwsze ? "" : `<span class="wyciszony maly">Wybrane</span>`}<h1>${esc(nazwa(x))}</h1>
       <span class="wyciszony">${doKiedy(x.dobre_do, dzisiaj)} · ${porcjeTxt(x.porcje)}${x.z_zamrazarki ? " · rozmrożone" : ""}</span>
       <div class="rzad-glowny"><button type="button" class="przycisk glowny" data-akcja="zjedz" data-id="${x.id}">Zjadłem porcję</button>${przyciskWiecej("danie", { id: x.id })}</div>
       ${ostatnioCofnij(app) ? `<div class="przyciski">${ostatnioCofnij(app)}</div>` : ""}`;
@@ -112,14 +112,14 @@ function rysunekKuchni(wyb, pod) {
   </div>`;
 }
 
-// Wiersz propozycji: przepis, co z nim (masz wszystko / brakuje), i „dopisz do zakupów”.
+// Wiersz propozycji: przepis, czego brakuje (albo sam czas, gdy masz wszystko), i „dopisz do zakupów”.
 function propozycja(x, stan, dopisane) {
   const p = stan.ctx.przepisy[x.id];
   const zDopisanych = produktyPrzepisu(p, stan.ctx, stan.zamiany).filter((id) => dopisane.includes(id));
   const brak = x.brakuje[0];
   const opis = brak ? `brakuje: ${krotkiProdukt(stan.ctx.produkty[brak].nazwa)}`
     : zDopisanych.length ? `dopisane do zakupów: ${zDopisanych.map((id) => krotkiProdukt(stan.ctx.produkty[id].nazwa)).join(", ")}`
-      : `masz wszystko · ok. ${p.czas_min} min`;
+      : `ok. ${p.czas_min} min`;
   // Cały wiersz otwiera kartę propozycji: przepis i — gdy czegoś brakuje — dopisanie tego do zakupów.
   return `<button type="button" class="wiersz pozycja-kuchni" data-akcja="kartaPropozycji" data-id="${esc(x.id)}" data-brak="${brak ?? ""}" data-od="${stan.od}" data-opis="${esc(opis)}">
     <span style="display:flex;flex-direction:column;gap:2px"><span>${esc(krotkaNazwa(p.nazwa, 60))}</span><span class="ciemny maly">${opis}</span></span></button>`;
@@ -129,12 +129,15 @@ function grupa(tytul, tresc) {
   return tresc ? `<div class="grupa-kuchni"><h2 class="ciemny maly">${tytul}</h2>${tresc}</div>` : "";
 }
 
-function daniePlanu(app, id, etykieta, opis) {
+// Karteczka z daniem: cała jest linkiem do przepisu.
+function daniePlanu(id, etykieta, opis = "") {
   const p = przepisy()[id];
-  return `<span class="wyciszony maly">${etykieta}</span><h1>${esc(p.nazwa)}</h1>
-    <span class="wyciszony">${opis} · ok. ${p.czas_min} min</span>
-    <div class="przyciski"><a class="link" href="#przepis/${encodeURIComponent(id)}">przepis</a></div>`;
+  return `<a class="karteczka karteczka-link" href="#przepis/${encodeURIComponent(id)}"><span class="wyciszony maly">${etykieta}</span><h1>${esc(p.nazwa)}</h1>
+    <span class="wyciszony">${opis ? `${opis} · ` : ""}ok. ${p.czas_min} min</span></a>`;
 }
+
+// Bez dania z planu i bez propozycji: jedyne, co ma sens, to ułożyć tydzień.
+const KARTECZKA_BEZ_PLANU = `<section class="karteczka"><h1>Nie ma planu</h1><div class="przyciski"><a class="przycisk glowny" href="#tydzien">Ułóż tydzień</a></div></section>`;
 
 function panelBlat(app, pod, dzisiaj, maPorcje) {
   const g = godzinyPosilkow(app.dane.profil);
@@ -153,17 +156,20 @@ function panelBlat(app, pod, dzisiaj, maPorcje) {
     const prop = propozycje(stanDzis, { bezGotowania: true, ile: 4 });
     const [pierwsza, ...reszta] = prop;
     if (pierwsza) {
-      czesci.push(`<section class="karteczka">${daniePlanu(app, pierwsza.id, "Bez gotowania", pierwsza.brakuje.length ? `brakuje: ${krotkiProdukt(stanDzis.ctx.produkty[pierwsza.brakuje[0]].nazwa)}` : "masz wszystko")}</section>`);
+      czesci.push(daniePlanu(pierwsza.id, "Bez gotowania", pierwsza.brakuje.length ? `brakuje: ${krotkiProdukt(stanDzis.ctx.produkty[pierwsza.brakuje[0]].nazwa)}` : ""));
       czesci.push(grupa("Albo", reszta.map((x) => propozycja(x, stanDzis, app.dane.dopisane_produkty?.[stanDzis.od] ?? [])).join("")));
+    } else if (!app.dane.tygodnie[tenTydzien(dzisiaj)]) {
+      czesci.push(KARTECZKA_BEZ_PLANU);
     } else {
-      czesci.push(`<section class="karteczka"><span class="wyciszony maly">Bez gotowania</span><h1>Kanapki albo coś z zamrażarki</h1></section>`);
+      czesci.push(`<section class="karteczka"><span class="wyciszony maly">Bez gotowania</span><h1>${zamrazarka(app.dane).length ? "Kanapki albo coś z zamrażarki" : "Kanapki"}</h1></section>`);
     }
     czesci.push(grupa("Jutro na śniadanie", sn ? `<a class="cichy-link" href="#przepis/${encodeURIComponent(sn)}">${esc(przepisy()[sn].nazwa)}</a>` : ""));
   } else {
     const etykieta = jutroSn ? "Jutro na śniadanie" : "Na śniadanie";
-    czesci.push(`<section class="karteczka">${sn ? daniePlanu(app, sn, etykieta, "z planu")
-      : `<span class="wyciszony maly">${etykieta}</span><h1>Śniadanie spoza planu</h1><span class="wyciszony">Coś z tego, co masz — poniżej.</span>`}</section>`);
-    czesci.push(grupa("Z tego, co masz, zrobisz też", lista(propozycje(stan, { posilek: "sniadanie", pomin: sn ? [sn] : [] }))));
+    const reszta = lista(propozycje(stan, { posilek: "sniadanie", pomin: sn ? [sn] : [] }));
+    if (sn) czesci.push(daniePlanu(sn, etykieta));
+    else if (!reszta && !app.dane.tygodnie[tenTydzien(dataSn)]) czesci.push(KARTECZKA_BEZ_PLANU);
+    czesci.push(grupa(sn ? "Z tego, co masz, zrobisz też" : `${etykieta}, z tego, co masz`, reszta));
   }
   return czesci.join("");
 }
@@ -178,9 +184,11 @@ function panelPlecak(app, pod, dzisiaj, plan) {
   const stan = coMasz(app.dane, data);
   const dopisane = app.dane.dopisane_produkty?.[stan.od] ?? [];
   const etykieta = jutro ? "Jutro na przekąskę" : pod.pora.posilek === "przekaska" && !pod.pora.przed ? "Na przekąskę" : `Na przekąskę o ${g.przekaska.replace(/^0/, "")}`;
-  const czesci = [`<section class="karteczka">${prz ? daniePlanu(app, prz, etykieta, "z planu")
-    : `<span class="wyciszony maly">${etykieta}</span><h1>Przekąska spoza planu</h1><span class="wyciszony">Coś z tego, co masz — poniżej.</span>`}</section>`];
-  czesci.push(grupa("Albo, z tego, co masz", propozycje(stan, { posilek: "przekaska", pomin: prz ? [prz] : [] }).map((x) => propozycja(x, stan, dopisane)).join("")));
+  const reszta = propozycje(stan, { posilek: "przekaska", pomin: prz ? [prz] : [] }).map((x) => propozycja(x, stan, dopisane)).join("");
+  const czesci = [];
+  if (prz) czesci.push(daniePlanu(prz, etykieta));
+  else if (!reszta && !app.dane.tygodnie[tenTydzien(data)]) czesci.push(KARTECZKA_BEZ_PLANU);
+  czesci.push(grupa(prz ? "Albo, z tego, co masz" : `${etykieta}, z tego, co masz`, reszta));
   if (plan) {
     const mj = zPlanu(plan);
     const d = roznica(dzisiaj, plan.od);
@@ -202,10 +210,10 @@ function panelLodowka(app, d) {
   return `<section class="karteczka" aria-label="Karteczka">${karteczka(app, naKarteczce, dzisiaj, pierwsze, wZamrazarce.length, plan)}</section>
     ${grupa("Na półkach", polki)}
     ${grupa("Zamrażarka", wZamrazarce.map((x) => `<button type="button" class="polka" data-akcja="kartaZamrazarki" data-id="${x.id}" aria-label="${esc(nazwa(x))}, ${porcjeTxt(x.porcje)}">
-        <span class="polka-nazwa">${esc(nazwa(x))}</span><span class="polka-opis">${kafle(x.porcje, "zam")}<span>w zamrażarce</span></span>
+        <span class="polka-nazwa">${esc(nazwa(x))}</span><span class="polka-opis">${kafle(x.porcje, "zam")}</span>
       </button>`).join(""))}
     ${bez.length ? `<div class="szuflada"><span class="ciemny maly">Szuflada · bez gotowania</span>
-      ${bez.map((i) => `<a class="cichy-link" href="#przepis/${encodeURIComponent(i)}">${esc(przepisy()[i]?.nazwa ?? i)}</a>`).join("")}</div>` : ""}
+      ${bez.map((i) => `<a class="cichy-link" href="#przepis/${encodeURIComponent(i)}">${esc(krotkaNazwa(przepisy()[i]?.nazwa ?? i, 40))}</a>`).join("")}</div>` : ""}
     ${zjedzone.length ? `<p class="ciemny maly">Zjedzone: ${zjedzone.map((x) => esc(nazwa(x))).join(", ")}</p>` : ""}`;
 }
 
@@ -237,7 +245,6 @@ export function rysuj(app) {
   return `<div class="rozsun naglowek-kuchni"><p class="ciemny maly">${esc(nazwaDnia(dzisiaj).replace(/^./, (z) => z.toUpperCase()))}, ${dataSlownie(dzisiaj)}${wyjazdTekst(app, plan, dzisiaj)}</p>${przyciskWiecej("opcjeKuchni")}</div>
     ${rysunekKuchni(wyb, pod.miejsce)}
     <section class="panel-kuchni" aria-label="${MIEJSCA[wyb]}">
-      <p class="ciemny maly">${MIEJSCA[wyb]}${wyb === pod.miejsce ? ` · ${esc(pod.powod.replace(/^./, (z) => z.toLowerCase()))}` : ""}</p>
       ${panel}
     </section>`;
 }
