@@ -1,17 +1,17 @@
 // Kuchnia (dawniej Lodówka): lodówka z ugotowanymi porcjami, spiżarnia ze śniadaniami i plecak z przekąską.
 // Podpowiada miejsce według pory dnia, ale jesz, na co masz ochotę.
 import {
-  cofnijPrzelozenie, cofnijZjedzenie, lodowka, przelozDoLodowki, przepisy, tenTydzien, wlozDoLodowki,
-  zamroz, zamrazarka, zjedz,
+  cofnijPrzelozenie, cofnijWyrzucenie, cofnijZjedzenie, lodowka, przelozDoLodowki, przepisy, tenTydzien, wlozDoLodowki,
+  wyrzuc, zamroz, zamrazarka, zjedz,
 } from "../stan.js";
 import { arkuszOpcji, dataSlownie, dniaDopelniacz, dodaj, doKiedy, dzis, esc, krotkaNazwa, nazwaDnia, odmiana, porcjeTxt, pokazArkusz, powiadom, przyciskWiecej, roznica, zamknijArkusz } from "../narzedzia.js";
 import { kafelDnia, przelacz, stanDnia, zPlanu } from "../wyjazdy.js";
 import {
-  coMasz, dopiszProdukt, godzinyPosilkow, krotkiProdukt, MIEJSCA, minuty, podpowiedz, produktyPrzepisu, propozycje,
+  bezGotowaniaZPlanu, coMasz, dopiszProdukt, godzinyPosilkow, krotkiProdukt, MIEJSCA, minuty, podpowiedz, produktyPrzepisu, propozycje,
   zPlanuNaDzien,
 } from "../kuchnia.js";
 
-let ostatnio = null; // ostatnio zjedzona porcja — „Cofnij” przy jej karcie
+let ostatnio = null; // ostatnio zjedzona albo wyrzucona porcja — „cofnij” przy karteczce
 const arkusz = { osoby: 2, dni: 2 };
 
 function nazwa(x) {
@@ -62,7 +62,7 @@ function karteczka(app, x, dzisiaj, pierwsze, ileWZamrazarce, plan) {
   if (x && rozmrazaSie(x, dzisiaj)) {
     return `<span class="wyciszony maly">Rozmraża się</span><h1>${esc(nazwa(x))}</h1>
       <span class="wyciszony">będzie dobre jutro · ${porcjeTxt(x.porcje)}</span>
-      <div class="przyciski"><button type="button" class="link" data-akcja="cofnijPrzelozenie" data-id="${x.id}">z powrotem do zamrażarki</button></div>`;
+      <div class="przyciski"><button type="button" class="link" data-akcja="cofnijPrzelozenie" data-id="${x.id}">z powrotem do zamrażarki</button>${ostatnioCofnij(app)}</div>`;
   }
   if (x) {
     return `${x === pierwsze ? "" : `<span class="wyciszony maly">Wybrane</span>`}<h1>${esc(nazwa(x))}</h1>
@@ -74,10 +74,10 @@ function karteczka(app, x, dzisiaj, pierwsze, ileWZamrazarce, plan) {
   if (plan && !plan.ugotowano) {
     return `<h1>Plan czeka na gotowanie</h1><span class="wyciszony">Po gotowaniu porcje trafią tutaj, z terminem przydatności.</span>
       <div class="przyciski"><a class="przycisk glowny" href="#gotowanie">Zacznij gotowanie</a>
-        <button type="button" class="link" data-akcja="juzUgotowane">już ugotowane</button></div>`;
+        <button type="button" class="link" data-akcja="juzUgotowane">już ugotowane</button></div>${cofnij}`;
   }
   if (ileWZamrazarce) {
-    return `<h1>W lodówce pusto</h1><span class="wyciszony">Przełóż coś z zamrażarki na jutro, a dziś zajrzyj do spiżarni: tam jest coś bez gotowania.</span>${cofnij}`;
+    return `<h1>W lodówce pusto</h1><span class="wyciszony">Przełóż coś z zamrażarki na jutro.</span>${cofnij}`;
   }
   return `<h1>Lodówka jest pusta</h1><span class="wyciszony">Ułóż plan na tydzień: planer wybierze dania na poniedziałkowe gotowanie i zrobi listę zakupów.</span>
     <div class="przyciski"><a class="przycisk glowny" href="#tydzien">Ułóż tydzień</a></div>${cofnij}`;
@@ -146,12 +146,19 @@ function panelBlat(app, pod, dzisiaj, maPorcje) {
   const jutroSn = pod.pora.jutro || m >= minuty(g.przekaska) - 30;
   const dataSn = jutroSn ? dodaj(dzisiaj, 1) : dzisiaj;
   const sn = zPlanuNaDzien(app.dane, "sniadanie", dataSn);
-  const stan = coMasz(app.dane, dataSn);
+  const stan = coMasz(app.dane, dzisiaj); // resztki są w domu dziś (w niedzielę: z tego tygodnia, nie z listy na następny)
   const dopisane = app.dane.dopisane_produkty?.[stan.od] ?? [];
   const lista = (xs) => xs.map((x) => propozycja(x, stan, dopisane)).join("");
-  const bezGotowania = pod.bezGotowania && !maPorcje;
+  // Obiad albo kolacja bez gotowania: danie z planu (dawna „Szuflada”), a gdy go nie ma i lodówka jest pusta — propozycje.
+  const zPlanuBez = pod.bezGotowania ? bezGotowaniaZPlanu(app.dane, pod.pora.posilek, dzisiaj) : null;
+  const bezGotowania = pod.bezGotowania && (zPlanuBez || !maPorcje);
   const czesci = [];
-  if (bezGotowania) {
+  if (bezGotowania && zPlanuBez) {
+    const stanDzis = coMasz(app.dane, dzisiaj);
+    czesci.push(daniePlanu(zPlanuBez, pod.pora.posilek === "obiad" ? "Na obiad" : "Na kolację"));
+    czesci.push(grupa("Albo z tego, co masz", propozycje(stanDzis, { bezGotowania: true, pomin: [zPlanuBez] })
+      .map((x) => propozycja(x, stanDzis, app.dane.dopisane_produkty?.[stanDzis.od] ?? [])).join("")));
+  } else if (bezGotowania) {
     const stanDzis = coMasz(app.dane, dzisiaj);
     const prop = propozycje(stanDzis, { bezGotowania: true, ile: 4 });
     const [pierwsza, ...reszta] = prop;
@@ -181,14 +188,14 @@ function panelPlecak(app, pod, dzisiaj, plan) {
   const jutro = pod.pora.jutro || m >= minuty(g.obiad) - 30;
   const data = jutro ? dodaj(dzisiaj, 1) : dzisiaj;
   const prz = zPlanuNaDzien(app.dane, "przekaska", data);
-  const stan = coMasz(app.dane, data);
+  const stan = coMasz(app.dane, dzisiaj);
   const dopisane = app.dane.dopisane_produkty?.[stan.od] ?? [];
   const etykieta = jutro ? "Jutro na przekąskę" : pod.pora.posilek === "przekaska" && !pod.pora.przed ? "Na przekąskę" : `Na przekąskę o ${g.przekaska.replace(/^0/, "")}`;
   const reszta = propozycje(stan, { posilek: "przekaska", pomin: prz ? [prz] : [] }).map((x) => propozycja(x, stan, dopisane)).join("");
   const czesci = [];
   if (prz) czesci.push(daniePlanu(prz, etykieta));
   else if (!reszta && !app.dane.tygodnie[tenTydzien(data)]) czesci.push(KARTECZKA_BEZ_PLANU);
-  czesci.push(grupa(prz ? "Albo, z tego, co masz" : `${etykieta}, z tego, co masz`, reszta));
+  czesci.push(grupa(prz ? "Albo z tego, co masz" : `${etykieta}, z tego, co masz`, reszta));
   if (plan) {
     const mj = zPlanu(plan);
     const d = roznica(dzisiaj, plan.od);
@@ -202,7 +209,6 @@ function panelPlecak(app, pod, dzisiaj, plan) {
 
 function panelLodowka(app, d) {
   const { dzisiaj, plan, wZamrazarce, rozmrazane, doJedzenia, zjedzone, naKarteczce, pierwsze } = d;
-  const bez = plan ? [...new Set(plan.grupy.filter((g) => ["kolacja", "szybki"].includes(g.rodzaj) && g.przepis).map((g) => g.przepis))] : [];
   const polki = [...doJedzenia, ...rozmrazane].filter((x) => x !== naKarteczce).map((x) => `<button type="button" class="polka" data-akcja="naKarteczke" data-id="${x.id}" aria-label="${esc(nazwa(x))}, ${porcjeTxt(x.porcje)}">
       <span class="polka-nazwa">${esc(nazwa(x))}</span>
       <span class="polka-opis">${kafle(x.porcje, rozmrazaSie(x, dzisiaj) ? "roz" : "")}<span>${rozmrazaSie(x, dzisiaj) ? "rozmraża się, na jutro" : doKiedy(x.dobre_do, dzisiaj).replace("dobre ", "")}</span></span>
@@ -212,8 +218,6 @@ function panelLodowka(app, d) {
     ${grupa("Zamrażarka", wZamrazarce.map((x) => `<button type="button" class="polka" data-akcja="kartaZamrazarki" data-id="${x.id}" aria-label="${esc(nazwa(x))}, ${porcjeTxt(x.porcje)}">
         <span class="polka-nazwa">${esc(nazwa(x))}</span><span class="polka-opis">${kafle(x.porcje, "zam")}</span>
       </button>`).join(""))}
-    ${bez.length ? `<div class="szuflada"><span class="ciemny maly">Szuflada · bez gotowania</span>
-      ${bez.map((i) => `<a class="cichy-link" href="#przepis/${encodeURIComponent(i)}">${esc(krotkaNazwa(przepisy()[i]?.nazwa ?? i, 40))}</a>`).join("")}</div>` : ""}
     ${zjedzone.length ? `<p class="ciemny maly">Zjedzone: ${zjedzone.map((x) => esc(nazwa(x))).join(", ")}</p>` : ""}`;
 }
 
@@ -227,11 +231,11 @@ export function rysuj(app) {
   // Kolejność jak w lodówce: najkrótszy termin na górze. Rozmrażane dziś są gotowe dopiero jutro.
   const rozmrazane = dostepne.filter((x) => rozmrazaSie(x, dzisiaj));
   const doJedzenia = dostepne.filter((x) => !rozmrazane.includes(x));
-  const zjedzone = wLodowce.filter((x) => !x.porcje);
+  const zjedzone = wLodowce.filter((x) => !x.porcje && !x.wyrzucone);
   const pierwsze = doJedzenia[0];
   const naKarteczce = dostepne.find((x) => x.id === wybrane) ?? pierwsze ?? null;
 
-  const pod = podpowiedz(app.dane.profil, doJedzenia.length > 0);
+  const pod = podpowiedz(app.dane.profil, doJedzenia.length > 0, new Date(), app.dane);
   // Gdy zmieni się pora dnia, ekran wraca do podpowiadanego miejsca.
   const klucz = `${pod.miejsce}|${pod.powod}`;
   if (ostatniaPodpowiedz && ostatniaPodpowiedz !== klucz) miejsce = null;
@@ -255,7 +259,7 @@ export function poNarysowaniu(app) {
   const sprawdz = () => {
     if (app.ekran !== "lodowka" || document.visibilityState !== "visible" || !document.getElementById("arkusz").hidden) return;
     const pelne = lodowka(app.dane).some((x) => x.porcje > 0 && !rozmrazaSie(x, dzis()));
-    const p = podpowiedz(app.dane.profil, pelne);
+    const p = podpowiedz(app.dane.profil, pelne, new Date(), app.dane);
     if (`${p.miejsce}|${p.powod}` !== ostatniaPodpowiedz) app.odswiez();
   };
   zegar = setInterval(sprawdz, 60000);
@@ -267,9 +271,17 @@ export function poOpuszczeniu() {
   wybrane = null;
 }
 
-// „Cofnij” po ostatnio zjedzonej porcji — cichy napis obok głównego przycisku.
+// Po zjedzeniu albo wyrzuceniu ostatniej porcji podpowiedź zmienia się na Spiżarnię — zostań w lodówce, gdzie jest „cofnij”.
+function zostanWLodowce() {
+  miejsce = "lod";
+  ostatniaPodpowiedz = null;
+}
+
+// „Cofnij” po ostatnio zjedzonej albo wyrzuconej porcji — cichy napis obok głównego przycisku.
 function ostatnioCofnij(app) {
-  const x = app.dane.lodowka.find((y) => y.id === ostatnio);
+  // Wyrzucone dziś da się cofnąć także po ponownym otwarciu planera.
+  const x = app.dane.lodowka.find((y) => y.id === ostatnio) ?? app.dane.lodowka.find((y) => y.wyrzucone && y.zmieniono === dzis());
+  if (x?.wyrzucone) return `<button type="button" class="link" data-akcja="cofnijWyrzuc" data-id="${x.id}" >przywróć: ${esc(nazwa(x).toLowerCase())}</button>`;
   return x && x.porcje < x.start ? `<button type="button" class="link" data-akcja="cofnij" data-id="${x.id}" aria-label="Cofnij zjedzenie porcji: ${esc(nazwa(x))}">cofnij ${esc(nazwa(x).toLowerCase())}</button>` : "";
 }
 
@@ -279,6 +291,7 @@ function arkuszDania(app, id) {
   arkuszOpcji(nazwa(x), [
     x.mrozi && !x.z_zamrazarki ? { nazwa: "Zamroź wszystkie porcje", akcja: "zamroz", dane: { id: x.id } } : null,
     { nazwa: "Przepis", href: `#przepis/${encodeURIComponent(x.przepis)}` },
+    { nazwa: "Wyrzuć wszystkie porcje", akcja: "wyrzuc", dane: { id: x.id } },
   ], { opis: `${doKiedy(x.dobre_do, dzis())} · ${porcjeTxt(x.porcje)}` });
 }
 
@@ -288,6 +301,7 @@ function kartaZamrazarki(app, id) {
   arkuszOpcji(nazwa(x), [
     { nazwa: "Przełóż do lodówki na jutro", opis: "rozmrozi się do jutra", akcja: "przeloz", dane: { id: x.id } },
     { nazwa: "Przepis", href: `#przepis/${encodeURIComponent(x.przepis)}` },
+    { nazwa: "Wyrzuć wszystkie porcje", akcja: "wyrzuc", dane: { id: x.id } },
   ], { opis: `w zamrażarce · ${porcjeTxt(x.porcje)}` });
 }
 
@@ -413,7 +427,23 @@ export const akcje = {
     zjedz(app.dane, cel.dataset.id);
     ostatnio = cel.dataset.id;
     wybrane = null;
+    zostanWLodowce();
     zamknijArkusz();
+    app.zapisz();
+    app.odswiez();
+  },
+  wyrzuc(app, cel) {
+    zamknijArkusz();
+    wyrzuc(app.dane, cel.dataset.id);
+    ostatnio = cel.dataset.id;
+    wybrane = null;
+    zostanWLodowce();
+    app.zapisz();
+    app.odswiez();
+  },
+  cofnijWyrzuc(app, cel) {
+    cofnijWyrzucenie(app.dane, cel.dataset.id);
+    ostatnio = null;
     app.zapisz();
     app.odswiez();
   },

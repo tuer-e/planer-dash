@@ -1,9 +1,9 @@
 // Kuchnia: trzy miejsca — lodówka (ugotowane porcje), spiżarnia (śniadania, owoce, zapasy) i plecak (przekąska).
 // Planer patrzy na godzinę i podpowiada jedno miejsce. Spiżarnia i plecak niczego nie liczą: pokazują danie z planu
-// i co jeszcze da się zrobić z tego, co jest w domu albo na liście zakupów tego tygodnia.
+// i co jeszcze da się zrobić z tego, co zostanie po planie (resztki z zakupów, zapasy, przyprawy).
 import { kontekst, planZDopisanymi, tenTydzien } from "./stan.js";
 import { dodaj, roznica } from "./narzedzia.js";
-import { zapotrzebowanie } from "../silnik/generator.js";
+import { ileKupic, zapotrzebowanie } from "../silnik/generator.js";
 
 // „blat” to dziś Spiżarnia (nazwa wewnętrzna została, żeby nie ruszać zapisanych danych).
 export const MIEJSCA = { lod: "Lodówka", blat: "Spiżarnia", plecak: "Plecak" };
@@ -36,17 +36,33 @@ export function poraDnia(profil, teraz = new Date()) {
   return p ? { posilek: p, jutro: false, przed: false } : { posilek: "sniadanie", jutro: false, przed: true };
 }
 
-// Podpowiadane miejsce i krótki powód. Pusta lodówka w porze obiadu albo kolacji → spiżarnia (coś bez gotowania).
-export function podpowiedz(profil, maPorcje, teraz = new Date()) {
+// Podpowiadane miejsce i krótki powód. W porze obiadu albo kolacji → spiżarnia (coś bez gotowania), gdy lodówka
+// jest pusta albo plan ma na ten posiłek danie bez gotowania (`dane` — wtedy sprawdzamy plan na dziś).
+export function podpowiedz(profil, maPorcje, teraz = new Date(), dane = null) {
   const pora = poraDnia(profil, teraz);
   let miejsce = MIEJSCE_POSILKU[pora.posilek];
   let powod = pora.jutro ? "Na jutro rano" : pora.przed ? "Na rano" : PORA[pora.posilek];
-  const bezGotowania = miejsce === "lod" && !maPorcje;
+  const zPlanu = miejsce === "lod" && dane ? bezGotowaniaZPlanu(dane, pora.posilek, dzienISO(teraz)) : null;
+  const bezGotowania = miejsce === "lod" && (!maPorcje || Boolean(zPlanu));
   if (bezGotowania) {
     miejsce = "blat";
-    powod += " · lodówka pusta";
+    powod += zPlanu ? " · bez gotowania" : " · lodówka pusta";
   }
   return { miejsce, powod, pora, bezGotowania };
+}
+
+const dzienISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+// Danie bez gotowania (kolacja z planu, szybkie danie) na dany posiłek i dzień — wtedy obiad/kolacja jest w Spiżarni,
+// a nie w lodówce. Szukamy po slotach: partia ugotowana na obiad bywa też kolacją.
+export function bezGotowaniaZPlanu(dane, posilek, data) {
+  const od = tenTydzien(data);
+  const plan = dane.tygodnie?.[od];
+  const d = roznica(data, od);
+  const g = plan?.grupy.find((x) => x.przepis && ["kolacja", "szybki"].includes(x.rodzaj)
+    && x.sloty.some(([dz, p]) => dz === d && p === posilek)
+    && !(x.usuniete ?? []).some(([dz, p]) => dz === d && p === posilek));
+  return g?.przepis ?? null;
 }
 
 // Danie z planu na dany posiłek i dzień (poniedziałek rano może być jeszcze w planie poprzedniego tygodnia).
@@ -63,14 +79,33 @@ export function zPlanuNaDzien(dane, posilek, data) {
   return null;
 }
 
-// Co jest w domu: składniki planu tego tygodnia (lista zakupów), dopisane produkty, zapasy z szafki
-// i rzeczy, które są zawsze (przyprawy, ocet). Ilości nie liczymy.
+// Ile musi zostać z kupionego produktu, żeby liczył się jako „masz” (resztka po planie): co najmniej 15% opakowania
+// (albo sztuki), ale nie mniej niż 40 g — okruchy z dna paczki nie wystarczą na nowe danie.
+const RESZTA_CZESC = 0.15;
+const RESZTA_MIN_G = 40;
+
+// Co jest w domu poza tym, co zjedzą dania z planu: resztki z zakupów tego tygodnia (kupione minus potrzebne planowi),
+// produkty „mam w domu”, dopisane z kuchni, zapasy z szafki i rzeczy, które są zawsze (przyprawy, ocet).
+// Kupione = zaznaczone na liście zakupów; gdy nic nie zaznaczono, zakładamy, że kupiona jest cała lista.
 export function coMasz(dane, data) {
   const od = tenTydzien(data);
   const ctx = kontekst(dane, od);
   const masz = new Set(Object.values(ctx.produkty).filter((p) => p.typ === "stale").map((p) => p.id));
   const plan = planZDopisanymi(dane, od);
-  if (plan) for (const id of Object.keys(zapotrzebowanie(plan.grupy, ctx, plan.zamiany_produktow ?? {}))) masz.add(id);
+  if (plan) {
+    const kupione = dane.kupione?.[od] ?? {};
+    const zaznaczone = Object.keys(kupione).some((k) => kupione[k] && !/^[?+]/.test(k));
+    const potrzeby = zapotrzebowanie(plan.grupy, ctx, plan.zamiany_produktow ?? {});
+    for (const [id, wpis] of Object.entries(potrzeby)) {
+      const p = ctx.produkty[id];
+      if (!p || p.typ === "stale" || (p.typ === "zapasowe" && dane.zapasy?.[id]?.stan === "jest")) continue;
+      if (zaznaczone && !kupione[id]) continue;
+      const [, , kupioneG] = ileKupic(p, wpis.gramy);
+      if (kupioneG - wpis.gramy >= Math.max(RESZTA_MIN_G, RESZTA_CZESC * (p.tacka_g ?? p.sztuka_g ?? p.opakowanie_g ?? 0))) masz.add(id);
+    }
+    // Kupione, a już niepotrzebne planowi (np. po zamianie dania) — całe zostaje w domu.
+    for (const id of Object.keys(kupione)) if (kupione[id] && ctx.produkty[id] && !potrzeby[id]) masz.add(id);
+  }
   for (const id of plan?.mam_w_domu ?? []) masz.add(id);
   for (const [id, z] of Object.entries(dane.zapasy ?? {})) if (z?.stan === "jest" || z?.stan === "konczy_sie") masz.add(id);
   for (const id of dane.dopisane_produkty?.[od] ?? []) masz.add(id);

@@ -300,6 +300,23 @@ export function cofnijZjedzenie(dane, id) {
   if (x && x.porcje < x.start) x.porcje += 1;
 }
 
+// Wyrzucone (zepsute albo zjedzone poza planem): wszystkie porcje znikają z lodówki lub zamrażarki.
+// Do końca dnia można cofnąć (porzadkuj zostawia pozycję z dzisiejszą zmianą).
+export function wyrzuc(dane, id, dzien = dzis()) {
+  const x = dane.lodowka.find((y) => y.id === id);
+  if (!x || x.porcje < 1) return;
+  x.wyrzucone = x.porcje;
+  x.porcje = 0;
+  x.zmieniono = dzien;
+}
+
+export function cofnijWyrzucenie(dane, id) {
+  const x = dane.lodowka.find((y) => y.id === id);
+  if (!x?.wyrzucone) return;
+  x.porcje += x.wyrzucone;
+  delete x.wyrzucone;
+}
+
 // Rozmrożona porcja: do lodówki, dobra przez 2 dni.
 export function przelozDoLodowki(dane, id, dzien = dzis()) {
   const x = dane.lodowka.find((y) => y.id === id);
@@ -307,6 +324,7 @@ export function przelozDoLodowki(dane, id, dzien = dzis()) {
   x.porcje -= 1;
   x.start = Math.max(x.porcje, x.start - 1);
   const nowa = { ...x, id: noweId(), miejsce: "lodowka", porcje: 1, start: 1, dobre_do: dodaj(dzien, 2), trwalosc_dni: 2, ugotowano: dzien, z_zamrazarki: true, z: x.id, zmieniono: dzien };
+  delete nowa.wyrzucone;
   dane.lodowka.push(nowa);
   return nowa.id;
 }
@@ -325,7 +343,9 @@ export function zamroz(dane, id, ile = null) {
   const x = dane.lodowka.find((y) => y.id === id);
   if (!x || !x.mrozi || x.porcje < 1) return;
   const n = Math.min(x.porcje, ile ?? x.porcje);
-  dane.lodowka.push({ ...x, id: noweId(), miejsce: "zamrazarka", porcje: n, start: n, dobre_do: null });
+  const nowa = { ...x, id: noweId(), miejsce: "zamrazarka", porcje: n, start: n, dobre_do: null };
+  delete nowa.wyrzucone;
+  dane.lodowka.push(nowa);
   x.porcje -= n;
   x.start = Math.max(x.porcje, x.start - n);
   if (x.porcje === 0) dane.lodowka = dane.lodowka.filter((y) => y.id !== id);

@@ -428,8 +428,6 @@ a.karteczka-link:active { background: #2a2a2a; }
 .polka-zam { min-height: 44px; align-items: center; padding: 6px 0; }
 .polka-zam .link { white-space: nowrap; flex-shrink: 0; }
 .polka-tekst { display: flex; flex-direction: column; gap: 6px; color: var(--tekst2); }
-.szuflada { margin-top: 16px; background: #181818; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
-.szuflada .cichy-link { font-size: 15px; color: var(--wyciszony); padding: 8px 0; min-height: 0; }
 
 /* --- Gotowanie razem --- */
 .kafel.cudzy { cursor: default; background: #1C1C1C; color: var(--ciemny); }
